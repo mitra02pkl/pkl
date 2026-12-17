@@ -317,12 +317,26 @@ tbody tr.nonaktif{opacity:.55}
   .tbl-nilai td.c-akhir{display:block;text-align:left;margin-top:8px}
   .tbl-nilai td.c-akhir::before{content:"Akhir ";font-size:12px;color:var(--muted)}
 }
+.tbl-ket td,.tbl-ket th{white-space:nowrap}
+.tbl-ket tr.tot td{border-top:2px solid var(--line);font-weight:700}
+#ketKelas .tbl-ket tbody tr:not(.tot){cursor:pointer}
+#ketKelas .tbl-ket tbody tr:not(.tot):hover td{background:var(--soft)}
+.pct{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.pct span{min-width:48px;text-align:right}
+.pct i{display:block;width:70px;height:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+.pct b{display:block;height:100%;background:var(--navy)}
+.ket-wrap{overflow-x:auto}
 #gantiPw{min-height:100vh;display:grid;place-items:center;padding:24px}
 #cetak{display:none}
 @media print{
   body{background:#fff!important}
   body>*:not(#cetak){display:none!important}
-  #cetak{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;font-family:var(--sans);color:#000}
+  #cetak.lap{display:block!important;font-size:11px;color:#000}
+  #cetak.lap h1{font-size:16px;margin:0} #cetak.lap h2{font-size:12.5px;margin:14px 0 4px} #cetak.lap p{margin:2px 0 8px}
+  #cetak.lap table{width:100%;border-collapse:collapse} #cetak.lap th,#cetak.lap td{border:1px solid #999;padding:3px 6px;text-align:left;background:none}
+  #cetak.lap .n{text-align:right} #cetak.lap .pct i{display:none}
+  #cetak.lap .ttd{display:flex;justify-content:space-between;margin-top:28px;break-inside:avoid} #cetak.lap .ttd div{width:40%;text-align:center}
+  #cetak:not(.lap){display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;font-family:var(--sans);color:#000}
   .kartu{border:1px dashed #999;padding:10px 12px;break-inside:avoid;font-size:11.5px}
   .kartu b{font-size:13px;display:block}
   .kartu .k{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.05em}
@@ -386,7 +400,8 @@ tbody tr.nonaktif{opacity:.55}
       <a class="off siswa-only" aria-disabled="true"><span class="no">03</span>Monitoring</a>
       <a data-view="nilai" href="#nilai" class="staf"><span class="no">04</span>Nilai PKL</a>
       <a class="off siswa-only" aria-disabled="true"><span class="no">04</span>Nilai PKL</a>
-      <a class="off" aria-disabled="true"><span class="no">05</span>Keterserapan</a>
+      <a data-view="ket" href="#ket" class="staf"><span class="no">05</span>Keterserapan</a>
+      <a class="off siswa-only" aria-disabled="true"><span class="no">05</span>Keterserapan</a>
       <div class="nav-label">BKK</div>
       <a class="off" aria-disabled="true"><span class="no">06</span>Profil &amp; CV</a>
       <a class="off" aria-disabled="true"><span class="no">07</span>Lowongan</a>
@@ -644,6 +659,52 @@ tbody tr.nonaktif{opacity:.55}
       </div>
     </section>
 
+    <!-- ========== 05 KETERSERAPAN (staf) ========== -->
+    <section class="view hidden" id="v-ket">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>Keterserapan PKL</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="btnUnduhKet">Download per siswa (CSV)</button>
+          <button class="btn btn-primary" id="btnCetakKet">Cetak rekap</button>
+        </div>
+      </div>
+      <section class="kpis" aria-label="Ringkasan keterserapan">
+        <div class="kpi"><span>Sudah pernah PKL</span><b id="kkSudah">0</b><small id="kkSudahSub"></small></div>
+        <div class="kpi"><span>Sedang PKL</span><b id="kkSedang">0</b></div>
+        <div class="kpi alert"><span>Belum dapat tempat</span><b id="kkBelum">0</b></div>
+        <div class="kpi"><span>PKL 2 kali atau lebih</span><b id="kkDua">0</b></div>
+      </section>
+      <div class="grid">
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+          <section class="panel" style="padding:16px 18px">
+            <h3 style="margin:0;font-size:16px">Per kelas</h3>
+            <p class="pt-sub" style="margin:2px 0 10px">Klik baris kelas buat lihat siswa yang belum dapat tempat. <span class="mono" id="ketTglCetak"></span></p>
+            <div class="ket-wrap" id="ketKelas"></div>
+          </section>
+          <section class="panel" style="padding:16px 18px">
+            <h3 style="margin:0;font-size:16px">Per rencana setelah lulus</h3>
+            <p class="pt-sub" style="margin:2px 0 10px">Buat BKK: yang mau kerja vs magang Jepang vs kuliah, udah PKL belum.</p>
+            <div class="ket-wrap" id="ketRencana"></div>
+          </section>
+        </div>
+        <aside class="panel">
+          <div class="board">
+            <h3>PT paling banyak nampung</h3>
+            <p>Jumlah penempatan sepanjang periode (aktif, selesai, ditarik, pindah).</p>
+            <ol class="tally" id="ketPt"></ol>
+          </div>
+          <div class="board">
+            <h3>PKL di 2 tempat atau lebih</h3>
+            <p>Urutan tempatnya, dari yang pertama.</p>
+            <ul class="soon" id="ketDua"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ========== 09 AKUN & LOGIN (admin) ========== -->
     <section class="view hidden" id="v-akun">
       <div class="head">
@@ -768,7 +829,7 @@ async function mulai() {
 
 /* ================= NAVIGASI ================= */
 function keView(v) {
-  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai'] : ['pt', 'saya'];
+  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai', 'ket'] : ['pt', 'saya'];
   if (!boleh.includes(v)) v = isStaf() ? 'siswa' : 'saya';
   S.view = v;
   $$('.view').forEach(el => el.classList.toggle('hidden', el.id !== 'v-' + v));
@@ -810,7 +871,7 @@ async function muat() {
   isiFilterKota(); isiFilterKelas();
   if (isStaf()) isiFilterGuru();
   if (isStaf()) isiSelect('#nlKelas', [...new Set(S.siswa.map(s => s.kelas))].sort(), 'Semua kelas');
-  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai();
+  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai(); renderKet();
   segarkanDrawer();
 }
 
@@ -2145,6 +2206,95 @@ function kartuNilaiSiswa(p) {
     <div class="pt-sub">${BERKAS.map(([b, l]) => `${n[b] ? '✓' : '○'} ${l}`).join('  ')}</div></div>`;
 }
 
+/* ================= 05 KETERSERAPAN ================= */
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+function rekapKet() {
+  const aktif = S.siswa.filter(s => s.status_siswa === 'aktif');
+  const baris = aktif.map(s => {
+    const i = S.info.get(s.id);
+    const pernah = i.ps.filter(p => PERNAH.includes(p.status));
+    return { s, i, sudah: pernah.length > 0, sedang: !!i.aktif, dua: i.nPkl >= 2,
+             belum: i.st === 'belum' || i.st === 'masalah', aju: i.st === 'diajukan',
+             tempat: pernah.map(p => ptNama(p.perusahaan_id)) };
+  });
+  const grup = (key) => {
+    const m = new Map();
+    baris.forEach(b => { const k = key(b) || '—'; const r = m.get(k) || { k, n: 0, sudah: 0, sedang: 0, belum: 0, aju: 0, dua: 0 };
+      r.n++; if (b.sudah) r.sudah++; if (b.sedang) r.sedang++; if (b.belum) r.belum++; if (b.aju) r.aju++; if (b.dua) r.dua++; m.set(k, r); });
+    return [...m.values()];
+  };
+  return { baris, kelas: grup(b => b.s.kelas).sort((a, b) => a.k < b.k ? -1 : 1),
+           rencana: grup(b => b.s.rencana_lulus).sort((a, b) => b.n - a.n) };
+}
+function rekapPt() {
+  const m = new Map();
+  S.pen.filter(p => PERNAH.includes(p.status) || p.status === 'diajukan').forEach(p => {
+    const r = m.get(p.perusahaan_id) || { id: p.perusahaan_id, nama: ptNama(p.perusahaan_id), total: 0, aktif: 0, selesai: 0, ditarik: 0, aju: 0 };
+    if (p.status === 'diajukan') r.aju++; else r.total++;
+    if (p.status === 'aktif') r.aktif++; if (p.status === 'selesai') r.selesai++; if (p.status === 'ditarik') r.ditarik++;
+    m.set(p.perusahaan_id, r);
+  });
+  return [...m.values()].sort((a, b) => b.total - a.total || b.aju - a.aju);
+}
+
+function tabelRekap(rows, label) {
+  const tot = rows.reduce((t, r) => { ['n', 'sudah', 'sedang', 'aju', 'belum', 'dua'].forEach(k => t[k] += r[k]); return t; }, { n: 0, sudah: 0, sedang: 0, aju: 0, belum: 0, dua: 0 });
+  const tr = (r, b) => `<tr${b ? ' class="tot"' : ''}><td>${b ? '<b>Total</b>' : esc(r.k)}</td><td class="n">${r.n}</td><td class="n">${r.sudah}</td><td class="n">${r.sedang}</td><td class="n">${r.aju}</td><td class="n">${r.belum}</td><td class="n">${r.dua}</td>
+    <td class="n"><div class="pct"><span>${String(pct(r.sudah, r.n)).replace('.', ',')}%</span><i><b style="width:${pct(r.sudah, r.n)}%"></b></i></div></td></tr>`;
+  return `<table class="tbl-mini tbl-ket"><thead><tr><th>${label}</th><th class="n">Siswa</th><th class="n" title="Pernah atau sedang PKL">Sudah PKL</th><th class="n">Sedang</th><th class="n" title="Udah dapat tempat, belum mulai">Menunggu</th><th class="n">Belum</th><th class="n">PKL 2×</th><th class="n">Terserap</th></tr></thead>
+    <tbody>${rows.map(r => tr(r)).join('')}${rows.length > 1 ? tr(tot, true) : ''}</tbody></table>`;
+}
+
+function renderKet() {
+  if (!isStaf() || !S.info.size) return;
+  const { baris, kelas, rencana } = rekapKet(), pts = rekapPt();
+  const n = baris.length, sudah = baris.filter(b => b.sudah).length;
+  $('#kkSudah').textContent = String(pct(sudah, n)).replace('.', ',') + '%';
+  $('#kkSudahSub').textContent = `${sudah} / ${n}`;
+  $('#kkSedang').textContent = baris.filter(b => b.sedang).length;
+  $('#kkBelum').textContent = baris.filter(b => b.belum).length;
+  $('#kkDua').textContent = baris.filter(b => b.dua).length;
+  $('#ketKelas').innerHTML = tabelRekap(kelas, 'Kelas');
+  $('#ketRencana').innerHTML = tabelRekap(rencana, 'Rencana lulus');
+  const top = pts.filter(p => p.total).slice(0, 10);
+  const ol = $('#ketPt');
+  ol.innerHTML = tallyHtml(top.map(p => ({ nama: p.nama, n: p.total, attr: `data-pt="${p.id}" style="cursor:pointer" title="${p.aktif} aktif · ${p.selesai} selesai${p.ditarik ? ' · ' + p.ditarik + ' ditarik' : ''}"` })), 'Belum ada penempatan.');
+  animasiBar(ol);
+  const dua = baris.filter(b => b.dua);
+  $('#ketDua').innerHTML = dua.length ? dua.map(b => `<li data-sw="${b.s.id}"><span class="nm">${esc(b.s.nama)}</span><span class="sb">${esc(b.tempat.join(' → '))}</span><span class="dt">${b.i.nPkl}×</span></li>`).join('')
+    : '<li style="cursor:default;color:var(--muted);display:block">Belum ada siswa yang PKL di 2 tempat.</li>';
+  $('#ketTglCetak').textContent = 'Data per ' + tgl(hariStr());
+}
+$('#ketPt').onclick = e => { const li = e.target.closest('li[data-pt]'); if (li) bukaDetail(+li.dataset.pt); };
+$('#ketDua').onclick = e => { const li = e.target.closest('li[data-sw]'); if (li) bukaSiswa(+li.dataset.sw); };
+$('#ketKelas').onclick = e => { const tr = e.target.closest('tbody tr:not(.tot)'); if (!tr) return; keView('siswa'); setFilter('belum', tr.cells[0].textContent.trim()); };
+
+function unduhKet() {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const { baris } = rekapKet();
+  const head = 'kelas,nis,nama,rencana_lulus,status_pkl,jumlah_tempat_pkl,riwayat_tempat,tempat_sekarang';
+  const body = baris.sort((a, b) => (a.s.kelas + a.s.nama) < (b.s.kelas + b.s.nama) ? -1 : 1).map(b =>
+    [b.s.kelas, b.s.nis, b.s.nama, b.s.rencana_lulus, SW[b.i.st].t, b.i.nPkl, b.tempat.join(' -> '), b.i.kini && ['aktif', 'diajukan'].includes(b.i.kini.status) ? ptNama(b.i.kini.perusahaan_id) : ''].map(q).join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + head + '\n' + body.join('\n')], { type: 'text/csv' }));
+  a.download = `keterserapan-pkl-${hariStr()}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function cetakKet() {
+  const { kelas, rencana } = rekapKet(), pts = rekapPt();
+  $('#cetak').className = 'lap';
+  $('#cetak').innerHTML = `<h1>Rekap Keterserapan PKL</h1><p>SMK Mitra Industri 02 · ${esc((S.periode.find(p => p.aktif) || {}).nama || '')} · data per ${tgl(hariStr())}</p>
+    <h2>Per kelas</h2>${tabelRekap(kelas, 'Kelas')}
+    <h2>Per rencana setelah lulus</h2>${tabelRekap(rencana, 'Rencana lulus')}
+    <h2>Per perusahaan</h2><table class="tbl-mini"><thead><tr><th>Perusahaan</th><th class="n">Total</th><th class="n">Aktif</th><th class="n">Selesai</th><th class="n">Ditarik</th><th class="n">Menunggu</th></tr></thead>
+    <tbody>${pts.map(p => `<tr><td>${esc(p.nama)}</td><td class="n">${p.total}</td><td class="n">${p.aktif}</td><td class="n">${p.selesai}</td><td class="n">${p.ditarik}</td><td class="n">${p.aju}</td></tr>`).join('')}</tbody></table>
+    <div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<br><br><br><br>Indra Wijaya, S.Pd.</div><div>${esc(tgl(hariStr()))}<br>Koordinator PKL<br><br><br><br>${esc(S.me.nama)}</div></div>`;
+  window.print();
+  setTimeout(() => { $('#cetak').className = ''; }, 500);
+}
+$('#btnUnduhKet').onclick = unduhKet;
+$('#btnCetakKet').onclick = cetakKet;
+
 /* ================= GANTI PASSWORD ================= */
 $('#formGanti').onsubmit = async e => {
   e.preventDefault();
@@ -2271,6 +2421,7 @@ function unduhCsvAkun() {
 }
 function cetakKartu() {
   const url = location.origin + location.pathname;
+  $('#cetak').className = '';
   $('#cetak').innerHTML = S.hasilAkun.slice().sort((a, b) => (a.kelas + a.nama) < (b.kelas + b.nama) ? -1 : 1).map(x => `<div class="kartu">
     <b>${esc(x.nama)}</b>${esc(x.kelas)}<br>
     Login: <span class="k">${esc(x.nis)}</span><br>Password: <span class="k">${esc(x.password)}</span>
