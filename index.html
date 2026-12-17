@@ -78,7 +78,7 @@ a.btn{text-decoration:none;color:var(--ink)}
 .nav-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:#6f84a6;padding:10px 10px 4px;text-transform:uppercase}
 .nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#c9d6ea;text-decoration:none;font-weight:500;font-size:14px}
 .nav a.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 #fff}
-.nav a.off{color:#5f7395;cursor:default}
+.nav a.off{display:none}
 .nav a .no{font-family:var(--mono);font-size:11px;color:#6f84a6;width:18px}
 .nav a.on .no{color:#fff}
 .side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding:14px 6px 0;font-size:13px}
@@ -190,7 +190,7 @@ tbody tr.nonaktif{opacity:.55}
 /* ---------- responsif ---------- */
 @media (max-width:1100px){ .grid{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:860px){
-  #app{grid-template-columns:minmax(0,1fr)}
+  #app{grid-template-columns:minmax(0,1fr);align-content:start}
   .side{min-width:0;position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px;gap:10px}
   .nav{flex-direction:row;overflow-x:auto;width:100%;order:3;gap:4px;scrollbar-width:none}
   .nav-label{display:none}
@@ -350,6 +350,8 @@ tbody tr.nonaktif{opacity:.55}
 .seg-wide button{width:auto;padding:0 14px;font-family:var(--sans);font-weight:600;font-size:13px}
 .panel-sub{padding:14px 16px 0}
 .panel-sub h3{margin:0;font-size:16px}
+.embed{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#000;margin-top:10px}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #gantiPw{min-height:100vh;display:grid;place-items:center;padding:24px}
 #cetak{display:none}
 @page{margin:14mm}
@@ -435,7 +437,8 @@ tbody tr.nonaktif{opacity:.55}
       <a data-view="cvsaya" href="#cvsaya" class="siswa-only"><span class="no">06</span>CV Saya</a>
       <a data-view="loker" href="#loker" class="staf"><span class="no">07</span>Lowongan</a>
       <a data-view="lokersaya" href="#lokersaya" class="siswa-only"><span class="no">07</span>Lowongan</a>
-      <a class="off" aria-disabled="true"><span class="no">08</span>Pelatihan</a>
+      <a data-view="latih" href="#latih" class="staf"><span class="no">08</span>Pelatihan</a>
+      <a data-view="latihsaya" href="#latihsaya" class="siswa-only"><span class="no">08</span>Pelatihan</a>
       <div class="nav-label admin-only">Admin</div>
       <a data-view="akun" href="#akun" class="admin-only"><span class="no">09</span>Akun &amp; Login</a>
     </nav>
@@ -857,6 +860,48 @@ tbody tr.nonaktif{opacity:.55}
       <section class="panel saya" id="lokerSayaBody"></section>
     </section>
 
+    <!-- ========== 08 PELATIHAN (staf) ========== -->
+    <section class="view hidden" id="v-latih">
+      <div class="head">
+        <div><span class="live"><i></i><span>Menyambung…</span></span><h2>Pelatihan Kerja</h2></div>
+        <button class="btn btn-primary" id="btnMateri">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah materi
+        </button>
+      </div>
+      <section class="kpis" aria-label="Ringkasan pelatihan">
+        <div class="kpi"><span>Materi tampil</span><b id="ktMateri">0</b></div>
+        <div class="kpi"><span>Materi wajib</span><b id="ktWajib">0</b></div>
+        <div class="kpi"><span>Progres materi wajib</span><b id="ktRata">0%</b></div>
+        <div class="kpi"><span>Siswa tuntas semua wajib</span><b id="ktTuntas">0</b><small id="ktTuntasSub"></small></div>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="ltQ" type="search" placeholder="Cari materi…" aria-label="Cari materi">
+            </label>
+            <select class="f" id="ltKat" aria-label="Filter kategori"><option value="">Semua kategori</option></select>
+            <span class="count" id="ltCount"></span>
+          </div>
+          <table><thead><tr><th>Materi</th><th>Jenis</th><th>Udah selesai</th></tr></thead><tbody id="ltTb"></tbody></table>
+          <div class="empty hidden" id="ltEmpty"></div>
+        </section>
+        <aside class="panel board">
+          <h3>Progres materi wajib per kelas</h3>
+          <p>Persen materi wajib yang udah ditandai selesai siswa.</p>
+          <ol class="tally" id="ltKelas"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 08 PELATIHAN (siswa) ========== -->
+    <section class="view hidden" id="v-latihsaya">
+      <div class="head"><div><span class="live"><i></i><span>Menyambung…</span></span><h2>Pelatihan</h2></div></div>
+      <section class="panel saya" id="latihSayaBody"></section>
+    </section>
+
     <!-- ========== 09 AKUN & LOGIN (admin) ========== -->
     <section class="view hidden" id="v-akun">
       <div class="head">
@@ -981,7 +1026,7 @@ async function mulai() {
 
 /* ================= NAVIGASI ================= */
 function keView(v) {
-  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'loker', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'loker'] : ['pt', 'saya', 'cvsaya', 'lokersaya'];
+  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'loker', 'latih', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'loker', 'latih'] : ['pt', 'saya', 'cvsaya', 'lokersaya', 'latihsaya'];
   if (!boleh.includes(v)) v = isStaf() ? 'siswa' : 'saya';
   S.view = v;
   $$('.view').forEach(el => el.classList.toggle('hidden', el.id !== 'v-' + v));
@@ -990,6 +1035,7 @@ function keView(v) {
     a.classList.toggle('on', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  const aktif = $('.nav a.on'); if (aktif && matchMedia('(max-width:860px)').matches) aktif.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
   window.scrollTo(0, 0);
   if (v === 'akun') muatStaf();
@@ -1015,10 +1061,12 @@ async function muat() {
     sb.from('cv_siswa').select('*'),
     sb.from('lowongan').select('*').order('created_at', { ascending: false }),
     sb.from('riwayat_lamaran').select('*'),
+    sb.from('materi_pelatihan').select('*').order('urutan'),
+    sb.from('progres_pelatihan').select('*'),
   ]);
   const bad = r.find(x => x.error);
   if (bad) toast('Sebagian data gagal diambil: ' + pesanError(bad.error), true);
-  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan, S.nilai, S.cv, S.loker, S.lamaran] = r.map(x => x.data || []);
+  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan, S.nilai, S.cv, S.loker, S.lamaran, S.materi, S.progres] = r.map(x => x.data || []);
   S.sById = new Map(S.siswa.map(s => [s.id, s]));
   S.ptById = new Map(S.pt.map(p => [p.id, p]));
   S.aktif = S.pen.filter(p => p.status === 'aktif').map(p => ({ ...p, siswa: S.sById.get(p.siswa_id) }));
@@ -1029,9 +1077,10 @@ async function muat() {
     const kelas = [...new Set(S.siswa.map(s => s.kelas))].sort();
     isiSelect('#nlKelas', kelas, 'Semua kelas'); isiSelect('#cvKelas', kelas, 'Semua kelas');
     if ($('#lmJalur').options.length < 2) $('#lmJalur').innerHTML += Object.entries(JALUR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
+    isiSelect('#ltKat', [...new Set([...KAT_LATIH, ...S.materi.map(m => m.kategori).filter(Boolean)])], 'Semua kategori');
     isiSelect('#cvRencana', [...new Set(S.siswa.map(s => s.rencana_lulus).filter(Boolean))].sort(), 'Semua rencana');
   }
-  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai(); renderKet(); renderCvStaf(); renderCvSaya(); renderLoker(); renderLokerSaya();
+  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai(); renderKet(); renderCvStaf(); renderCvSaya(); renderLoker(); renderLokerSaya(); renderLatih(); renderLatihSaya();
   segarkanDrawer();
 }
 
@@ -1160,6 +1209,7 @@ function segarkanDrawer() {
   else if (S.ctx.t === 'jadwal') bukaJadwal(S.ctx.id, true);
   else if (S.ctx.t === 'cv') bukaCv(S.ctx.id, true);
   else if (S.ctx.t === 'loker') bukaLoker(S.ctx.id, true);
+  else if (S.ctx.t === 'materi') bukaMateri(S.ctx.id, true);
 }
 
 const waLink = hp => { const d = String(hp || '').replace(/\D/g, '').replace(/^0/, '62'); return d ? 'https://wa.me/' + d : null; };
@@ -1557,6 +1607,7 @@ function bukaSiswa(id, diam) {
       ${kv('HP siswa', s.hp ? `<span class="mono">${esc(s.hp)}</span>${wa1 ? ` · <a href="${wa1}" target="_blank" rel="noopener">WA</a>` : ''}` : '')}
       ${kv('HP orang tua', s.hp_ortu ? `<span class="mono">${esc(s.hp_ortu)}</span>${wa2 ? ` · <a href="${wa2}" target="_blank" rel="noopener">WA</a>` : ''}` : '')}
       ${kv('Status siswa', s.status_siswa !== 'aktif' ? esc(s.status_siswa) : '')}
+      ${wajibAktif().length ? kv('Pelatihan wajib', `<span class="mono">${wajibAktif().filter(m => sudahSaya(id, m.id)).length} / ${wajibAktif().length}</span> selesai`) : ''}
       ${kv('Akun login', s.user_id ? `NIS <span class="mono">${esc(s.nis)}</span>` : '<span class="muted">Belum punya akun</span>')}
     </dl>
     <div id="pwSiswa"></div>
@@ -3035,6 +3086,165 @@ function lihatLokerSiswa(id) {
   $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="drawer(false)">Tutup</button>
     ${s && !sudah ? `<button class="btn btn-primary" onclick="bukaFormLamaran(${s.id}, null, ${id})">Saya daftar</button>` : ''}`;
   drawer(true);
+}
+
+/* ================= 08 PELATIHAN ================= */
+const KAT_LATIH = ['K3', 'Budaya kerja', 'Psikotes', 'Wawancara', 'Soft skill', 'Teknis', 'Bahasa Jepang'];
+const JENIS_MATERI = { video: 'Video', dokumen: 'Dokumen', link: 'Link' };
+function embedUrl(url) {
+  let m;
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+  if ((m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+  if ((m = url.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]+)/))) return `https://docs.google.com/${m[1]}/d/${m[2]}/preview`;
+  return null;
+}
+const selesaiOleh = mid => S.progres.filter(p => p.materi_id === mid);
+const sudahSaya = (sid, mid) => S.progres.some(p => p.siswa_id === sid && p.materi_id === mid);
+const wajibAktif = () => S.materi.filter(m => m.aktif && m.wajib);
+
+function renderLatih() {
+  if (!isStaf() || !S.materi) return;
+  const kat = $('#ltKat').value, q = $('#ltQ').value.trim().toLowerCase();
+  const sw = S.siswa.filter(s => s.status_siswa === 'aktif'), nS = sw.length || 1;
+  const list = S.materi.filter(m => (!kat || m.kategori === kat) && (!q || [m.judul, m.deskripsi, m.kategori].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (a.kategori || '') < (b.kategori || '') ? -1 : (a.kategori || '') > (b.kategori || '') ? 1 : (a.urutan || 0) - (b.urutan || 0));
+  $('#ltTb').innerHTML = list.map(m => { const n = selesaiOleh(m.id).length, p = Math.round(n / nS * 100);
+    return `<tr data-mt="${m.id}" tabindex="0" class="${m.aktif ? '' : 'nonaktif'}">
+      <td><div class="pt-nama">${esc(m.judul)}${m.wajib ? '<span class="tag2">WAJIB</span>' : ''}</div><div class="pt-sub">${esc(m.kategori || 'Tanpa kategori')}${m.aktif ? '' : ' · disembunyikan'}</div></td>
+      <td class="c-kelas">${JENIS_MATERI[m.jenis] || m.jenis}</td>
+      <td class="c-per"><div class="per">${n} / ${sw.length}<span class="meter"><i style="width:${p}%"></i></span></div></td></tr>`; }).join('');
+  $('#ltCount').textContent = `${list.length} materi`;
+  const empty = $('#ltEmpty');
+  if (!list.length) { empty.classList.remove('hidden'); empty.innerHTML = S.materi.length ? '<b>Nggak ada materi yang cocok</b>' : '<b>Belum ada materi pelatihan</b>Mulai dari yang paling sering bikin anak gagal: psikotes dan wawancara.<br><button class="btn btn-primary" onclick="bukaFormMateri()">Tambah materi</button>'; }
+  else empty.classList.add('hidden');
+
+  const wj = wajibAktif(), tuntas = sw.filter(s => wj.length && wj.every(m => sudahSaya(s.id, m.id)));
+  const tot = wj.length * sw.length, done = S.progres.filter(p => wj.some(m => m.id === p.materi_id)).length;
+  $('#ktMateri').textContent = S.materi.filter(m => m.aktif).length;
+  $('#ktWajib').textContent = wj.length;
+  $('#ktRata').textContent = (tot ? Math.round(done / tot * 100) : 0) + '%';
+  $('#ktTuntas').textContent = tuntas.length;
+  $('#ktTuntasSub').textContent = `/ ${sw.length}`;
+
+  const per = new Map();
+  sw.forEach(s => { const r = per.get(s.kelas) || { n: 0, d: 0 }; r.n += wj.length; r.d += wj.filter(m => sudahSaya(s.id, m.id)).length; per.set(s.kelas, r); });
+  const rows = [...per].map(([k, r]) => ({ nama: k, n: r.n ? Math.round(r.d / r.n * 100) : 0 })).sort((a, b) => b.n - a.n);
+  const ol = $('#ltKelas');
+  ol.innerHTML = wj.length ? rows.map((r, i) => `<li><span class="rk">${pad(i + 1)}</span><div><div class="nm">${esc(r.nama)}</div><div class="bar"><i data-w="${r.n}"></i></div></div><span class="val">${r.n}%</span></li>`).join('')
+    : '<li style="grid-template-columns:1fr;color:var(--muted)">Tandai minimal satu materi sebagai wajib.</li>';
+  animasiBar(ol);
+}
+['#ltQ'].forEach(id => $(id).oninput = renderLatih);
+$('#ltKat').onchange = renderLatih;
+$('#ltTb').onclick = e => { const tr = e.target.closest('tr[data-mt]'); if (tr) bukaMateri(+tr.dataset.mt); };
+$('#ltTb').onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-mt]'); if (tr) bukaMateri(+tr.dataset.mt); } };
+$('#btnMateri').onclick = () => bukaFormMateri();
+
+function isiMateri(m) {
+  const em = embedUrl(m.url || '');
+  return `<div class="ringkas"><span class="badge b-nav"><i></i>${JENIS_MATERI[m.jenis] || m.jenis}</span>${m.wajib ? '<span class="badge b-warn"><i></i>wajib</span>' : ''}<span class="pt-sub">${esc(m.kategori || '')}</span></div>
+    ${m.deskripsi ? `<p style="white-space:pre-line;margin:10px 0">${linkify(m.deskripsi)}</p>` : ''}
+    ${em ? `<div class="embed"><iframe src="${esc(em)}" title="${esc(m.judul)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ''}
+    <div class="links"><a class="btn btn-sm" href="${esc(m.url)}" target="_blank" rel="noopener">Buka di tab baru</a></div>`;
+}
+
+function bukaMateri(id, diam) {
+  const m = S.materi.find(x => x.id === id); if (!m) return drawer(false);
+  S.ctx = { t: 'materi', id };
+  $('#dKode').textContent = m.kategori || 'Materi';
+  $('#dTitle').textContent = m.judul;
+  const sw = S.siswa.filter(s => s.status_siswa === 'aktif'), done = new Set(selesaiOleh(id).map(p => p.siswa_id));
+  const per = new Map(); sw.forEach(s => { const r = per.get(s.kelas) || { n: 0, d: 0, belum: [] }; r.n++; if (done.has(s.id)) r.d++; else r.belum.push(s.nama); per.set(s.kelas, r); });
+  $('#dBody').innerHTML = isiMateri(m) + `<div class="sec">Udah selesai · <span class="mono">${done.size} / ${sw.length}</span></div>
+    <table class="tbl-mini"><thead><tr><th>Kelas</th><th class="n">Selesai</th><th>Belum</th></tr></thead><tbody>
+    ${[...per].sort().map(([k, r]) => `<tr><td>${esc(k)}</td><td class="n">${r.d}/${r.n}</td><td class="pt-sub">${r.belum.length > 6 ? r.belum.length + ' anak' : esc(r.belum.join(', ')) || '✓ semua'}</td></tr>`).join('')}</tbody></table>`;
+  $('#dFoot').innerHTML = `${isAdmin() ? `<button class="btn btn-danger" onclick="yakin(this, () => hapusMateri(${id}))">Hapus</button>` : ''}<span class="spacer"></span>
+    <button class="btn btn-primary" onclick="bukaFormMateri(${id})">Edit</button>`;
+  drawer(true, diam);
+}
+function bukaFormMateri(id) {
+  const m = id ? S.materi.find(x => x.id === id) : { jenis: 'video', aktif: true, wajib: false, urutan: 0 };
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = id ? 'Edit materi' : 'Materi baru';
+  $('#dTitle').textContent = id ? m.judul : 'Tambah materi pelatihan';
+  const v = k => esc(m[k] ?? '');
+  $('#dBody').innerHTML = `<form id="fMt" novalidate>
+    <div class="fld"><label for="mt_judul">Judul <em>*</em></label><input id="mt_judul" value="${v('judul')}" placeholder="Tips lolos psikotes pabrik"></div>
+    <div class="two">
+      <div class="fld"><label for="mt_kat">Kategori</label><input id="mt_kat" value="${v('kategori')}" list="dlKat" placeholder="Psikotes"></div>
+      <div class="fld"><label for="mt_jenis">Jenis</label><select id="mt_jenis">${Object.entries(JENIS_MATERI).map(([k, t]) => `<option value="${k}" ${m.jenis === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    </div>
+    <datalist id="dlKat">${KAT_LATIH.map(k => `<option value="${k}">`).join('')}</datalist>
+    <div class="fld"><label for="mt_url">Link <em>*</em></label><input id="mt_url" type="url" value="${v('url')}" placeholder="https://youtu.be/… atau link Google Drive">
+      <span class="hint">YouTube (unlisted juga bisa) dan Google Drive/Docs bakal tampil langsung di app. Pastikan file Drive di-share "siapa saja yang punya link".</span></div>
+    <div class="fld"><label for="mt_desk">Deskripsi / tugas</label><textarea id="mt_desk" placeholder="Tonton sampai habis, lalu kerjakan latihan di halaman 3.">${v('deskripsi')}</textarea></div>
+    <div class="two">
+      <div class="fld"><label for="mt_urut">Urutan</label><input id="mt_urut" type="number" value="${v('urutan')}" class="mono"><span class="hint">Kecil tampil duluan.</span></div>
+      <div class="fld"><label>&nbsp;</label><label class="check"><input type="checkbox" id="mt_wajib" ${m.wajib ? 'checked' : ''}> Wajib ditonton semua siswa</label>
+        <label class="check"><input type="checkbox" id="mt_aktif" ${m.aktif ? 'checked' : ''}> Tampilkan ke siswa</label></div>
+    </div>
+    <div class="err hidden" id="fErr"></div></form>`;
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="${id ? `bukaMateri(${id})` : 'drawer(false)'}">Batal</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanMateri(${id || 'null'})">Simpan</button>`;
+  $('#fMt').onsubmit = e => { e.preventDefault(); simpanMateri(id || null); };
+  drawer(true);
+}
+async function simpanMateri(id) {
+  const err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const data = { judul: $('#mt_judul').value.trim(), kategori: $('#mt_kat').value.trim() || null, jenis: $('#mt_jenis').value,
+    url: $('#mt_url').value.trim(), deskripsi: $('#mt_desk').value.trim() || null, urutan: parseInt($('#mt_urut').value, 10) || 0,
+    wajib: $('#mt_wajib').checked, aktif: $('#mt_aktif').checked };
+  if (!data.judul) return gagal('Judul wajib diisi.');
+  if (!/^https?:\/\//.test(data.url)) return gagal('Link harus diawali https://');
+  if (!id) data.created_by = S.uid;
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  const res = id ? await sb.from('materi_pelatihan').update(data).eq('id', id).select().single() : await sb.from('materi_pelatihan').insert(data).select().single();
+  btn.disabled = false;
+  if (res.error) return gagal('Gagal simpan: ' + pesanError(res.error));
+  toast('Materi tersimpan'); await muat(); bukaMateri(res.data.id);
+}
+async function hapusMateri(id) {
+  const { error } = await sb.from('materi_pelatihan').delete().eq('id', id);
+  if (error) return toast('Gagal hapus: ' + pesanError(error), true);
+  toast('Materi dihapus'); drawer(false); await muat();
+}
+
+/* ----- Pelatihan buat siswa ----- */
+function renderLatihSaya() {
+  if (isStaf()) return;
+  const s = S.siswa[0], box = $('#latihSayaBody');
+  if (!s) { box.innerHTML = '<div class="empty"><b>Akun lu belum nyambung ke data siswa</b>Lapor ke admin.</div>'; return; }
+  const ms = S.materi.filter(m => m.aktif), wj = ms.filter(m => m.wajib), d = wj.filter(m => sudahSaya(s.id, m.id)).length;
+  const p = wj.length ? Math.round(d / wj.length * 100) : 0;
+  const grup = new Map(); ms.sort((a, b) => (b.wajib - a.wajib) || (a.urutan || 0) - (b.urutan || 0)).forEach(m => { const k = m.kategori || 'Lainnya'; (grup.get(k) || grup.set(k, []).get(k)).push(m); });
+  box.innerHTML = `${wj.length ? `<div class="cv-skor"><div class="per">Materi wajib <b>${d} / ${wj.length}</b> selesai<span class="meter"><i style="width:${p}%"></i></span></div></div>` : ''}
+    ${ms.length ? [...grup].map(([k, arr]) => `<div class="sec">${esc(k)}</div>${arr.map(m => { const ok = sudahSaya(s.id, m.id);
+      return `<div class="now ${ok ? 'aju' : ''}" style="margin-bottom:8px"><div class="r1" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <div><div class="now-pt" style="font-size:15px">${esc(m.judul)}</div><div class="pt-sub">${JENIS_MATERI[m.jenis] || ''}${m.wajib ? ' · wajib' : ''}</div></div>
+        ${ok ? '<span class="badge b-ok"><i></i>selesai</span>' : ''}</div>
+        <div class="links"><button class="btn btn-sm btn-primary" onclick="bukaMateriSiswa(${m.id})">${m.jenis === 'video' ? 'Tonton' : 'Buka'}</button>
+          <button class="btn btn-sm" onclick="tandaiMateri(${m.id}, ${!ok})">${ok ? 'Batal tandai' : 'Tandai selesai'}</button></div></div>`; }).join('')}`).join('')
+      : '<p class="muted">Belum ada materi pelatihan. Nanti guru BKK yang masukin.</p>'}`;
+}
+function bukaMateriSiswa(id) {
+  const m = S.materi.find(x => x.id === id), s = S.siswa[0]; if (!m || !s) return;
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = m.kategori || 'Materi'; $('#dTitle').textContent = m.judul;
+  $('#dBody').innerHTML = isiMateri(m);
+  const ok = sudahSaya(s.id, id);
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="drawer(false)">Tutup</button>
+    ${ok ? '' : `<button class="btn btn-primary" onclick="tandaiMateri(${id}, true, true)">Udah, tandai selesai</button>`}`;
+  drawer(true);
+}
+async function tandaiMateri(mid, selesai, tutup) {
+  const s = S.siswa[0]; if (!s) return;
+  const res = selesai ? await sb.from('progres_pelatihan').upsert({ siswa_id: s.id, materi_id: mid }, { onConflict: 'siswa_id,materi_id' })
+                      : await sb.from('progres_pelatihan').delete().eq('siswa_id', s.id).eq('materi_id', mid);
+  if (res.error) return toast('Gagal: ' + pesanError(res.error), true);
+  toast(selesai ? 'Mantap, materi ditandai selesai' : 'Tanda selesai dibatalkan');
+  if (tutup) drawer(false);
+  await muat();
 }
 
 /* ================= GANTI PASSWORD ================= */
