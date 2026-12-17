@@ -919,7 +919,7 @@ tbody tr.nonaktif{opacity:.55}
         <section class="panel">
           <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
             <div><h3>Guru &amp; admin</h3><p class="lead">Guru bisa ngatur penempatan, kos, monitoring. Admin bisa semua, termasuk halaman ini.</p></div>
-            <button class="btn btn-primary btn-sm" id="btnTambahStaf">Tambah guru</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-sm" id="btnStafMassal">Tambah banyak</button><button class="btn btn-primary btn-sm" id="btnTambahStaf">Tambah guru</button></div>
           </div>
           <div id="akStaf"><p class="muted">Memuat…</p></div>
         </section>
@@ -3357,7 +3357,7 @@ function renderHasilAkun(gagal = []) {
       </div>
     </div>
     ${gagal.length ? `<p style="color:var(--red)">Gagal: ${gagal.map(g => esc(g.nama + ' (' + g.pesan + ')')).join(', ')}</p>` : ''}
-    <table class="tbl-mini" style="margin-top:12px"><thead><tr><th>Kelas</th><th>Nama</th><th>Login (NIS)</th><th>Password</th></tr></thead><tbody>
+    <table class="tbl-mini" style="margin-top:12px"><thead><tr><th>Kelas / peran</th><th>Nama</th><th>Login</th><th>Password</th></tr></thead><tbody>
     ${h.map(x => `<tr><td>${esc(x.kelas)}</td><td>${esc(x.nama)}</td><td class="mono">${esc(x.nis)}</td><td><span class="pw">${esc(x.password)}</span></td></tr>`).join('')}
     </tbody></table>`;
 }
@@ -3365,7 +3365,7 @@ window.addEventListener('beforeunload', e => { if (S.hasilAkun.length) { e.preve
 
 function unduhCsvAkun() {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-  const csv = 'kelas,nama,login_nis,password_sementara\n' + S.hasilAkun.map(x => [x.kelas, x.nama, x.nis, x.password].map(q).join(',')).join('\n');
+  const csv = 'kelas_peran,nama,login,password_sementara\n' + S.hasilAkun.map(x => [x.kelas, x.nama, x.nis, x.password].map(q).join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
   a.download = 'akun-siswa-pkl-' + hariStr() + '.csv'; a.click();
@@ -3453,6 +3453,76 @@ $('#btnTambahStaf').onclick = () => {
   $('#fStaf').onsubmit = e => { e.preventDefault(); simpanStaf(); };
   drawer(true);
 };
+/* ----- tambah banyak guru sekaligus (tempel daftar email) ----- */
+const judulNama = t => t.replace(/(\p{L})[._]+(?=\p{L})/gu, '$1 ').replace(/\s+/g, ' ').trim().toLowerCase().replace(/(^|[\s(-])(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
+function bacaDaftarStaf(teks) {
+  const out = [], lihat = new Set(), re = /"?([^"<>,\n]*?)"?\s*<\s*([^<>\s@]+@[^<>\s]+)\s*>|([^\s<>,"]+@[^\s<>,"]+\.[a-z]{2,})/gi;
+  let m;
+  while ((m = re.exec(teks))) {
+    const email = (m[2] || m[3]).toLowerCase().trim();
+    if (lihat.has(email)) continue; lihat.add(email);
+    let nama = (m[1] || '').trim();
+    // nama kayak "indra.wijaya wijaya" -> rapihin, buang kata dobel
+    nama = judulNama(nama || email.split('@')[0]).split(/\s+/).filter((w, i, a) => a.indexOf(w) === i).join(' ');
+    out.push({ nama, email });
+  }
+  return out;
+}
+function bukaFormStafMassal() {
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = 'Akun guru';
+  $('#dTitle').textContent = 'Tambah banyak sekaligus';
+  $('#dBody').innerHTML = `<div class="fld"><label for="ms_teks">Tempel daftar email</label>
+      <textarea id="ms_teks" style="min-height:160px" placeholder='Gani Mubyarto <ganimubyarto@smkind-mm2100.sch.id>,&#10;Erika Chairunnissa <erika_chairun@smkind-mm2100.sch.id>'></textarea>
+      <span class="hint">Format bebas: langsung copy dari kolom "Kepada" Gmail juga bisa. Satu email = satu akun.</span></div>
+    <button class="btn" id="msBaca">Baca daftar</button>
+    <div id="msPrev"></div><div class="err hidden" id="fErr"></div>`;
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="drawer(false)">Tutup</button>
+    <button class="btn btn-primary hidden" id="btnSimpan" onclick="buatStafMassal()">Buat akun</button>`;
+  $('#msBaca').onclick = () => {
+    const rows = bacaDaftarStaf($('#ms_teks').value);
+    if (!rows.length) { $('#fErr').textContent = 'Nggak nemu email di teks itu.'; $('#fErr').classList.remove('hidden'); return; }
+    $('#fErr').classList.add('hidden');
+    const ada = new Set((S.staf || []).map(x => (x.email || '').toLowerCase()));
+    const namaN = rows.reduce((m, r) => (m[r.nama.toLowerCase()] = (m[r.nama.toLowerCase()] || 0) + 1, m), {});
+    $('#msPrev').innerHTML = `<div class="sec">Cek dulu · <span class="mono">${rows.length}</span> email</div>
+      <p class="pt-sub" style="margin:-4px 0 8px">Nama boleh dibenerin (tambah gelar). Yang nggak dicentang nggak dibuatin akun.</p>
+      <table class="tbl-mini"><thead><tr><th></th><th>Nama</th><th>Peran</th></tr></thead><tbody>
+      ${rows.map((r, i) => { const sudah = ada.has(r.email), dobel = namaN[r.nama.toLowerCase()] > 1;
+        return `<tr data-i="${i}"><td><input type="checkbox" class="ms-cek" ${sudah ? 'disabled' : 'checked'} aria-label="Buat akun ${esc(r.nama)}"></td>
+        <td><input class="ms-nama" value="${esc(r.nama)}" style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)" aria-label="Nama">
+          <div class="pt-sub mono" style="font-size:11.5px">${esc(r.email)}</div>
+          ${sudah ? '<div class="pt-sub" style="color:var(--ok)">udah punya akun</div>' : dobel ? '<div class="pt-sub" style="color:var(--warn)">nama sama dengan email lain, cek salah satu</div>' : ''}</td>
+        <td><select class="ms-peran" style="padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><option value="guru">Guru</option><option value="admin">Admin</option></select></td></tr>`; }).join('')}
+      </tbody></table>
+      <div id="msProg" class="hidden"><div class="prog"><i></i></div><span class="muted mono" style="font-size:12px"></span></div>`;
+    S.msRows = rows;
+    const hit = () => { const n = document.querySelectorAll('.ms-cek:checked').length; $('#btnSimpan').textContent = `Buat ${n} akun`; $('#btnSimpan').disabled = !n; };
+    $('#msPrev').onchange = hit; hit(); $('#btnSimpan').classList.remove('hidden');
+  };
+  drawer(true);
+}
+async function buatStafMassal() {
+  const pilih = [...document.querySelectorAll('#msPrev tbody tr')].filter(tr => tr.querySelector('.ms-cek:checked'))
+    .map(tr => ({ email: S.msRows[+tr.dataset.i].email, nama: tr.querySelector('.ms-nama').value.trim(), peran: tr.querySelector('.ms-peran').value }));
+  if (!pilih.length) return;
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  const prog = $('#msProg'); prog.classList.remove('hidden');
+  const bar = prog.querySelector('i'), lbl = prog.querySelector('span'), gagal = [];
+  for (const [i, x] of pilih.entries()) {
+    lbl.textContent = `Membuat akun ${i + 1} dari ${pilih.length}: ${x.nama}`;
+    try {
+      const r = await panggilAkun({ aksi: 'buat_staf', nama: x.nama, email: x.email, peran: x.peran });
+      S.hasilAkun.push({ kelas: x.peran === 'admin' ? 'Admin' : 'Guru', nama: r.nama, nis: r.email, password: r.password });
+    } catch (e) { gagal.push({ nama: x.nama, pesan: e.message }); }
+    bar.style.width = Math.round((i + 1) / pilih.length * 100) + '%';
+  }
+  toast(`${pilih.length - gagal.length} akun guru dibuat${gagal.length ? `, ${gagal.length} gagal` : ''}`, !!gagal.length);
+  drawer(false); renderHasilAkun(gagal); muatStaf(); muat();
+  $('#akHasil').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('#btnStafMassal').onclick = bukaFormStafMassal;
 async function simpanStaf() {
   const err = $('#fErr'); err.classList.add('hidden');
   const nama = $('#st_nama').value.trim(), email = $('#st_email').value.trim(), peran = $('#st_peran').value;
