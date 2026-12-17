@@ -262,7 +262,36 @@ tbody tr.nonaktif{opacity:.55}
 .saya{padding:20px 22px;max-width:720px}
 .btn-sm{padding:6px 10px;font-size:13px}
 .btn[data-yakin]{border-color:var(--red);color:var(--red)}
+.pw{font-family:var(--mono);font-weight:700;letter-spacing:.06em;background:var(--soft);padding:2px 8px;border-radius:6px;user-select:all}
+.pw-box{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:var(--r-md);padding:14px 16px;margin:4px 0 14px}
+.pw-box .pw{font-size:20px;display:inline-block;margin:6px 0}
+.prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--navy);width:0;transition:width .3s}
+.akun-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.akun-grid .panel{padding:16px 18px}
+.akun-grid h3{margin:0;font-size:16px}
+.akun-grid .lead{margin:2px 0 14px;color:var(--muted);font-size:13px}
+.tbl-mini{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl-mini th,.tbl-mini td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;cursor:default;background:none}
+.tbl-mini td.n,.tbl-mini th.n{text-align:right;font-family:var(--mono)}
+.tbl-mini tbody tr:hover{background:none}
+.tbl-mini tbody tr td:first-child{box-shadow:none!important}
+#gantiPw{min-height:100vh;display:grid;place-items:center;padding:24px}
+#cetak{display:none}
+@media print{
+  body{background:#fff!important}
+  body>*:not(#cetak){display:none!important}
+  #cetak{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;font-family:var(--sans);color:#000}
+  .kartu{border:1px dashed #999;padding:10px 12px;break-inside:avoid;font-size:11.5px}
+  .kartu b{font-size:13px;display:block}
+  .kartu .k{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.05em}
+  .kartu small{display:block;color:#444;margin-top:4px;font-size:10px}
+}
+@media (max-width:1100px){ .akun-grid{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:720px){
+  .tbl-mini thead{display:table-header-group} .tbl-mini,.tbl-mini tbody{display:table;width:100%}
+  .tbl-mini tbody{display:table-row-group} .tbl-mini tr{display:table-row;padding:0;border:0} .tbl-mini td{display:table-cell;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .tbl-mini tbody tr::before{display:none}
   td.c-kelas{display:inline;color:var(--muted);font-size:13px;font-family:var(--mono)}
   td.c-status{margin-top:8px}
   td.c-pt{margin-top:6px}
@@ -287,6 +316,19 @@ tbody tr.nonaktif{opacity:.55}
   </form>
 </section>
 
+<!-- ================= WAJIB GANTI PASSWORD ================= -->
+<section id="gantiPw" class="hidden">
+  <form class="login-card" id="formGanti">
+    <div class="tag-kode">Login pertama</div>
+    <h1>Ganti password dulu</h1>
+    <p>Password dari admin cuma sementara. Bikin password baru yang cuma lu yang tahu.</p>
+    <div class="fld"><label for="gpBaru">Password baru</label><input id="gpBaru" type="password" autocomplete="new-password" minlength="8" required><span class="hint">Minimal 8 karakter.</span></div>
+    <div class="fld"><label for="gpUlang">Ulangi password baru</label><input id="gpUlang" type="password" autocomplete="new-password" required></div>
+    <div class="err hidden" id="gpErr"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" id="gpBtn">Simpan password</button>
+  </form>
+</section>
+
 <!-- ================= APP ================= -->
 <div id="app" class="hidden">
   <aside class="side">
@@ -306,12 +348,15 @@ tbody tr.nonaktif{opacity:.55}
       <a class="off" aria-disabled="true"><span class="no">06</span>Profil &amp; CV</a>
       <a class="off" aria-disabled="true"><span class="no">07</span>Lowongan</a>
       <a class="off" aria-disabled="true"><span class="no">08</span>Pelatihan</a>
+      <div class="nav-label admin-only">Admin</div>
+      <a data-view="akun" href="#akun" class="admin-only"><span class="no">09</span>Akun &amp; Login</a>
     </nav>
     <div class="side-foot">
       <div class="who" id="meNama">—</div>
       <div class="role" id="mePeran">—</div>
       <div class="row">
         <button class="btn" id="btnTema" title="Ganti tema">Tema</button>
+        <button class="btn" id="btnSandi" title="Ganti password">Sandi</button>
         <button class="btn" id="btnKeluar">Keluar</button>
       </div>
     </div>
@@ -447,6 +492,31 @@ tbody tr.nonaktif{opacity:.55}
       </div>
       <section class="panel saya" id="sayaBody"></section>
     </section>
+
+    <!-- ========== 09 AKUN & LOGIN (admin) ========== -->
+    <section class="view hidden" id="v-akun">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>Akun &amp; Login</h2>
+        </div>
+      </div>
+      <div class="akun-grid">
+        <section class="panel">
+          <h3>Akun siswa</h3>
+          <p class="lead">Siswa login pakai NIS. Password sementara dibikin acak, siswa wajib ganti pas login pertama.</p>
+          <div id="akSiswa"></div>
+        </section>
+        <section class="panel">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+            <div><h3>Guru &amp; admin</h3><p class="lead">Guru bisa ngatur penempatan, kos, monitoring. Admin bisa semua, termasuk halaman ini.</p></div>
+            <button class="btn btn-primary btn-sm" id="btnTambahStaf">Tambah guru</button>
+          </div>
+          <div id="akStaf"><p class="muted">Memuat…</p></div>
+        </section>
+      </div>
+      <section class="panel hidden" id="akHasil" style="margin-top:18px;padding:16px 18px"></section>
+    </section>
   </main>
 </div>
 
@@ -464,6 +534,7 @@ tbody tr.nonaktif{opacity:.55}
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="cetak"></div>
 
 <script>
 /* ================= KONFIG ================= */
@@ -525,7 +596,13 @@ async function mulai() {
   if (!session) { $('#login').classList.remove('hidden'); $('#app').classList.add('hidden'); return; }
   const { data: prof, error } = await sb.from('profil_pengguna').select('nama,peran').eq('id', session.user.id).single();
   if (error || !prof) { toast('Akun belum punya profil. Hubungi admin.', true); await sb.auth.signOut(); return mulai(); }
-  S.me = prof;
+  S.me = prof; S.uid = session.user.id;
+  if (session.user.user_metadata && session.user.user_metadata.wajib_ganti) {
+    $('#login').classList.add('hidden'); $('#app').classList.add('hidden'); $('#gantiPw').classList.remove('hidden');
+    setTimeout(() => $('#gpBaru').focus(), 50);
+    return;
+  }
+  $('#gantiPw').classList.add('hidden');
   $('#meNama').textContent = prof.nama;
   $('#mePeran').textContent = prof.peran;
   $$('.staf').forEach(el => el.classList.toggle('hidden', !isStaf()));
@@ -540,7 +617,7 @@ async function mulai() {
 
 /* ================= NAVIGASI ================= */
 function keView(v) {
-  const boleh = isStaf() ? ['pt', 'siswa'] : ['pt', 'saya'];
+  const boleh = isAdmin() ? ['pt', 'siswa', 'akun'] : isStaf() ? ['pt', 'siswa'] : ['pt', 'saya'];
   if (!boleh.includes(v)) v = isStaf() ? 'siswa' : 'saya';
   S.view = v;
   $$('.view').forEach(el => el.classList.toggle('hidden', el.id !== 'v-' + v));
@@ -551,6 +628,7 @@ function keView(v) {
   });
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
   window.scrollTo(0, 0);
+  if (v === 'akun') muatStaf();
 }
 window.addEventListener('hashchange', () => { if (S.me) keView(location.hash.slice(1)); });
 
@@ -574,7 +652,7 @@ async function muat() {
   S.aktif = S.pen.filter(p => p.status === 'aktif').map(p => ({ ...p, siswa: S.sById.get(p.siswa_id) }));
   hitungSiswa();
   isiFilterKota(); isiFilterKelas();
-  render(); renderSiswa(); renderSaya();
+  render(); renderSiswa(); renderSaya(); renderAkunSiswa();
   segarkanDrawer();
 }
 
@@ -1091,9 +1169,12 @@ function bukaSiswa(id, diam) {
       ${kv('HP siswa', s.hp ? `<span class="mono">${esc(s.hp)}</span>${wa1 ? ` · <a href="${wa1}" target="_blank" rel="noopener">WA</a>` : ''}` : '')}
       ${kv('HP orang tua', s.hp_ortu ? `<span class="mono">${esc(s.hp_ortu)}</span>${wa2 ? ` · <a href="${wa2}" target="_blank" rel="noopener">WA</a>` : ''}` : '')}
       ${kv('Status siswa', s.status_siswa !== 'aktif' ? esc(s.status_siswa) : '')}
-      ${kv('Akun', s.user_id ? 'Sudah punya akun' : '<span class="muted">Belum punya akun login</span>')}
+      ${kv('Akun login', s.user_id ? `NIS <span class="mono">${esc(s.nis)}</span>` : '<span class="muted">Belum punya akun</span>')}
     </dl>
-    ${isAdmin() ? `<div class="links"><button class="btn btn-sm" onclick="bukaFormSiswa(${id})">Edit data siswa</button></div>` : ''}`;
+    <div id="pwSiswa"></div>
+    ${isAdmin() ? `<div class="links"><button class="btn btn-sm" onclick="bukaFormSiswa(${id})">Edit data siswa</button>
+      ${s.user_id ? `<button class="btn btn-sm" onclick="yakin(this, () => resetSiswa(${id}))">Reset password</button>`
+        : `<button class="btn btn-sm" onclick="yakin(this, () => akunSatu(${id}))">Buat akun login</button>`}</div>` : ''}`;
   let aksi;
   if (!cur) aksi = `<button class="btn btn-primary" onclick="bukaFormPen(${id})">Tambah penempatan</button>`;
   else if (cur.status === 'diajukan') aksi = `<button class="btn" onclick="bukaAksi(${cur.id}, 'batal')">Batalkan pengajuan</button>
@@ -1400,6 +1481,203 @@ function renderSaya() {
     ${cur ? kartuPen(cur, true) : '<p class="muted" style="margin:0">Belum ada tempat PKL. Tunggu info dari guru pembimbing.</p>'}
     ${cur ? `<div class="sec">Kos</div>${kartuKos(cur, true)}` : ''}
     <div class="sec">Riwayat PKL</div>${daftarRiwayat(i.ps, false)}`;
+}
+
+/* ================= GANTI PASSWORD ================= */
+$('#formGanti').onsubmit = async e => {
+  e.preventDefault();
+  const a = $('#gpBaru').value, b = $('#gpUlang').value, err = $('#gpErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  if (a.length < 8) return gagal('Password minimal 8 karakter.');
+  if (a !== b) return gagal('Dua password nggak sama. Ketik ulang.');
+  if (/^\d+$/.test(a) || (S.me && a.toLowerCase() === String(S.me.nama).toLowerCase())) return gagal('Jangan cuma angka atau nama sendiri, gampang ditebak.');
+  $('#gpBtn').disabled = true;
+  const { error } = await sb.auth.updateUser({ password: a, data: { wajib_ganti: false } });
+  $('#gpBtn').disabled = false;
+  if (error) return gagal(/different|same/i.test(error.message) ? 'Password baru harus beda dari password sementara.' : 'Gagal: ' + error.message);
+  $('#gpBaru').value = $('#gpUlang').value = '';
+  toast('Password baru tersimpan'); mulai();
+};
+$('#btnSandi').onclick = () => {
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = S.me ? S.me.nama : '';
+  $('#dTitle').textContent = 'Ganti password';
+  $('#dBody').innerHTML = `<form id="fSandi" novalidate>
+    <div class="fld"><label for="sd_baru">Password baru</label><input id="sd_baru" type="password" autocomplete="new-password"><span class="hint">Minimal 8 karakter.</span></div>
+    <div class="fld"><label for="sd_ulang">Ulangi password baru</label><input id="sd_ulang" type="password" autocomplete="new-password"></div>
+    <div class="err hidden" id="fErr"></div></form>`;
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="drawer(false)">Batal</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanSandi()">Simpan password</button>`;
+  $('#fSandi').onsubmit = e => { e.preventDefault(); simpanSandi(); };
+  drawer(true);
+};
+async function simpanSandi() {
+  const a = $('#sd_baru').value, b = $('#sd_ulang').value, err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  if (a.length < 8) return gagal('Password minimal 8 karakter.');
+  if (a !== b) return gagal('Dua password nggak sama.');
+  $('#btnSimpan').disabled = true;
+  const { error } = await sb.auth.updateUser({ password: a, data: { wajib_ganti: false } });
+  $('#btnSimpan').disabled = false;
+  if (error) return gagal(/different|same/i.test(error.message) ? 'Password baru harus beda dari yang lama.' : 'Gagal: ' + error.message);
+  toast('Password diganti'); drawer(false);
+}
+
+/* ================= 09 AKUN & LOGIN (admin) ================= */
+async function panggilAkun(body) {
+  const { data, error } = await sb.functions.invoke('akun', { body });
+  if (error) {
+    let m = error.message;
+    try { const j = await error.context.json(); if (j && j.error) m = j.error; } catch (e) {}
+    throw new Error(m);
+  }
+  if (data && data.error) throw new Error(data.error);
+  return data.data;
+}
+
+S.hasilAkun = [];
+function renderAkunSiswa() {
+  if (!isAdmin()) return;
+  const per = new Map();
+  S.siswa.filter(s => s.status_siswa === 'aktif').forEach(s => {
+    const r = per.get(s.kelas) || { kelas: s.kelas, n: 0, ada: 0, ids: [] };
+    r.n++; if (s.user_id) r.ada++; else r.ids.push(s.id); per.set(s.kelas, r);
+  });
+  const rows = [...per.values()].sort((a, b) => a.kelas < b.kelas ? -1 : 1);
+  const belum = rows.reduce((t, r) => t + r.ids.length, 0), total = rows.reduce((t, r) => t + r.n, 0);
+  $('#akSiswa').innerHTML = `
+    <table class="tbl-mini"><thead><tr><th>Kelas</th><th class="n">Siswa</th><th class="n">Punya akun</th><th></th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(r.kelas)}</td><td class="n">${r.n}</td><td class="n">${r.ada}</td>
+      <td class="n">${r.ids.length ? `<button class="btn btn-sm" onclick="yakin(this, () => buatAkunSiswa('${esc(r.kelas)}'))">Buat ${r.ids.length} akun</button>` : '<span class="badge b-ok"><i></i>Lengkap</span>'}</td></tr>`).join('')}
+    </tbody></table>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px">
+      <span class="muted mono" style="font-size:12.5px">${total - belum} / ${total} siswa punya akun</span>
+      <span class="spacer" style="flex:1"></span>
+      ${belum ? `<button class="btn btn-primary" onclick="yakin(this, () => buatAkunSiswa(null))">Buat akun semua (${belum})</button>` : ''}
+    </div>
+    <div id="akProg" class="hidden"><div class="prog"><i></i></div><span class="muted mono" style="font-size:12px"></span></div>`;
+}
+
+async function buatAkunSiswa(kelas) {
+  const ids = S.siswa.filter(s => s.status_siswa === 'aktif' && !s.user_id && (!kelas || s.kelas === kelas)).map(s => s.id);
+  if (!ids.length) return;
+  const prog = $('#akProg'); prog.classList.remove('hidden');
+  const bar = prog.querySelector('i'), lbl = prog.querySelector('span');
+  const hasil = [];
+  for (let i = 0; i < ids.length; i += 30) {
+    lbl.textContent = `Membuat akun ${Math.min(i + 30, ids.length)} dari ${ids.length}…`;
+    try { hasil.push(...await panggilAkun({ aksi: 'buat_siswa', siswa_ids: ids.slice(i, i + 30) })); }
+    catch (e) { toast('Berhenti di tengah: ' + e.message, true); break; }
+    bar.style.width = Math.round(Math.min(i + 30, ids.length) / ids.length * 100) + '%';
+  }
+  S.hasilAkun = S.hasilAkun.concat(hasil.filter(h => h.status === 'dibuat'));
+  const gagal = hasil.filter(h => h.status === 'gagal');
+  toast(`${hasil.filter(h => h.status === 'dibuat').length} akun dibuat${gagal.length ? `, ${gagal.length} gagal` : ''}`, !!gagal.length);
+  renderHasilAkun(gagal);
+  await muat();
+}
+
+function renderHasilAkun(gagal = []) {
+  const box = $('#akHasil'), h = S.hasilAkun;
+  if (!h.length && !gagal.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+      <div><h3 style="margin:0;font-size:16px">Password sementara · <span class="mono">${h.length}</span> akun</h3>
+        <p class="lead" style="margin:2px 0 0;color:var(--red);font-size:13px">Cuma tampil sekarang. Cetak atau download sebelum pindah halaman / refresh.</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="unduhCsvAkun()">Download CSV</button>
+        <button class="btn btn-primary" onclick="cetakKartu()">Cetak kartu login</button>
+      </div>
+    </div>
+    ${gagal.length ? `<p style="color:var(--red)">Gagal: ${gagal.map(g => esc(g.nama + ' (' + g.pesan + ')')).join(', ')}</p>` : ''}
+    <table class="tbl-mini" style="margin-top:12px"><thead><tr><th>Kelas</th><th>Nama</th><th>Login (NIS)</th><th>Password</th></tr></thead><tbody>
+    ${h.map(x => `<tr><td>${esc(x.kelas)}</td><td>${esc(x.nama)}</td><td class="mono">${esc(x.nis)}</td><td><span class="pw">${esc(x.password)}</span></td></tr>`).join('')}
+    </tbody></table>`;
+}
+window.addEventListener('beforeunload', e => { if (S.hasilAkun.length) { e.preventDefault(); e.returnValue = ''; } });
+
+function unduhCsvAkun() {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = 'kelas,nama,login_nis,password_sementara\n' + S.hasilAkun.map(x => [x.kelas, x.nama, x.nis, x.password].map(q).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' }));
+  a.download = 'akun-siswa-pkl-' + hariStr() + '.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function cetakKartu() {
+  const url = location.origin + location.pathname;
+  $('#cetak').innerHTML = S.hasilAkun.slice().sort((a, b) => (a.kelas + a.nama) < (b.kelas + b.nama) ? -1 : 1).map(x => `<div class="kartu">
+    <b>${esc(x.nama)}</b>${esc(x.kelas)}<br>
+    Login: <span class="k">${esc(x.nis)}</span><br>Password: <span class="k">${esc(x.password)}</span>
+    <small>${esc(url)} · ganti password pas pertama login. Jangan dikasih ke orang lain.</small></div>`).join('');
+  window.print();
+}
+
+async function akunSatu(id) {
+  try {
+    const r = await panggilAkun({ aksi: 'buat_siswa', siswa_ids: [id] });
+    const x = r[0];
+    if (x.status !== 'dibuat') throw new Error(x.pesan || 'Akun udah ada');
+    S.hasilAkun.push(x); renderHasilAkun();
+    await muat(); bukaSiswa(id, true); tampilPw('#pwSiswa', x.nis, x.password, 'Akun dibuat');
+  } catch (e) { toast('Gagal: ' + e.message, true); }
+}
+async function resetSiswa(id) {
+  const s = S.sById.get(id);
+  try { const r = await panggilAkun({ aksi: 'reset_password', siswa_id: id }); tampilPw('#pwSiswa', s.nis, r.password, 'Password direset'); }
+  catch (e) { toast('Gagal: ' + e.message, true); }
+}
+function tampilPw(sel, login, pw, judul) {
+  $(sel).innerHTML = `<div class="pw-box"><b>${esc(judul)}</b><br>Login: <span class="mono">${esc(login)}</span><br>
+    Password sementara: <span class="pw">${esc(pw)}</span>
+    <div class="pt-sub">Kasih langsung ke orangnya. Pas login dia wajib ganti. Password ini nggak bisa dilihat lagi nanti.</div></div>`;
+}
+
+S.staf = null;
+async function muatStaf() {
+  if (!isAdmin()) return;
+  try { S.staf = await panggilAkun({ aksi: 'daftar' }); renderStaf(); }
+  catch (e) { $('#akStaf').innerHTML = `<p style="color:var(--red)">Gagal ambil daftar akun: ${esc(e.message)}</p>`; }
+}
+function renderStaf() {
+  $('#akStaf').innerHTML = `<div id="pwStaf"></div><table class="tbl-mini"><thead><tr><th>Nama</th><th>Peran</th><th>Login terakhir</th><th></th></tr></thead><tbody>
+    ${S.staf.map(x => `<tr><td><b>${esc(x.nama)}</b><div class="pt-sub">${esc(x.email || '')}</div></td>
+      <td>${x.peran === 'admin' ? '<span class="badge b-nav"><i></i>admin</span>' : '<span class="badge"><i></i>guru</span>'}</td>
+      <td class="mono" style="font-size:12.5px">${x.terakhir_login ? tgl(x.terakhir_login.slice(0, 10)) : '<span class="muted">belum pernah</span>'}${x.wajib_ganti ? '<div class="pt-sub">belum ganti password</div>' : ''}</td>
+      <td class="n">${x.id === S.uid ? '<span class="muted" style="font-size:12px">akun lu</span>' : `<button class="btn btn-sm" onclick="yakin(this, () => resetStaf('${x.id}'))">Reset password</button>`}</td></tr>`).join('')}
+    </tbody></table>`;
+}
+async function resetStaf(uid) {
+  const x = S.staf.find(y => y.id === uid);
+  try { const r = await panggilAkun({ aksi: 'reset_password', user_id: uid }); tampilPw('#pwStaf', x.email, r.password, 'Password ' + x.nama + ' direset'); }
+  catch (e) { toast('Gagal: ' + e.message, true); }
+}
+$('#btnTambahStaf').onclick = () => {
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = 'Akun baru';
+  $('#dTitle').textContent = 'Tambah guru / admin';
+  $('#dBody').innerHTML = `<form id="fStaf" novalidate>
+    <div class="fld"><label for="st_nama">Nama lengkap + gelar <em>*</em></label><input id="st_nama" placeholder="Gani Prasetyo, S.Pd."></div>
+    <div class="fld"><label for="st_email">Email login <em>*</em></label><input id="st_email" type="email" placeholder="nama@smkind-mm2100.sch.id">
+      <span class="hint">Boleh email sekolah atau Gmail. Dipakai buat login aja, nggak ada email yang dikirim.</span></div>
+    <div class="fld"><label for="st_peran">Peran</label><select id="st_peran"><option value="guru">Guru (pembimbing / monitoring)</option><option value="admin">Admin (semua akses)</option></select></div>
+    <div id="pwBaru"></div><div class="err hidden" id="fErr"></div></form>`;
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="drawer(false)">Tutup</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanStaf()">Buat akun</button>`;
+  $('#fStaf').onsubmit = e => { e.preventDefault(); simpanStaf(); };
+  drawer(true);
+};
+async function simpanStaf() {
+  const err = $('#fErr'); err.classList.add('hidden');
+  const nama = $('#st_nama').value.trim(), email = $('#st_email').value.trim(), peran = $('#st_peran').value;
+  if (!nama || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Isi nama dan email yang bener.'; err.classList.remove('hidden'); return; }
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  try {
+    const r = await panggilAkun({ aksi: 'buat_staf', nama, email, peran });
+    tampilPw('#pwBaru', r.email, r.password, 'Akun ' + r.nama + ' dibuat');
+    btn.textContent = 'Udah dibuat'; muatStaf(); muat();
+  } catch (e) { btn.disabled = false; err.textContent = e.message; err.classList.remove('hidden'); }
 }
 
 /* ================= UTIL ================= */
