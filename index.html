@@ -304,6 +304,9 @@ tbody tr.nonaktif{opacity:.55}
 .cek input{width:16px;height:16px;accent-color:var(--navy);margin:0}
 .akhir{font-family:var(--mono);font-size:16px}
 .akhir.rendah{color:var(--warn)}
+.pred{display:inline-block;min-width:22px;text-align:center;font-family:var(--mono);font-weight:700;font-size:12px;padding:1px 6px;border-radius:6px;background:var(--navy-tint);color:var(--navy);vertical-align:2px}
+.pred.rendah{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.pred.muted,.pred:empty{display:none}
 .st{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle;background:transparent}
 .st.proses{background:var(--muted)} .st.ok{background:var(--ok)} .st.gagal{background:var(--red)}
 .klik-nama{cursor:pointer} .klik-nama:hover{color:var(--navy)}
@@ -326,8 +329,25 @@ tbody tr.nonaktif{opacity:.55}
 .pct i{display:block;width:70px;height:4px;background:var(--soft);border-radius:2px;overflow:hidden}
 .pct b{display:block;height:100%;background:var(--navy)}
 .ket-wrap{overflow-x:auto}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:var(--r-pill);background:var(--soft);border:1px solid var(--line);margin:0 4px 4px 0;white-space:nowrap}
+.cv-skor .per{font-size:13px} .cv-skor .meter{width:100%;height:6px;margin:6px 0 8px}
+.cek-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px;color:var(--warn)}
+.cek-list li.ok{color:var(--muted)}
+.cv-wrap{border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-top:14px;background:var(--surface)}
+.cv h1{margin:0;font-size:20px;letter-spacing:-.01em} .cv p{margin:2px 0}
+.cv-head{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:2px solid var(--navy);margin-bottom:6px}
+.cv-foto{width:84px;height:108px;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--soft);flex:none;color:var(--muted);font-family:var(--mono);font-size:11px}
+.cv-foto.kecil{width:64px;height:82px}
+.cv-foto img{width:100%;height:100%;object-fit:cover}
+.cv section{margin-top:12px} .cv h2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.cv-tbl{border-collapse:collapse;font-size:13.5px;width:auto} .cv-tbl td{padding:2px 14px 2px 0;border:0;cursor:default;vertical-align:top} .cv-tbl td:first-child{color:var(--muted);white-space:nowrap}
+.cv-tbl tr:hover{background:none} .cv-tbl tr td:first-child{box-shadow:none!important}
+.cv-list{margin:0;padding-left:18px;font-size:13.5px} .cv-list li{margin-bottom:6px}
+.dyn-row{display:flex;gap:6px;margin-bottom:6px} .dyn-row input{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg)}
+@media (max-width:720px){ .cek-list{grid-template-columns:1fr} .dyn-row{flex-wrap:wrap} .dyn-row input{flex:1 1 40%!important} .cv-tbl{display:table!important} .cv-tbl tbody{display:table-row-group!important} .cv-tbl tr{display:table-row!important;padding:0!important;border:0!important} .cv-tbl tr::before{display:none!important} .cv-tbl td{display:table-cell!important;padding:2px 10px 2px 0!important} }
 #gantiPw{min-height:100vh;display:grid;place-items:center;padding:24px}
 #cetak{display:none}
+@page{margin:14mm}
 @media print{
   body{background:#fff!important}
   body>*:not(#cetak){display:none!important}
@@ -336,7 +356,10 @@ tbody tr.nonaktif{opacity:.55}
   #cetak.lap table{width:100%;border-collapse:collapse} #cetak.lap th,#cetak.lap td{border:1px solid #999;padding:3px 6px;text-align:left;background:none}
   #cetak.lap .n{text-align:right} #cetak.lap .pct i{display:none}
   #cetak.lap .ttd{display:flex;justify-content:space-between;margin-top:28px;break-inside:avoid} #cetak.lap .ttd div{width:40%;text-align:center}
-  #cetak:not(.lap){display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;font-family:var(--sans);color:#000}
+  #cetak.cvp{display:block!important;color:#000;font-size:12px}
+  #cetak.cvp .cv-head{border-bottom-color:#16386b} #cetak.cvp .cv h2{color:#16386b}
+  #cetak.cvp .chip{border:1px solid #999;background:none}
+  #cetak:not(.lap):not(.cvp){display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;font-family:var(--sans);color:#000}
   .kartu{border:1px dashed #999;padding:10px 12px;break-inside:avoid;font-size:11.5px}
   .kartu b{font-size:13px;display:block}
   .kartu .k{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.05em}
@@ -403,7 +426,8 @@ tbody tr.nonaktif{opacity:.55}
       <a data-view="ket" href="#ket" class="staf"><span class="no">05</span>Keterserapan</a>
       <a class="off siswa-only" aria-disabled="true"><span class="no">05</span>Keterserapan</a>
       <div class="nav-label">BKK</div>
-      <a class="off" aria-disabled="true"><span class="no">06</span>Profil &amp; CV</a>
+      <a data-view="cv" href="#cv" class="staf"><span class="no">06</span>Profil &amp; CV</a>
+      <a data-view="cvsaya" href="#cvsaya" class="siswa-only"><span class="no">06</span>CV Saya</a>
       <a class="off" aria-disabled="true"><span class="no">07</span>Lowongan</a>
       <a class="off" aria-disabled="true"><span class="no">08</span>Pelatihan</a>
       <div class="nav-label admin-only">Admin</div>
@@ -651,6 +675,7 @@ tbody tr.nonaktif{opacity:.55}
           <div class="board">
             <h3>Cara isi</h3>
             <p class="bobot">Ketik nilai 0–100, otomatis tersimpan. <b>Enter</b> = turun ke siswa berikutnya.<br>
+              Predikat: <b>A</b> 91–100 · <b>B</b> 80–90 · <b>C</b> di bawah 80.<br>
               Bobot: <b>Industri 50</b> · <b>Sekolah 20</b> · <b>Laporan 20</b> · <b>Presentasi 10</b>.<br>
               Komponen yang masih kosong nggak dihitung nol. Nilai akhir dibagi bobot yang udah terisi aja.<br>
               Titik hijau = tersimpan, merah = gagal.</p>
@@ -703,6 +728,59 @@ tbody tr.nonaktif{opacity:.55}
           </div>
         </aside>
       </div>
+    </section>
+
+    <!-- ========== 06 PROFIL & CV (staf) ========== -->
+    <section class="view hidden" id="v-cv">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>Profil &amp; CV Siswa</h2>
+        </div>
+      </div>
+      <section class="kpis" aria-label="Ringkasan CV">
+        <div class="kpi"><span>CV lengkap (75%+)</span><b id="kcLengkap">0</b><small id="kcLengkapSub"></small></div>
+        <div class="kpi alert"><span>Belum diisi sama sekali</span><b id="kcKosong">0</b></div>
+        <div class="kpi"><span>Udah pasang foto</span><b id="kcFoto">0</b></div>
+        <div class="kpi"><span>Rata-rata kelengkapan</span><b id="kcRata">0%</b></div>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="cvQ" type="search" placeholder="Cari nama atau keahlian: plc wiring" aria-label="Cari siswa atau keahlian">
+            </label>
+            <select class="f" id="cvKelas" aria-label="Filter kelas"><option value="">Semua kelas</option></select>
+            <select class="f" id="cvRencana" aria-label="Filter rencana lulus"><option value="">Semua rencana</option></select>
+            <select class="f" id="cvJk" aria-label="Filter jenis kelamin"><option value="">L &amp; P</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
+            <input class="f" id="cvTb" type="number" inputmode="numeric" placeholder="TB min (cm)" aria-label="Tinggi badan minimal" style="width:130px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg)">
+            <select class="f" id="cvLengkap" aria-label="Filter kelengkapan"><option value="">Semua kelengkapan</option><option value="lengkap">Lengkap (75%+)</option><option value="kurang">Masih kurang</option><option value="kosong">Belum diisi</option></select>
+            <span class="count" id="cvCount"></span>
+          </div>
+          <table>
+            <thead><tr><th>Siswa</th><th>TB / BB</th><th>Keahlian</th><th>Kelengkapan</th></tr></thead>
+            <tbody id="cvTb2"></tbody>
+          </table>
+          <div class="empty hidden" id="cvEmpty"></div>
+        </section>
+        <aside class="panel board">
+          <h3>Keahlian terbanyak</h3>
+          <p>Dari CV yang diisi siswa. Klik buat nyari anaknya, misal pas ada lowongan.</p>
+          <ol class="tally" id="cvSkill"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 06 CV SAYA (siswa) ========== -->
+    <section class="view hidden" id="v-cvsaya">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>CV Saya</h2>
+        </div>
+      </div>
+      <section class="panel saya" id="cvSayaBody"></section>
     </section>
 
     <!-- ========== 09 AKUN & LOGIN (admin) ========== -->
@@ -829,7 +907,7 @@ async function mulai() {
 
 /* ================= NAVIGASI ================= */
 function keView(v) {
-  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai', 'ket'] : ['pt', 'saya'];
+  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv'] : ['pt', 'saya', 'cvsaya'];
   if (!boleh.includes(v)) v = isStaf() ? 'siswa' : 'saya';
   S.view = v;
   $$('.view').forEach(el => el.classList.toggle('hidden', el.id !== 'v-' + v));
@@ -860,18 +938,23 @@ async function muat() {
     staf ? sb.from('catatan_monitoring_pt').select('*').order('id') : kosong,
     staf ? kosong : sb.rpc('kunjungan_berikut_saya'),
     sb.from('nilai_pkl').select('*'),
+    sb.from('cv_siswa').select('*'),
   ]);
   const bad = r.find(x => x.error);
   if (bad) toast('Sebagian data gagal diambil: ' + pesanError(bad.error), true);
-  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan, S.nilai] = r.map(x => x.data || []);
+  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan, S.nilai, S.cv] = r.map(x => x.data || []);
   S.sById = new Map(S.siswa.map(s => [s.id, s]));
   S.ptById = new Map(S.pt.map(p => [p.id, p]));
   S.aktif = S.pen.filter(p => p.status === 'aktif').map(p => ({ ...p, siswa: S.sById.get(p.siswa_id) }));
   hitungSiswa();
   isiFilterKota(); isiFilterKelas();
   if (isStaf()) isiFilterGuru();
-  if (isStaf()) isiSelect('#nlKelas', [...new Set(S.siswa.map(s => s.kelas))].sort(), 'Semua kelas');
-  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai(); renderKet();
+  if (isStaf()) {
+    const kelas = [...new Set(S.siswa.map(s => s.kelas))].sort();
+    isiSelect('#nlKelas', kelas, 'Semua kelas'); isiSelect('#cvKelas', kelas, 'Semua kelas');
+    isiSelect('#cvRencana', [...new Set(S.siswa.map(s => s.rencana_lulus).filter(Boolean))].sort(), 'Semua rencana');
+  }
+  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai(); renderKet(); renderCvStaf(); renderCvSaya();
   segarkanDrawer();
 }
 
@@ -998,6 +1081,7 @@ function segarkanDrawer() {
   if (S.ctx.t === 'pt') bukaDetail(S.ctx.id, true);
   else if (S.ctx.t === 'siswa') bukaSiswa(S.ctx.id, true);
   else if (S.ctx.t === 'jadwal') bukaJadwal(S.ctx.id, true);
+  else if (S.ctx.t === 'cv') bukaCv(S.ctx.id, true);
 }
 
 const waLink = hp => { const d = String(hp || '').replace(/\D/g, '').replace(/^0/, '62'); return d ? 'https://wa.me/' + d : null; };
@@ -1356,7 +1440,7 @@ function daftarRiwayat(ps, klik) {
   if (!ps.length) return '<p class="muted" style="margin:0">Belum pernah ada penempatan.</p>';
   return `<ul class="riwayat">${ps.map(p => `<li class="${p.status} ${klik ? 'klik' : ''}" ${klik ? `onclick="bukaFormPen(${p.siswa_id}, ${p.id})" title="Edit penempatan ini"` : ''}>
     <div class="r1"><b>${esc(ptNama(p.perusahaan_id))}</b>${badge(PS[p.status])}</div>
-    <div class="r2">${p.tgl_mulai ? tgl(p.tgl_mulai) : '—'} → ${p.tgl_selesai ? tgl(p.tgl_selesai) : '—'}${p.divisi ? ' · ' + esc(p.divisi) : ''}${hitungAkhir(nilaiDari(p.id)) != null ? ` · nilai <b>${fmtN(hitungAkhir(nilaiDari(p.id)))}</b>` : ''}</div>
+    <div class="r2">${p.tgl_mulai ? tgl(p.tgl_mulai) : '—'} → ${p.tgl_selesai ? tgl(p.tgl_selesai) : '—'}${p.divisi ? ' · ' + esc(p.divisi) : ''}${hitungAkhir(nilaiDari(p.id)) != null ? ` · nilai <b>${fmtN(hitungAkhir(nilaiDari(p.id)))} (${predikat(hitungAkhir(nilaiDari(p.id)))})</b>` : ''}</div>
     ${p.alasan_berakhir ? `<div class="r3">${esc(p.alasan_berakhir)}</div>` : ''}
   </li>`).join('')}</ul>`;
 }
@@ -1398,6 +1482,7 @@ function bukaSiswa(id, diam) {
       ${kv('Akun login', s.user_id ? `NIS <span class="mono">${esc(s.nis)}</span>` : '<span class="muted">Belum punya akun</span>')}
     </dl>
     <div id="pwSiswa"></div>
+    <div class="links"><button class="btn btn-sm" onclick="bukaCv(${id})">Lihat CV · ${skorCv(s)}%</button></div>
     ${isAdmin() ? `<div class="links"><button class="btn btn-sm" onclick="bukaFormSiswa(${id})">Edit data siswa</button>
       ${s.user_id ? `<button class="btn btn-sm" onclick="yakin(this, () => resetSiswa(${id}))">Reset password</button>`
         : `<button class="btn btn-sm" onclick="yakin(this, () => akunSatu(${id}))">Buat akun login</button>`}</div>` : ''}`;
@@ -2065,6 +2150,9 @@ function hitungAkhir(n) {
   return b ? Math.round(t / b * 100) / 100 : null;
 }
 const fmtN = v => v == null ? '–' : (+v).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+// predikat sekolah: 91 ke atas A, 80–90 B, di bawah 80 C (dibulatkan dulu: 90,5 -> 91 -> A)
+const predikat = v => v == null ? '' : Math.round(v) >= 91 ? 'A' : Math.round(v) >= 80 ? 'B' : 'C';
+const kelasPred = v => v == null ? 'muted' : predikat(v) === 'C' ? 'rendah' : '';
 
 function barisNilai() {
   const f = $('#nlStatus').value, kls = $('#nlKelas').value, k = $('#nlLengkap').value, q = $('#nlQ').value.trim().toLowerCase();
@@ -2101,7 +2189,7 @@ function renderNilai() {
       <td><div class="pt-nama klik-nama" data-sw="${s.id}" tabindex="0">${esc(s.nama)}</div><div class="pt-sub">${esc(s.kelas)} · ${esc(ptNama(p.perusahaan_id))}${p.status !== 'selesai' ? ` · <span class="muted">${PS[p.status].t.toLowerCase()}</span>` : ''}</div></td>
       <td class="c-berkas">${BERKAS.map(([b, l]) => `<label class="cek" title="${l}"><input type="checkbox" data-f="${b}" ${n[b] ? 'checked' : ''} aria-label="${l} ${esc(s.nama)}"><span>${l.slice(0, 4)}</span></label>`).join('')}</td>
       ${KOMP.map(([c, l]) => `<td class="c-n"><input class="inp-n" data-f="${c}" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="${n[c] ?? ''}" aria-label="Nilai ${l} ${esc(s.nama)}" placeholder="–"><span class="lbl-m">${l}</span></td>`).join('')}
-      <td class="num c-akhir"><b class="akhir ${akhir == null ? 'muted' : akhir < 75 ? 'rendah' : ''}">${fmtN(akhir)}</b><i class="st" aria-hidden="true"></i></td>
+      <td class="num c-akhir"><b class="akhir ${kelasPred(akhir)}">${fmtN(akhir)}</b> <span class="pred ${kelasPred(akhir)}">${predikat(akhir)}</span><i class="st" aria-hidden="true"></i></td>
     </tr>`;
   }).join('');
   $('#nlCount').textContent = `${rows.length} penempatan`;
@@ -2166,7 +2254,8 @@ function simpanNilai(tr) {
     KOMP.forEach(([c]) => { const v = tr.querySelector(`[data-f="${c}"]`).value.trim(); data[c] = v === '' ? null : Math.round(+v * 100) / 100; });
     // nilai akhir langsung kelihatan, nggak nunggu server
     const ak = hitungAkhir(data), b = tr.querySelector('.akhir');
-    b.textContent = fmtN(ak); b.className = 'akhir ' + (ak == null ? 'muted' : ak < 75 ? 'rendah' : '');
+    b.textContent = fmtN(ak); b.className = 'akhir ' + kelasPred(ak);
+    const pr = tr.querySelector('.pred'); pr.textContent = predikat(ak); pr.className = 'pred ' + kelasPred(ak);
     tandaSimpan(tr, 'proses');
     const { data: r, error } = await sb.from('nilai_pkl').upsert(data, { onConflict: 'penempatan_id' }).select().single();
     if (error) return tandaSimpan(tr, 'gagal', pesanError(error));
@@ -2183,12 +2272,12 @@ function tandaSimpan(tr, st, pesan) {
 
 function unduhRekapNilai() {
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const head = ['kelas', 'nis', 'nama', 'tempat_pkl', 'mulai', 'selesai', 'status', 'sertifikat', 'jurnal', 'ppt', 'nilai_industri', 'nilai_sekolah', 'nilai_laporan', 'nilai_presentasi', 'nilai_akhir'];
+  const head = ['kelas', 'nis', 'nama', 'tempat_pkl', 'mulai', 'selesai', 'status', 'sertifikat', 'jurnal', 'ppt', 'nilai_industri', 'nilai_sekolah', 'nilai_laporan', 'nilai_presentasi', 'nilai_akhir', 'predikat'];
   const body = barisNilai().map(p => {
     const s = S.sById.get(p.siswa_id), n = nilaiDari(p.id) || {};
     return [s.kelas, s.nis, s.nama, ptNama(p.perusahaan_id), p.tgl_mulai, p.tgl_selesai, p.status,
       n.sertifikat_ok ? 'ya' : '', n.jurnal_ok ? 'ya' : '', n.ppt_ok ? 'ya' : '',
-      ...KOMP.map(([c]) => n[c] ?? ''), hitungAkhir(n) ?? ''].map(q).join(',');
+      ...KOMP.map(([c]) => n[c] ?? ''), hitungAkhir(n) ?? '', predikat(hitungAkhir(n))].map(q).join(',');
   });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + head.join(',') + '\n' + body.join('\n')], { type: 'text/csv' }));
@@ -2201,7 +2290,7 @@ function kartuNilaiSiswa(p) {
   const n = nilaiDari(p.id); if (!n) return '';
   const ak = hitungAkhir(n);
   return `<div class="pw-box" style="border-left-color:var(--navy);margin-top:10px"><b>Nilai PKL · ${esc(ptNama(p.perusahaan_id))}</b>
-    <div class="now-pt mono" style="font-size:24px;margin:4px 0">${fmtN(ak)}</div>
+    <div class="now-pt mono" style="font-size:24px;margin:4px 0">${fmtN(ak)}${ak != null ? ` <span class="pred">${predikat(ak)}</span>` : ''}</div>
     <div class="pt-sub mono">${KOMP.filter(([c]) => n[c] != null).map(([c, l]) => `${l} ${fmtN(n[c])}`).join(' · ') || 'komponen belum diisi'}</div>
     <div class="pt-sub">${BERKAS.map(([b, l]) => `${n[b] ? '✓' : '○'} ${l}`).join('  ')}</div></div>`;
 }
@@ -2294,6 +2383,261 @@ function cetakKet() {
 }
 $('#btnUnduhKet').onclick = unduhKet;
 $('#btnCetakKet').onclick = cetakKet;
+
+/* ================= 06 PROFIL & CV ================= */
+const SARAN_SKILL = ['PLC Omron', 'PLC Siemens', 'HMI', 'Wiring panel listrik', 'Instalasi listrik', 'Pneumatik', 'Elektronika dasar', 'Solder',
+  'AutoCAD', 'SolidWorks', 'Gambar teknik', 'Mesin bubut', 'Mesin frais', 'CNC', 'Las', 'Servis kendaraan ringan', 'Servis sepeda motor',
+  'Animasi 2D', 'Animasi 3D', 'Blender', 'Adobe Illustrator', 'Microsoft Office', 'Microsoft Excel', 'Bahasa Jepang', 'Bahasa Inggris'];
+const cvDari = sid => S.cv.find(c => c.siswa_id === sid) || null;
+const fotoCvUrl = new Map();
+
+function itemCv(s) {
+  const c = cvDari(s.id) || {}, i = S.info.get(s.id) || { ps: [] };
+  const pkl = i.ps.filter(p => ['aktif', 'selesai'].includes(p.status));
+  return [
+    ['Foto', !!c.foto_url],
+    ['Ringkasan diri', (c.ringkasan || '').trim().length >= 30],
+    ['Minimal 3 keahlian', (c.keahlian || []).length >= 3],
+    ['No. HP', !!(c.hp || s.hp)],
+    ['Tempat & tanggal lahir', !!(c.tempat_lahir && (c.tgl_lahir || s.tgl_lahir))],
+    ['Tinggi & berat badan', !!(c.tinggi_cm && c.berat_kg)],
+    ['Pengalaman (PKL / kerja)', pkl.length > 0 || (c.pengalaman || []).length > 0],
+    ['Sertifikat', (c.sertifikat || []).length > 0],
+  ];
+}
+const skorCv = s => { const it = itemCv(s); return Math.round(it.filter(x => x[1]).length / it.length * 100); };
+
+function renderCvStaf() {
+  if (!isStaf() || !S.cv) return;
+  const q = $('#cvQ').value.trim().toLowerCase(), kls = $('#cvKelas').value, rc = $('#cvRencana').value, jk = $('#cvJk').value;
+  const tb = parseInt($('#cvTb').value, 10) || 0, lg = $('#cvLengkap').value;
+  const list = S.siswa.filter(s => s.status_siswa === 'aktif').filter(s => {
+    const c = cvDari(s.id) || {}, sk = skorCv(s);
+    if (kls && s.kelas !== kls) return false;
+    if (rc && s.rencana_lulus !== rc) return false;
+    if (jk && s.jk !== jk) return false;
+    if (tb && !(c.tinggi_cm >= tb)) return false;
+    if (lg === 'lengkap' && sk < 75) return false;
+    if (lg === 'kurang' && (sk >= 75 || sk === 0)) return false;
+    if (lg === 'kosong' && sk > 13) return false;
+    if (q) {
+      const hay = [s.nama, s.nis, ...(c.keahlian || []), ...(c.sertifikat || []).map(x => x.nama), c.ringkasan].join(' ').toLowerCase();
+      if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  }).sort((a, b) => skorCv(b) - skorCv(a) || (a.nama < b.nama ? -1 : 1));
+  $('#cvTb2').innerHTML = list.map(s => {
+    const c = cvDari(s.id) || {}, sk = skorCv(s);
+    return `<tr data-sw="${s.id}" tabindex="0">
+      <td><div class="pt-nama">${esc(s.nama)}</div><div class="pt-sub">${esc(s.kelas)} · ${s.jk === 'P' ? 'P' : s.jk === 'L' ? 'L' : '–'}${s.rencana_lulus ? ' · ' + esc(s.rencana_lulus) : ''}</div></td>
+      <td class="c-kelas mono">${c.tinggi_cm ? c.tinggi_cm + ' cm' : '–'}${c.berat_kg ? ' / ' + c.berat_kg + ' kg' : ''}</td>
+      <td class="c-pt">${(c.keahlian || []).slice(0, 4).map(k => `<span class="chip">${esc(k)}</span>`).join('') || '<span class="muted">—</span>'}${(c.keahlian || []).length > 4 ? `<span class="chip muted">+${c.keahlian.length - 4}</span>` : ''}</td>
+      <td class="c-per"><div class="per">${sk}%<span class="meter ${sk < 50 ? 'full' : ''}"><i style="width:${sk}%"></i></span></div></td>
+    </tr>`;
+  }).join('');
+  $('#cvCount').textContent = `${list.length} siswa`;
+  const empty = $('#cvEmpty');
+  if (!list.length) { empty.classList.remove('hidden'); empty.innerHTML = '<b>Nggak ada siswa yang cocok</b>Longgarin filter tinggi badan atau keahlian.'; }
+  else empty.classList.add('hidden');
+
+  const semua = S.siswa.filter(s => s.status_siswa === 'aktif'), sk = semua.map(skorCv);
+  $('#kcLengkap').textContent = sk.filter(v => v >= 75).length;
+  $('#kcLengkapSub').textContent = `/ ${semua.length}`;
+  $('#kcKosong').textContent = sk.filter(v => v <= 13).length;
+  $('#kcFoto').textContent = semua.filter(s => (cvDari(s.id) || {}).foto_url).length;
+  $('#kcRata').textContent = (sk.length ? Math.round(sk.reduce((a, b) => a + b, 0) / sk.length) : 0) + '%';
+
+  const hit = new Map();
+  S.cv.forEach(c => (c.keahlian || []).forEach(k => { const key = k.trim(); if (key) hit.set(key, (hit.get(key) || 0) + 1); }));
+  const top = [...hit].map(([nama, n]) => ({ nama, n, attr: `data-skill="${esc(nama)}" style="cursor:pointer" title="Cari siswa dengan keahlian ${esc(nama)}"` })).sort((a, b) => b.n - a.n).slice(0, 10);
+  const ol = $('#cvSkill'); ol.innerHTML = tallyHtml(top, 'Belum ada siswa yang ngisi keahlian.'); animasiBar(ol);
+}
+['#cvQ', '#cvTb'].forEach(id => $(id).oninput = renderCvStaf);
+['#cvKelas', '#cvRencana', '#cvJk', '#cvLengkap'].forEach(id => $(id).onchange = renderCvStaf);
+$('#cvTb2').onclick = e => { const tr = e.target.closest('tr[data-sw]'); if (tr) bukaCv(+tr.dataset.sw); };
+$('#cvTb2').onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-sw]'); if (tr) bukaCv(+tr.dataset.sw); } };
+$('#cvSkill').onclick = e => { const li = e.target.closest('li[data-skill]'); if (li) { $('#cvQ').value = li.dataset.skill.toLowerCase(); renderCvStaf(); } };
+
+async function urlFotoCv(path) {
+  if (!path) return null;
+  if (fotoCvUrl.has(path)) return fotoCvUrl.get(path);
+  const { data } = await sb.storage.from('cv').createSignedUrl(path, 3600);
+  if (data && data.signedUrl) fotoCvUrl.set(path, data.signedUrl);
+  return data && data.signedUrl;
+}
+
+// HTML CV — dipakai di drawer, halaman siswa, dan cetak
+function htmlCv(s, fotoSrc) {
+  const c = cvDari(s.id) || {}, i = S.info.get(s.id) || { ps: [] };
+  const pkl = i.ps.filter(p => ['aktif', 'selesai'].includes(p.status));
+  const lahir = c.tgl_lahir || s.tgl_lahir;
+  const baris = (k, v) => v ? `<tr><td>${k}</td><td>${v}</td></tr>` : '';
+  return `<article class="cv">
+    <header class="cv-head">
+      <div class="cv-foto">${fotoSrc ? `<img src="${fotoSrc}" alt="Foto ${esc(s.nama)}">` : '<span>FOTO</span>'}</div>
+      <div><h1>${esc(s.nama)}</h1>
+        <p>${esc(s.jurusan)} · SMK Mitra Industri 02</p>
+        <p class="mono">${esc([c.hp || s.hp, c.email].filter(Boolean).join(' · '))}</p></div>
+    </header>
+    ${c.ringkasan ? `<section><h2>Tentang saya</h2><p>${esc(c.ringkasan)}</p></section>` : ''}
+    <section><h2>Data diri</h2><table class="cv-tbl">
+      ${baris('Tempat, tgl lahir', esc([c.tempat_lahir, lahir ? tgl(lahir) : ''].filter(Boolean).join(', ')))}
+      ${baris('Jenis kelamin', s.jk === 'L' ? 'Laki-laki' : s.jk === 'P' ? 'Perempuan' : '')}
+      ${baris('Tinggi / berat', c.tinggi_cm || c.berat_kg ? `${c.tinggi_cm || '–'} cm / ${c.berat_kg || '–'} kg` : '')}
+      ${baris('Alamat', esc(s.alamat_rumah))}
+      ${baris('SIM', esc(c.sim))}
+      ${baris('Bahasa', esc(c.bahasa))}
+      ${baris('Pendidikan', `SMK Mitra Industri 02 — ${esc(s.jurusan)}, angkatan ${s.angkatan}`)}
+    </table></section>
+    ${(c.keahlian || []).length ? `<section><h2>Keahlian</h2><p>${c.keahlian.map(k => `<span class="chip">${esc(k)}</span>`).join(' ')}</p></section>` : ''}
+    ${pkl.length || (c.pengalaman || []).length ? `<section><h2>Pengalaman</h2><ul class="cv-list">
+      ${pkl.map(p => `<li><b>Praktik Kerja Lapangan — ${esc(ptNama(p.perusahaan_id))}</b>${p.divisi ? ', ' + esc(p.divisi) : ''}<br><span class="mono">${tgl(p.tgl_mulai)} – ${p.status === 'aktif' ? 'sekarang' : tgl(p.tgl_selesai)}</span></li>`).join('')}
+      ${(c.pengalaman || []).map(x => `<li><b>${esc(x.posisi || '')}${x.tempat ? ' — ' + esc(x.tempat) : ''}</b><br><span class="mono">${esc(x.tahun || '')}</span>${x.uraian ? '<br>' + esc(x.uraian) : ''}</li>`).join('')}
+    </ul></section>` : ''}
+    ${(c.sertifikat || []).length ? `<section><h2>Sertifikat</h2><ul class="cv-list">${c.sertifikat.map(x => `<li><b>${esc(x.nama)}</b>${x.penerbit ? ' — ' + esc(x.penerbit) : ''}${x.tahun ? ` <span class="mono">(${esc(x.tahun)})</span>` : ''}</li>`).join('')}</ul></section>` : ''}
+    ${(c.organisasi || []).length ? `<section><h2>Organisasi</h2><ul class="cv-list">${c.organisasi.map(x => `<li><b>${esc(x.nama)}</b>${x.jabatan ? ' — ' + esc(x.jabatan) : ''}${x.tahun ? ` <span class="mono">(${esc(x.tahun)})</span>` : ''}</li>`).join('')}</ul></section>` : ''}
+  </article>`;
+}
+
+function checklistCv(s) {
+  const it = itemCv(s), sk = skorCv(s);
+  return `<div class="cv-skor"><div class="per">Kelengkapan CV <b>${sk}%</b><span class="meter ${sk < 50 ? 'full' : ''}"><i style="width:${sk}%"></i></span></div>
+    <ul class="cek-list">${it.map(([l, ok]) => `<li class="${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${l}</li>`).join('')}</ul></div>`;
+}
+
+async function bukaCv(sid, diam) {
+  const s = S.sById.get(sid); if (!s) return;
+  S.ctx = { t: 'cv', id: sid };
+  $('#dKode').textContent = 'CV · ' + s.kelas;
+  $('#dTitle').textContent = s.nama;
+  const c = cvDari(sid) || {};
+  $('#dBody').innerHTML = checklistCv(s) + `<div class="cv-wrap" id="cvPrev">${htmlCv(s, null)}</div>`;
+  $('#dFoot').innerHTML = `<button class="btn btn-ghost" onclick="bukaSiswa(${sid})">Data PKL</button><span class="spacer"></span>
+    <button class="btn" onclick="cetakCv(${sid})">Cetak CV</button><button class="btn btn-primary" onclick="bukaFormCv(${sid})">Edit CV</button>`;
+  drawer(true, diam);
+  if (c.foto_url) { const u = await urlFotoCv(c.foto_url); if (u && S.ctx && S.ctx.id === sid) $('#cvPrev').innerHTML = htmlCv(s, u); }
+}
+async function cetakCv(sid) {
+  const s = S.sById.get(sid), c = cvDari(sid) || {};
+  const u = await urlFotoCv(c.foto_url);
+  $('#cetak').className = 'cvp';
+  $('#cetak').innerHTML = htmlCv(s, u);
+  const img = $('#cetak img');
+  if (img && !img.complete) await new Promise(r => { img.onload = img.onerror = r; setTimeout(r, 3000); });
+  window.print();
+  setTimeout(() => { $('#cetak').className = ''; }, 500);
+}
+
+/* ----- form CV (siswa & staf) ----- */
+let FOTO_CV = null;
+function barisDinamis(id, kolom, data) {
+  const row = (d = {}) => `<div class="dyn-row">${kolom.map(([k, ph, w]) => `<input data-k="${k}" placeholder="${ph}" value="${esc(d[k] || '')}" style="flex:${w || 1}">`).join('')}
+    <button type="button" class="btn btn-ghost btn-sm" aria-label="Hapus baris" onclick="this.parentElement.remove()">×</button></div>`;
+  return `<div class="dyn" id="${id}">${(data || []).map(row).join('')}</div>
+    <button type="button" class="btn btn-sm" onclick="this.previousElementSibling.insertAdjacentHTML('beforeend', ${esc(JSON.stringify(row()))})">+ Tambah</button>`;
+}
+const bacaDinamis = id => [...document.querySelectorAll(`#${id} .dyn-row`)].map(r => {
+  const o = {}; r.querySelectorAll('input').forEach(i => { if (i.value.trim()) o[i.dataset.k] = i.value.trim(); }); return o;
+}).filter(o => Object.keys(o).length);
+
+async function bukaFormCv(sid) {
+  const s = S.sById.get(sid); if (!s) return;
+  const c = cvDari(sid) || {};
+  S.ctx = { t: 'form' }; FOTO_CV = null;
+  $('#dKode').textContent = s.nama;
+  $('#dTitle').textContent = 'Isi CV';
+  const v = k => esc(c[k] ?? '');
+  $('#dBody').innerHTML = `<form id="fCv" novalidate>
+    <div class="sec">Foto</div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="cv-foto kecil" id="cvFotoPrev"><span>FOTO</span></div>
+      <div><label class="btn btn-sm">Pilih foto<input type="file" id="cv_file" accept="image/*" hidden></label>
+        <div class="hint" style="margin-top:6px">Foto formal, latar polos, kelihatan wajah. Otomatis dikecilin.</div></div>
+    </div>
+    <div class="sec">Data diri</div>
+    <div class="two">
+      <div class="fld"><label for="cv_tmp">Tempat lahir</label><input id="cv_tmp" value="${v('tempat_lahir')}" placeholder="Pati"></div>
+      <div class="fld"><label for="cv_tgl">Tanggal lahir</label><input id="cv_tgl" type="date" value="${esc(c.tgl_lahir || s.tgl_lahir || '')}"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="cv_hp">No. HP / WA</label><input id="cv_hp" type="tel" inputmode="tel" value="${esc(c.hp || s.hp || '')}" placeholder="08xxxxxxxxxx"></div>
+      <div class="fld"><label for="cv_email">Email</label><input id="cv_email" type="email" value="${v('email')}" placeholder="nama@gmail.com"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="cv_tb">Tinggi badan (cm)</label><input id="cv_tb" type="number" inputmode="numeric" min="100" max="220" value="${v('tinggi_cm')}" class="mono"></div>
+      <div class="fld"><label for="cv_bb">Berat badan (kg)</label><input id="cv_bb" type="number" inputmode="numeric" min="25" max="200" value="${v('berat_kg')}" class="mono"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="cv_sim">SIM</label><input id="cv_sim" value="${v('sim')}" placeholder="C"></div>
+      <div class="fld"><label for="cv_bhs">Bahasa</label><input id="cv_bhs" value="${v('bahasa')}" placeholder="Indonesia, Inggris dasar"></div>
+    </div>
+    <div class="sec">Tentang diri</div>
+    <div class="fld"><label for="cv_ring">Ringkasan singkat</label><textarea id="cv_ring" placeholder="Contoh: Siswa Mekatronika yang terbiasa wiring panel dan program PLC Omron. Teliti, disiplin, siap kerja shift.">${v('ringkasan')}</textarea>
+      <span class="hint">2–3 kalimat. HRD baca ini duluan.</span></div>
+    <div class="fld"><label for="cv_skill">Keahlian</label><input id="cv_skill" value="${esc((c.keahlian || []).join(', '))}" list="dlSkill" placeholder="PLC Omron, Wiring panel, AutoCAD">
+      <span class="hint">Pisah pakai koma. Minimal 3.</span></div>
+    <datalist id="dlSkill">${SARAN_SKILL.map(k => `<option value="${esc(k)}">`).join('')}</datalist>
+    <div class="sec">Sertifikat</div>
+    ${barisDinamis('cvSert', [['nama', 'Nama sertifikat', 2], ['penerbit', 'Penerbit'], ['tahun', 'Tahun', .6]], c.sertifikat)}
+    <div class="sec">Pengalaman lain</div>
+    <p class="pt-sub" style="margin:-4px 0 8px">PKL otomatis masuk dari data sekolah. Isi di sini kerja paruh waktu, magang lain, proyek, lomba.</p>
+    ${barisDinamis('cvPeng', [['posisi', 'Posisi / kegiatan', 1.4], ['tempat', 'Tempat'], ['tahun', 'Tahun', .6]], c.pengalaman)}
+    <div class="sec">Organisasi</div>
+    ${barisDinamis('cvOrg', [['nama', 'Organisasi / ekskul', 1.4], ['jabatan', 'Jabatan'], ['tahun', 'Tahun', .6]], c.organisasi)}
+    <div class="err hidden" id="fErr"></div></form>`;
+  $('#cv_file').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { FOTO_CV = await kompres(f, 600, 0.8); $('#cvFotoPrev').innerHTML = `<img src="${URL.createObjectURL(FOTO_CV)}" alt="Foto baru">`; }
+    catch (er) { toast('Foto nggak kebaca, coba foto lain', true); }
+  };
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="${isStaf() ? `bukaCv(${sid})` : 'drawer(false)'}">Batal</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanCv(${sid})">Simpan CV</button>`;
+  $('#fCv').onsubmit = e => { e.preventDefault(); simpanCv(sid); };
+  drawer(true);
+  if (c.foto_url) { const u = await urlFotoCv(c.foto_url); if (u && !FOTO_CV && $('#cvFotoPrev')) $('#cvFotoPrev').innerHTML = `<img src="${u}" alt="Foto">`; }
+}
+
+async function simpanCv(sid) {
+  const err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const g = id => $(id).value.trim() || null, n = id => { const x = parseInt($(id).value, 10); return isNaN(x) ? null : x; };
+  const lama = cvDari(sid) || {};
+  const data = {
+    siswa_id: sid, tempat_lahir: g('#cv_tmp'), tgl_lahir: g('#cv_tgl'), hp: g('#cv_hp'), email: g('#cv_email'),
+    tinggi_cm: n('#cv_tb'), berat_kg: n('#cv_bb'), sim: g('#cv_sim'), bahasa: g('#cv_bhs'), ringkasan: g('#cv_ring'),
+    keahlian: [...new Set(($('#cv_skill').value || '').split(',').map(x => x.trim()).filter(Boolean))],
+    sertifikat: bacaDinamis('cvSert'), pengalaman: bacaDinamis('cvPeng'), organisasi: bacaDinamis('cvOrg'),
+    updated_at: new Date().toISOString(),
+  };
+  if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return gagal('Format email belum bener.');
+  if (data.tinggi_cm && (data.tinggi_cm < 100 || data.tinggi_cm > 220)) return gagal('Tinggi badan kayaknya salah ketik (100–220 cm).');
+  if (data.berat_kg && (data.berat_kg < 25 || data.berat_kg > 200)) return gagal('Berat badan kayaknya salah ketik (25–200 kg).');
+  const btn = $('#btnSimpan'); btn.disabled = true; btn.textContent = 'Menyimpan…';
+  if (FOTO_CV) {
+    const path = `${sid}/foto-${Date.now()}.jpg`;
+    const up = await sb.storage.from('cv').upload(path, FOTO_CV, { contentType: 'image/jpeg' });
+    if (up.error) { btn.disabled = false; btn.textContent = 'Simpan CV'; return gagal('Upload foto gagal: ' + up.error.message); }
+    data.foto_url = path;
+  }
+  const { error } = await sb.from('cv_siswa').upsert(data, { onConflict: 'siswa_id' });
+  btn.disabled = false; btn.textContent = 'Simpan CV';
+  if (error) return gagal('Gagal simpan: ' + pesanError(error));
+  if (FOTO_CV && lama.foto_url) sb.storage.from('cv').remove([lama.foto_url]);
+  FOTO_CV = null;
+  toast('CV tersimpan'); await muat();
+  if (isStaf()) bukaCv(sid); else drawer(false);
+}
+
+/* ----- CV Saya (siswa) ----- */
+async function renderCvSaya() {
+  if (isStaf()) return;
+  const box = $('#cvSayaBody'), s = S.siswa[0];
+  if (!s) { box.innerHTML = '<div class="empty"><b>Akun lu belum nyambung ke data siswa</b>Lapor ke admin PKL.</div>'; return; }
+  box.innerHTML = checklistCv(s) + `<div class="links" style="margin:12px 0 16px"><button class="btn btn-primary" onclick="bukaFormCv(${s.id})">Isi / ubah CV</button>
+    <button class="btn" onclick="cetakCv(${s.id})">Cetak / simpan PDF</button></div><div class="cv-wrap" id="cvSayaPrev">${htmlCv(s, null)}</div>`;
+  const c = cvDari(s.id) || {};
+  if (c.foto_url) { const u = await urlFotoCv(c.foto_url); if (u && $('#cvSayaPrev')) $('#cvSayaPrev').innerHTML = htmlCv(s, u); }
+}
 
 /* ================= GANTI PASSWORD ================= */
 $('#formGanti').onsubmit = async e => {
