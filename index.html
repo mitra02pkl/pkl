@@ -220,6 +220,56 @@ tbody tr.nonaktif{opacity:.55}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* ---------- modul 02 ---------- */
+.b-nav{color:var(--navy);background:var(--navy-tint)}
+.tag2{font-family:var(--mono);font-size:10.5px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--navy);margin-left:8px;vertical-align:2px;letter-spacing:.04em}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);align-self:center;margin-left:auto;white-space:nowrap}
+.muted{color:var(--muted)}
+.per{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.per small{display:block;color:var(--muted);font-size:11.5px}
+.per .meter{display:block;width:110px;margin-top:5px}
+.notice{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:var(--r-md);padding:11px 14px;margin-bottom:10px}
+.notice p{margin:0;flex:1;min-width:220px}
+.notice b{font-family:var(--mono)}
+.board + .board{border-top:1px solid var(--line)}
+.soon{list-style:none;margin:0;padding:0}
+.soon li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px dashed var(--line);cursor:pointer}
+.soon li:hover .nm{color:var(--navy)}
+.soon .nm{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soon .sb{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:1}
+.soon .dt{font-family:var(--mono);font-size:12.5px;font-weight:700;grid-row:1/3;grid-column:2;align-self:center;text-align:right}
+.ringkas{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.now{border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:var(--r-md);padding:14px 16px}
+.now.aju{border-left-color:var(--muted);border-left-style:dashed}
+.now-pt{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.now-per{font-family:var(--mono);font-size:13px;margin-top:8px}
+.now .meter{display:block;width:100%;height:6px;margin-top:8px;border-radius:3px}
+.now .meter i{border-radius:3px}
+.now .links{margin:12px 0 0}
+.riwayat{list-style:none;margin:0;padding:0}
+.riwayat li{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:var(--r-sm);margin-bottom:6px}
+.riwayat li.aktif{border-left-color:var(--navy)}
+.riwayat li.ditarik{border-left-color:var(--red)}
+.riwayat li.klik{cursor:pointer}
+.riwayat li.klik:hover{border-color:var(--navy)}
+.riwayat .r1{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.riwayat .r2{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px}
+.riwayat .r3{font-size:12.5px;color:var(--muted);margin-top:4px}
+.kasus li{border-left-color:var(--red)}
+.siswa-list li.klik{cursor:pointer}
+.siswa-list li.klik:hover{border-color:var(--navy)}
+.saya{padding:20px 22px;max-width:720px}
+.btn-sm{padding:6px 10px;font-size:13px}
+.btn[data-yakin]{border-color:var(--red);color:var(--red)}
+@media (max-width:720px){
+  td.c-kelas{display:inline;color:var(--muted);font-size:13px;font-family:var(--mono)}
+  td.c-status{margin-top:8px}
+  td.c-pt{margin-top:6px}
+  td.c-per{margin-top:4px}
+  .per .meter{width:100%}
+  .saya{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -246,8 +296,9 @@ tbody tr.nonaktif{opacity:.55}
     </div>
     <nav class="nav" aria-label="Menu">
       <div class="nav-label">PKL</div>
-      <a class="on" href="#" aria-current="page"><span class="no">01</span>Data PT</a>
-      <a class="off" aria-disabled="true"><span class="no">02</span>Penempatan &amp; Kos</a>
+      <a data-view="pt" href="#pt"><span class="no">01</span>Data PT</a>
+      <a data-view="siswa" href="#siswa" class="staf"><span class="no">02</span>Siswa &amp; Penempatan</a>
+      <a data-view="saya" href="#saya" class="siswa-only"><span class="no">02</span>PKL Saya</a>
       <a class="off" aria-disabled="true"><span class="no">03</span>Monitoring</a>
       <a class="off" aria-disabled="true"><span class="no">04</span>Nilai PKL</a>
       <a class="off" aria-disabled="true"><span class="no">05</span>Keterserapan</a>
@@ -267,56 +318,135 @@ tbody tr.nonaktif{opacity:.55}
   </aside>
 
   <main>
-    <div class="head">
-      <div>
-        <span class="live" id="live"><i></i><span>Menyambung…</span></span>
-        <h2>Data PT Tempat PKL</h2>
-      </div>
-      <button class="btn btn-primary staf" id="btnTambah">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        Tambah PT
-      </button>
-    </div>
-
-    <section class="kpis staf" aria-label="Ringkasan">
-      <div class="kpi"><span>PT aktif</span><b id="kPt">0</b></div>
-      <div class="kpi"><span>Siswa sedang PKL</span><b id="kSiswa">0</b><small id="kKuota"></small></div>
-      <div class="kpi"><span>Kursi masih kosong</span><b id="kSisa">0</b></div>
-      <div class="kpi alert"><span>MoU perlu diurus</span><b id="kMou">0</b></div>
-    </section>
-
-    <div class="grid">
-      <section class="panel">
-        <div class="toolbar">
-          <label class="search">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="q" type="search" placeholder="Cari nama PT, bidang, kota, kontak…" aria-label="Cari PT">
-          </label>
-          <select class="f" id="fKota" aria-label="Filter kota"><option value="">Semua kota</option></select>
-          <select class="f staf" id="fMou" aria-label="Filter MoU">
-            <option value="">Semua MoU</option>
-            <option value="habis">MoU habis</option>
-            <option value="segera">Segera habis</option>
-            <option value="kosong">Belum ada MoU</option>
-            <option value="nonaktif">PT nonaktif</option>
-          </select>
+    <!-- ========== 01 DATA PT ========== -->
+    <section class="view hidden" id="v-pt">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>Data PT Tempat PKL</h2>
         </div>
-        <table>
-          <thead><tr>
-            <th>Perusahaan</th><th>Kota</th><th>Kontak</th>
-            <th class="num staf">Siswa / Kuota</th><th class="staf">MoU</th>
-          </tr></thead>
-          <tbody id="tb"></tbody>
-        </table>
-        <div class="empty hidden" id="empty"></div>
+        <button class="btn btn-primary staf" id="btnTambah">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah PT
+        </button>
+      </div>
+
+      <section class="kpis staf" aria-label="Ringkasan PT">
+        <div class="kpi"><span>PT aktif</span><b id="kPt">0</b></div>
+        <div class="kpi"><span>Siswa sedang PKL</span><b id="kSiswa">0</b><small id="kKuota"></small></div>
+        <div class="kpi"><span>Kursi masih kosong</span><b id="kSisa">0</b></div>
+        <div class="kpi alert"><span>MoU perlu diurus</span><b id="kMou">0</b></div>
       </section>
 
-      <aside class="panel board staf">
-        <h3>Siswa aktif per PT</h3>
-        <p>Yang lagi PKL sekarang, terbanyak di atas.</p>
-        <ol class="tally" id="tally"></ol>
-      </aside>
-    </div>
+      <div class="grid">
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="q" type="search" placeholder="Cari nama PT, bidang, kota, kontak…" aria-label="Cari PT">
+            </label>
+            <select class="f" id="fKota" aria-label="Filter kota"><option value="">Semua kota</option></select>
+            <select class="f staf" id="fMou" aria-label="Filter MoU">
+              <option value="">Semua MoU</option>
+              <option value="habis">MoU habis</option>
+              <option value="segera">Segera habis</option>
+              <option value="kosong">Belum ada MoU</option>
+              <option value="nonaktif">PT nonaktif</option>
+            </select>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Perusahaan</th><th>Kota</th><th>Kontak</th>
+              <th class="num staf">Siswa / Kuota</th><th class="staf">MoU</th>
+            </tr></thead>
+            <tbody id="tb"></tbody>
+          </table>
+          <div class="empty hidden" id="empty"></div>
+        </section>
+
+        <aside class="panel board staf">
+          <h3>Siswa aktif per PT</h3>
+          <p>Yang lagi PKL sekarang, terbanyak di atas.</p>
+          <ol class="tally" id="tally"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 02 SISWA & PENEMPATAN (staf) ========== -->
+    <section class="view hidden" id="v-siswa">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>Siswa &amp; Penempatan</h2>
+        </div>
+        <button class="btn btn-primary admin-only" id="btnTambahSiswa">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah siswa
+        </button>
+      </div>
+
+      <section class="kpis" aria-label="Ringkasan siswa">
+        <div class="kpi"><span>Sedang PKL</span><b id="kwPkl">0</b><small id="kwTotal"></small></div>
+        <div class="kpi"><span>Menunggu mulai</span><b id="kwAju">0</b></div>
+        <div class="kpi"><span>Selesai PKL</span><b id="kwSel">0</b><small id="kwDua"></small></div>
+        <div class="kpi alert"><span>Belum dapat tempat</span><b id="kwBelum">0</b><small id="kwMasalah"></small></div>
+      </section>
+
+      <div id="swTindak"></div>
+
+      <div class="grid">
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="swQ" type="search" placeholder="Cari nama, NIS, PT…" aria-label="Cari siswa">
+            </label>
+            <select class="f" id="swKelas" aria-label="Filter kelas"><option value="">Semua kelas</option></select>
+            <select class="f" id="swStatus" aria-label="Filter status">
+              <option value="">Semua status</option>
+              <option value="pkl">Sedang PKL</option>
+              <option value="lewat">Lewat tanggal selesai</option>
+              <option value="diajukan">Menunggu mulai</option>
+              <option value="telat">Lewat tanggal mulai</option>
+              <option value="selesai">Selesai PKL</option>
+              <option value="belum">Belum dapat tempat</option>
+              <option value="masalah">Belum PKL karena catatan</option>
+              <option value="dua">PKL 2 kali atau lebih</option>
+            </select>
+            <span class="count" id="swCount"></span>
+          </div>
+          <table>
+            <thead><tr><th>Siswa</th><th>Kelas</th><th>Status</th><th>Tempat PKL</th><th>Periode</th></tr></thead>
+            <tbody id="swTb"></tbody>
+          </table>
+          <div class="empty hidden" id="swEmpty"></div>
+        </section>
+
+        <aside class="panel">
+          <div class="board">
+            <h3>Belum dapat tempat</h3>
+            <p>Per kelas, terbanyak di atas. Klik buat lihat anaknya.</p>
+            <ol class="tally" id="swTally"></ol>
+          </div>
+          <div class="board">
+            <h3>Selesai 30 hari ke depan</h3>
+            <p>Siapin penarikan atau perpanjangan.</p>
+            <ul class="soon" id="swSoon"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 02 PKL SAYA (siswa) ========== -->
+    <section class="view hidden" id="v-saya">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>PKL Saya</h2>
+        </div>
+      </div>
+      <section class="panel saya" id="sayaBody"></section>
+    </section>
   </main>
 </div>
 
@@ -337,17 +467,19 @@ tbody tr.nonaktif{opacity:.55}
 
 <script>
 /* ================= KONFIG ================= */
-// Isi dari Supabase > Project Settings > API. Anon/publishable key memang aman ditaruh di sini (dijaga RLS).
-// JANGAN pernah taruh service_role / sb_secret di file ini.
+// Anon/publishable key memang aman ditaruh di sini (dijaga RLS). JANGAN taruh service_role / sb_secret di file ini.
 const SB_URL  = 'https://nnlccqbrfbeodmnudghp.supabase.co';
 const SB_ANON = 'sb_publishable_Uf9FyC0J_QQakgrNEIl20A_zIeLJtRA';
-const DOMAIN_NIS = 'siswa.pkl.local';   // login siswa: NIS -> NIS@DOMAIN_NIS (samain dengan saat bikin akun)
+const DOMAIN_NIS = 'siswa.pkl.local';   // login siswa: NIS -> NIS@DOMAIN_NIS
 const MOU_WARN_HARI = 60;
+const SEGERA_HARI = 30;
 
 const sb = window.supabase.createClient(SB_URL, SB_ANON, { auth: { persistSession: true, autoRefreshToken: true } });
 
-const S = { me: null, pt: [], aktif: [], channel: null, editId: null };
+const S = { me: null, pt: [], pen: [], siswa: [], kos: [], kasus: [], guru: [], periode: [], aktif: [],
+            sById: new Map(), info: new Map(), channel: null, editId: null, ctx: null, view: null };
 const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isStaf = () => S.me && (S.me.peran === 'admin' || S.me.peran === 'guru');
 const isAdmin = () => S.me && S.me.peran === 'admin';
@@ -396,42 +528,77 @@ async function mulai() {
   S.me = prof;
   $('#meNama').textContent = prof.nama;
   $('#mePeran').textContent = prof.peran;
-  document.querySelectorAll('.staf').forEach(el => el.classList.toggle('hidden', !isStaf()));
-  $('.grid').classList.toggle('solo', !isStaf());
+  $$('.staf').forEach(el => el.classList.toggle('hidden', !isStaf()));
+  $$('.siswa-only').forEach(el => el.classList.toggle('hidden', isStaf()));
+  $$('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin()));
+  $('#v-pt .grid').classList.toggle('solo', !isStaf());
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  keView(location.hash.slice(1));
   await muat();
   dengarRealtime();
 }
 
+/* ================= NAVIGASI ================= */
+function keView(v) {
+  const boleh = isStaf() ? ['pt', 'siswa'] : ['pt', 'saya'];
+  if (!boleh.includes(v)) v = isStaf() ? 'siswa' : 'saya';
+  S.view = v;
+  $$('.view').forEach(el => el.classList.toggle('hidden', el.id !== 'v-' + v));
+  $$('.nav a[data-view]').forEach(a => {
+    const on = a.dataset.view === v;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => { if (S.me) keView(location.hash.slice(1)); });
+
 /* ================= DATA ================= */
 async function muat() {
-  const q1 = sb.from('perusahaan').select('*').order('nama');
-  const q2 = isStaf()
-    ? sb.from('penempatan').select('id,perusahaan_id,siswa(nama,kelas)').eq('status', 'aktif')
-    : Promise.resolve({ data: [] });
-  const [a, b] = await Promise.all([q1, q2]);
-  if (a.error) return toast('Gagal ambil data PT: ' + a.error.message, true);
-  S.pt = a.data || [];
-  S.aktif = (b && b.data) || [];
-  isiFilterKota();
-  render();
+  const staf = isStaf(), kosong = Promise.resolve({ data: [] });
+  const r = await Promise.all([
+    sb.from('perusahaan').select('*').order('nama'),
+    sb.from('penempatan').select('*').order('id'),
+    sb.from('siswa').select('*').order('kelas').order('nama'),
+    sb.from('kos').select('*').order('id'),
+    staf ? sb.from('kasus_pkl').select('id,siswa_id,penempatan_id,jenis,kategori,kronologi,status,tgl_kejadian').order('tgl_kejadian', { ascending: false }) : kosong,
+    staf ? sb.from('profil_pengguna').select('id,nama,peran').in('peran', ['admin', 'guru']).order('nama') : kosong,
+    sb.from('periode_pkl').select('*').order('tgl_mulai', { ascending: false }),
+  ]);
+  const bad = r.find(x => x.error);
+  if (bad) toast('Sebagian data gagal diambil: ' + pesanError(bad.error), true);
+  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode] = r.map(x => x.data || []);
+  S.sById = new Map(S.siswa.map(s => [s.id, s]));
+  S.ptById = new Map(S.pt.map(p => [p.id, p]));
+  S.aktif = S.pen.filter(p => p.status === 'aktif').map(p => ({ ...p, siswa: S.sById.get(p.siswa_id) }));
+  hitungSiswa();
+  isiFilterKota(); isiFilterKelas();
+  render(); renderSiswa(); renderSaya();
+  segarkanDrawer();
 }
 
 let tunda;
 function dengarRealtime() {
-  S.channel = sb.channel('data-pt')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'perusahaan' }, jadwalMuat)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'penempatan' }, jadwalMuat)
-    .subscribe(st => {
-      const on = st === 'SUBSCRIBED';
-      $('#live').classList.toggle('on', on);
-      $('#live span').textContent = on ? 'Realtime' : 'Offline';
-    });
+  const ch = sb.channel('pkl-mitra02');
+  ['perusahaan', 'penempatan', 'siswa', 'kos', 'kasus_pkl'].forEach(t =>
+    ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, jadwalMuat));
+  S.channel = ch.subscribe(st => {
+    const on = st === 'SUBSCRIBED';
+    $$('.live').forEach(el => { el.classList.toggle('on', on); el.querySelector('span').textContent = on ? 'Realtime' : 'Offline'; });
+  });
 }
 function jadwalMuat() { clearTimeout(tunda); tunda = setTimeout(muat, 400); }
 
-/* ================= TURUNAN ================= */
+/* ================= TURUNAN UMUM ================= */
+const pad = n => String(n).padStart(2, '0');
+const hariStr = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const hariIni = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const selisihHari = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5);
+const ptNama = id => (S.ptById.get(id) || {}).nama || 'PT #' + id;
+const guruNama = id => (S.guru.find(g => g.id === id) || {}).nama;
+const rupiah = n => 'Rp' + new Intl.NumberFormat('id-ID').format(n);
+
 function statusMou(p) {
   if (!p.mou_sampai) return { k: 'kosong', t: 'Belum ada', c: '' };
   const sisa = Math.round((new Date(p.mou_sampai + 'T00:00:00') - hariIni()) / 864e5);
@@ -441,6 +608,7 @@ function statusMou(p) {
 }
 const siswaDi = id => S.aktif.filter(x => x.perusahaan_id === id);
 
+/* ================= 01 DATA PT ================= */
 function isiFilterKota() {
   const sel = $('#fKota'), cur = sel.value;
   const kota = [...new Set(S.pt.map(p => (p.kota || '').trim()).filter(Boolean))].sort();
@@ -448,11 +616,9 @@ function isiFilterKota() {
   sel.value = kota.includes(cur) ? cur : '';
 }
 
-/* ================= RENDER ================= */
 function render() {
   const q = $('#q').value.trim().toLowerCase();
   const kota = $('#fKota').value, mou = $('#fMou').value;
-
   const list = S.pt.filter(p => {
     if (kota && (p.kota || '').trim() !== kota) return false;
     if (mou === 'nonaktif') { if (p.aktif) return false; }
@@ -496,20 +662,23 @@ function renderKpi() {
   $('#kPt').textContent = aktif.length;
   $('#kSiswa').textContent = S.aktif.length;
   $('#kKuota').textContent = kuota ? `/ ${kuota} kuota` : '';
-  $('#kSisa').textContent = sisa;
+  $('#kSisa').textContent = kuota ? sisa : '–';
   $('#kMou').textContent = aktif.filter(p => ['habis', 'segera', 'kosong'].includes(statusMou(p).k)).length;
 }
+
+function tallyHtml(rows, kosong) {
+  if (!rows.length) return `<li style="grid-template-columns:1fr;color:var(--muted)">${kosong}</li>`;
+  const max = rows[0].n || 1;
+  return rows.map((r, i) => `<li ${r.attr || ''}><span class="rk">${pad(i + 1)}</span>
+    <div><div class="nm" title="${esc(r.nama)}">${esc(r.nama)}</div><div class="bar"><i data-w="${r.n / max * 100}"></i></div></div>
+    <span class="val">${r.n}</span></li>`).join('');
+}
+function animasiBar(el) { requestAnimationFrame(() => el.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%')); }
 
 function renderTally() {
   const rows = S.pt.map(p => ({ nama: p.nama, n: siswaDi(p.id).length }))
     .filter(r => r.n > 0).sort((a, b) => b.n - a.n).slice(0, 8);
-  const max = rows[0] ? rows[0].n : 1;
-  const ol = $('#tally');
-  if (!rows.length) { ol.innerHTML = '<li style="grid-template-columns:1fr;color:var(--muted)">Belum ada siswa yang ditempatkan.</li>'; return; }
-  ol.innerHTML = rows.map((r, i) => `<li><span class="rk">${String(i + 1).padStart(2, '0')}</span>
-    <div><div class="nm" title="${esc(r.nama)}">${esc(r.nama)}</div><div class="bar"><i data-w="${r.n / max * 100}"></i></div></div>
-    <span class="val">${r.n}</span></li>`).join('');
-  requestAnimationFrame(() => ol.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%'));
+  const ol = $('#tally'); ol.innerHTML = tallyHtml(rows, 'Belum ada siswa yang ditempatkan.'); animasiBar(ol);
 }
 
 $('#q').oninput = render; $('#fKota').onchange = render; $('#fMou').onchange = render;
@@ -518,59 +687,68 @@ $('#tb').onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest
 $('#btnTambah').onclick = () => bukaForm();
 
 /* ================= DRAWER ================= */
-function drawer(on) {
+function drawer(on, diam) {
   $('#drawer').classList.toggle('on', on); $('#scrim').classList.toggle('on', on);
-  if (on) setTimeout(() => { const f = $('#dBody input'); (f || $('#dTutup')).focus(); }, 230);
+  if (!on) S.ctx = null;
+  if (on && !diam) setTimeout(() => { const f = $('#dBody input, #dBody select, #dBody textarea'); (f || $('#dTutup')).focus(); }, 230);
 }
 $('#scrim').onclick = () => drawer(false);
 $('#dTutup').onclick = () => drawer(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
+// realtime: kalau drawer lagi nampilin detail (bukan form), gambar ulang biar datanya ikut segar
+function segarkanDrawer() {
+  if (!$('#drawer').classList.contains('on') || !S.ctx) return;
+  if (S.ctx.t === 'pt') bukaDetail(S.ctx.id, true);
+  else if (S.ctx.t === 'siswa') bukaSiswa(S.ctx.id, true);
+}
 
 const waLink = hp => { const d = String(hp || '').replace(/\D/g, '').replace(/^0/, '62'); return d ? 'https://wa.me/' + d : null; };
+const mapsLink = (lat, lng, alamat) => lat && lng ? `https://www.google.com/maps?q=${lat},${lng}`
+  : alamat ? `https://www.google.com/maps/search/${encodeURIComponent(alamat)}` : null;
+const kv = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
 
-function bukaDetail(id) {
-  const p = S.pt.find(x => x.id === id); if (!p) return;
+function bukaDetail(id, diam) {
+  const p = S.ptById.get(id); if (!p) return drawer(false);
+  S.ctx = { t: 'pt', id };
   const m = statusMou(p), sw = siswaDi(id);
   $('#dKode').textContent = 'PT-' + String(p.id).padStart(4, '0');
   $('#dTitle').textContent = p.nama;
-  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   const wa = waLink(p.kontak_hp);
-  const maps = p.lat && p.lng ? `https://www.google.com/maps?q=${p.lat},${p.lng}`
-    : p.alamat ? `https://www.google.com/maps/search/${encodeURIComponent(p.alamat + ' ' + (p.kota || ''))}` : null;
+  const maps = mapsLink(p.lat, p.lng, p.alamat && (p.alamat + ' ' + (p.kota || '')));
   $('#dBody').innerHTML = `
     <div class="sec">Profil</div>
     <dl class="kv">
-      ${row('Bidang', esc(p.bidang))}
-      ${row('Alamat', esc([p.alamat, p.kota].filter(Boolean).join(', ')))}
-      ${row('Kontak HRD', esc(p.kontak_nama))}
-      ${row('HP', p.kontak_hp ? `<span class="mono">${esc(p.kontak_hp)}</span>` : '')}
-      ${row('Email', esc(p.kontak_email))}
-      ${row('Pembimbing', esc(p.pembimbing_industri))}
-      ${isStaf() ? row('MoU', `<span class="badge ${m.c}"><i></i>${m.t}</span>${p.mou_sampai ? ` <span class="mono" style="color:var(--muted);font-size:12.5px">s.d. ${tgl(p.mou_sampai)}</span>` : ''}`) : ''}
-      ${isStaf() ? row('Kuota', `<span class="mono">${p.kuota_pkl ?? '–'}</span> siswa`) : ''}
-      ${row('Catatan', esc(p.catatan))}
+      ${kv('Bidang', esc(p.bidang))}
+      ${kv('Alamat', esc([p.alamat, p.kota].filter(Boolean).join(', ')))}
+      ${kv('Kontak HRD', esc(p.kontak_nama))}
+      ${kv('HP', p.kontak_hp ? `<span class="mono">${esc(p.kontak_hp)}</span>` : '')}
+      ${kv('Email', esc(p.kontak_email))}
+      ${kv('Pembimbing', esc(p.pembimbing_industri))}
+      ${isStaf() ? kv('MoU', `<span class="badge ${m.c}"><i></i>${m.t}</span>${p.mou_sampai ? ` <span class="mono" style="color:var(--muted);font-size:12.5px">s.d. ${tgl(p.mou_sampai)}</span>` : ''}`) : ''}
+      ${isStaf() ? kv('Kuota', `<span class="mono">${p.kuota_pkl ?? '–'}</span> siswa`) : ''}
+      ${kv('Catatan', esc(p.catatan))}
     </dl>
     <div class="links">
       ${wa ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">Chat WhatsApp</a>` : ''}
       ${maps ? `<a class="btn" href="${maps}" target="_blank" rel="noopener">Buka di Maps</a>` : ''}
     </div>
     ${isStaf() ? `<div class="sec">Sedang PKL di sini · <span class="mono">${sw.length}</span></div>
-      ${sw.length ? `<ul class="siswa-list">${sw.map(s => `<li><span>${esc(s.siswa?.nama)}</span><small>${esc(s.siswa?.kelas)}</small></li>`).join('')}</ul>`
-        : '<p style="color:var(--muted);margin:0">Belum ada siswa aktif di PT ini.</p>'}` : ''}
+      ${sw.length ? `<ul class="siswa-list">${sw.map(s => `<li class="klik" onclick="bukaSiswa(${s.siswa_id})"><span>${esc(s.siswa?.nama)}</span><small>${esc(s.siswa?.kelas)}</small></li>`).join('')}</ul>`
+        : '<p class="muted" style="margin:0">Belum ada siswa aktif di PT ini.</p>'}` : ''}
   `;
   $('#dFoot').innerHTML = isStaf()
     ? `${isAdmin() ? `<button class="btn btn-danger" onclick="hapusPT(${p.id})">Hapus</button>` : ''}<span class="spacer"></span>
        <button class="btn" onclick="toggleAktif(${p.id})">${p.aktif ? 'Nonaktifkan' : 'Aktifkan lagi'}</button>
        <button class="btn btn-primary" onclick="bukaForm(${p.id})">Edit data</button>`
     : `<button class="btn" onclick="drawer(false)">Tutup</button>`;
-  drawer(true);
+  drawer(true, diam);
 }
 
 const FIELDS = ['nama','bidang','alamat','kota','lat','lng','kontak_nama','kontak_hp','kontak_email','pembimbing_industri','mou_sampai','kuota_pkl','catatan'];
 
 function bukaForm(id) {
-  const p = id ? S.pt.find(x => x.id === id) : {};
-  S.editId = id || null;
+  const p = id ? S.ptById.get(id) : {};
+  S.editId = id || null; S.ctx = { t: 'form' };
   $('#dKode').textContent = id ? 'PT-' + String(id).padStart(4, '0') : 'PT baru';
   $('#dTitle').textContent = id ? 'Edit data PT' : 'Tambah PT';
   const v = k => esc(p[k] ?? '');
@@ -589,7 +767,6 @@ function bukaForm(id) {
         <input id="i_maps" placeholder="Tempel link Google Maps atau koordinat -6.71, 111.04" value="${p.lat && p.lng ? `${p.lat}, ${p.lng}` : ''}">
         <span class="hint">Buka Google Maps di laptop, klik lokasinya, copy link dari address bar. Link pendek maps.app.goo.gl nggak kebaca.</span>
       </div>
-
       <div class="sec">Kontak</div>
       <div class="two">
         <div class="fld"><label for="i_kontak_nama">Nama kontak / HRD</label><input id="i_kontak_nama" value="${v('kontak_nama')}"></div>
@@ -597,7 +774,6 @@ function bukaForm(id) {
       </div>
       <div class="fld"><label for="i_kontak_email">Email</label><input id="i_kontak_email" type="email" value="${v('kontak_email')}"></div>
       <div class="fld"><label for="i_pembimbing_industri">Pembimbing industri</label><input id="i_pembimbing_industri" value="${v('pembimbing_industri')}"></div>
-
       <div class="sec">Kerja sama</div>
       <div class="fld"><label for="i_mou_sampai">MoU berlaku sampai</label><input id="i_mou_sampai" type="date" value="${v('mou_sampai')}"><span class="hint">Kosongin kalau belum ada MoU.</span></div>
       <div class="fld"><label for="i_catatan">Catatan</label><textarea id="i_catatan" placeholder="Syarat khusus, jam kerja, seragam, dll.">${v('catatan')}</textarea></div>
@@ -625,10 +801,8 @@ async function simpanPT() {
   const ko = bacaKoordinat($('#i_maps').value);
   if (ko === null) return gagal('Lokasi nggak kebaca. Tempel link Google Maps yang panjang, atau koordinat "lat, lng".');
   Object.assign(data, ko);
-
   const dup = S.pt.find(x => x.nama.trim().toLowerCase() === data.nama.toLowerCase() && x.id !== S.editId);
   if (dup) return gagal(`"${dup.nama}" udah ada di daftar. Edit yang lama aja biar nggak dobel.`);
-
   const btn = $('#btnSimpan'); btn.disabled = true; btn.textContent = 'Menyimpan…';
   const res = S.editId
     ? await sb.from('perusahaan').update(data).eq('id', S.editId).select().single()
@@ -638,12 +812,11 @@ async function simpanPT() {
   toast(S.editId ? 'Perubahan tersimpan' : 'PT ditambahkan');
   await muat();
   bukaDetail(res.data.id);
-
   function gagal(m) { err.textContent = m; err.classList.remove('hidden'); }
 }
 
 async function toggleAktif(id) {
-  const p = S.pt.find(x => x.id === id);
+  const p = S.ptById.get(id);
   if (p.aktif && siswaDi(id).length && !confirm(`Masih ada ${siswaDi(id).length} siswa aktif di ${p.nama}. Tetap nonaktifkan?`)) return;
   const { error } = await sb.from('perusahaan').update({ aktif: !p.aktif }).eq('id', id);
   if (error) return toast('Gagal: ' + pesanError(error), true);
@@ -652,7 +825,7 @@ async function toggleAktif(id) {
 }
 
 async function hapusPT(id) {
-  const p = S.pt.find(x => x.id === id);
+  const p = S.ptById.get(id);
   const ketik = prompt(`Hapus permanen "${p.nama}"?\nKetik HAPUS untuk lanjut. Kalau PT ini pernah dipakai penempatan, mending Nonaktifkan.`);
   if (ketik !== 'HAPUS') return;
   const { error } = await sb.from('perusahaan').delete().eq('id', id);
@@ -660,12 +833,593 @@ async function hapusPT(id) {
   toast('PT dihapus'); drawer(false); await muat();
 }
 
+/* ================= 02 SISWA & PENEMPATAN ================= */
+const SW = {
+  pkl:      { t: 'Sedang PKL',          c: 'b-ok' },
+  lewat:    { t: 'Lewat tgl selesai',   c: 'b-warn' },
+  diajukan: { t: 'Menunggu mulai',      c: 'b-nav' },
+  selesai:  { t: 'Selesai PKL',         c: '' },
+  belum:    { t: 'Belum dapat tempat',  c: 'b-warn' },
+  masalah:  { t: 'Belum PKL · catatan', c: 'b-red' },
+};
+const PS = {
+  diajukan: { t: 'Diajukan', c: 'b-nav' }, aktif: { t: 'Aktif', c: 'b-ok' }, selesai: { t: 'Selesai', c: '' },
+  ditarik: { t: 'Ditarik', c: 'b-red' }, pindah: { t: 'Pindah', c: '' }, batal: { t: 'Batal', c: '' },
+};
+const PERNAH = ['aktif', 'selesai', 'ditarik', 'pindah'];
+const urutPen = (a, b) => (a.tgl_mulai || '9999') < (b.tgl_mulai || '9999') ? -1 : (a.tgl_mulai || '9999') > (b.tgl_mulai || '9999') ? 1 : a.id - b.id;
+const badge = m => `<span class="badge ${m.c}"><i></i>${m.t}</span>`;
+
+function hitungSiswa() {
+  const t = hariStr(), byS = new Map(), kas = new Map();
+  S.pen.forEach(p => { if (!byS.has(p.siswa_id)) byS.set(p.siswa_id, []); byS.get(p.siswa_id).push(p); });
+  S.kasus.forEach(k => { if (k.status === 'selesai') return; if (!kas.has(k.siswa_id)) kas.set(k.siswa_id, []); kas.get(k.siswa_id).push(k); });
+  S.info = new Map();
+  S.siswa.forEach(s => {
+    const ps = (byS.get(s.id) || []).slice().sort(urutPen);
+    const aktif = ps.find(p => p.status === 'aktif');
+    const aju = ps.find(p => p.status === 'diajukan');
+    const pernah = ps.filter(p => PERNAH.includes(p.status));
+    const kasus = kas.get(s.id) || [];
+    let st;
+    if (aktif) st = aktif.tgl_selesai && aktif.tgl_selesai < t ? 'lewat' : 'pkl';
+    else if (aju) st = 'diajukan';
+    else if (pernah.some(p => p.status === 'selesai')) st = 'selesai';
+    else st = kasus.some(k => k.jenis === 'belum_dapat_tempat') ? 'masalah' : 'belum';
+    S.info.set(s.id, {
+      ps, aktif, aju, st, kasus, nPkl: pernah.length,
+      kini: aktif || aju || pernah[pernah.length - 1] || null,
+      telat: !aktif && aju && aju.tgl_mulai && aju.tgl_mulai <= t,
+    });
+  });
+}
+
+function isiFilterKelas() {
+  const sel = $('#swKelas'), cur = sel.value;
+  const kelas = [...new Set(S.siswa.map(s => s.kelas))].sort();
+  sel.innerHTML = '<option value="">Semua kelas</option>' + kelas.map(k => `<option>${esc(k)}</option>`).join('');
+  sel.value = kelas.includes(cur) ? cur : '';
+}
+
+function cocokStatus(i, f) {
+  if (!f) return true;
+  if (f === 'belum') return i.st === 'belum' || i.st === 'masalah';
+  if (f === 'dua') return i.nPkl >= 2;
+  if (f === 'telat') return !!i.telat;
+  return i.st === f;
+}
+
+function selPeriode(p, ringkas) {
+  if (!p) return '<span class="muted">—</span>';
+  const t = hariStr();
+  if (p.status === 'diajukan') return `<div class="per">${p.tgl_mulai ? 'mulai ' + tglP(p.tgl_mulai) : '<span class="muted">tanggal belum ada</span>'}</div>`;
+  const rentang = `${tglP(p.tgl_mulai)} – ${tglP(p.tgl_selesai)}`;
+  if (p.status !== 'aktif' || !p.tgl_mulai || !p.tgl_selesai) return `<div class="per${p.status === 'aktif' ? '' : ' muted'}">${rentang}</div>`;
+  const tot = Math.max(1, selisihHari(p.tgl_mulai, p.tgl_selesai)), jalan = selisihHari(p.tgl_mulai, t);
+  const pct = Math.max(0, Math.min(100, Math.round(jalan / tot * 100))), sisa = selisihHari(t, p.tgl_selesai);
+  return `<div class="per">${rentang}<span class="meter ${sisa < 0 ? 'full' : ''}"><i style="width:${pct}%"></i></span>
+    ${ringkas ? '' : `<small>${sisa < 0 ? `lewat ${-sisa} hari` : sisa === 0 ? 'selesai hari ini' : `sisa ${sisa} hari`}</small>`}</div>`;
+}
+
+function renderSiswa() {
+  if (!isStaf()) return;
+  const q = $('#swQ').value.trim().toLowerCase(), kls = $('#swKelas').value, f = $('#swStatus').value;
+  const list = S.siswa.filter(s => {
+    const i = S.info.get(s.id);
+    if (kls && s.kelas !== kls) return false;
+    if (!cocokStatus(i, f)) return false;
+    if (q) {
+      const hay = [s.nama, s.nis, s.nisn, s.kelas, i.kini ? ptNama(i.kini.perusahaan_id) : ''].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  $('#swTb').innerHTML = list.map(s => {
+    const i = S.info.get(s.id), k = i.kini;
+    let pt;
+    if (k) pt = `<div>${esc(ptNama(k.perusahaan_id))}</div><div class="pt-sub">${[k.divisi, i.st === 'selesai' ? 'terakhir' : ''].filter(Boolean).map(esc).join(' · ')}</div>`;
+    else if (i.kasus.length) pt = `<div class="pt-sub">${esc(i.kasus[0].kronologi || i.kasus[0].kategori)}</div>`;
+    else pt = '<span class="muted">—</span>';
+    return `<tr data-sw="${s.id}" tabindex="0">
+      <td><div class="pt-nama">${esc(s.nama)}${i.nPkl >= 2 ? `<span class="tag2" title="Sudah PKL di ${i.nPkl} tempat">PKL ${i.nPkl}×</span>` : ''}</div><div class="pt-sub mono">${esc(s.nis)}</div></td>
+      <td class="c-kelas">${esc(s.kelas)}</td>
+      <td class="c-status">${badge(SW[i.st])}</td>
+      <td class="c-pt">${pt}</td>
+      <td class="c-per">${selPeriode(k && k.status === 'diajukan' || k && k.status === 'aktif' ? k : i.st === 'selesai' ? k : null)}</td>
+    </tr>`;
+  }).join('');
+  $('#swCount').textContent = `${list.length} dari ${S.siswa.length} siswa`;
+  const empty = $('#swEmpty');
+  if (!list.length) {
+    empty.classList.remove('hidden');
+    empty.innerHTML = S.siswa.length ? '<b>Nggak ada siswa yang cocok</b>Coba kata kunci lain atau reset filter.'
+      : `<b>Belum ada data siswa</b>${isAdmin() ? 'Tambah siswa dulu, atau impor dari rekap.' : 'Minta admin masukin data siswa.'}`;
+  } else empty.classList.add('hidden');
+  renderKpiSiswa(); renderTindak(); renderPapanSiswa();
+}
+
+function renderKpiSiswa() {
+  const n = { pkl: 0, lewat: 0, diajukan: 0, selesai: 0, belum: 0, masalah: 0 }; let dua = 0;
+  S.info.forEach(i => { n[i.st]++; if (i.nPkl >= 2) dua++; });
+  $('#kwPkl').textContent = n.pkl + n.lewat;
+  $('#kwTotal').textContent = `/ ${S.siswa.length} siswa`;
+  $('#kwAju').textContent = n.diajukan;
+  $('#kwSel').textContent = n.selesai;
+  $('#kwDua').textContent = dua ? `${dua} PKL 2×` : '';
+  $('#kwBelum').textContent = n.belum + n.masalah;
+  $('#kwMasalah').textContent = n.masalah ? `${n.masalah} ada catatan` : '';
+}
+
+function tindakan() {
+  const t = hariStr(), seen = new Set();
+  const telat = S.pen.filter(p => p.status === 'diajukan' && p.tgl_mulai && p.tgl_mulai <= t && !S.info.get(p.siswa_id)?.aktif)
+    .sort(urutPen).filter(p => !seen.has(p.siswa_id) && seen.add(p.siswa_id));
+  const lewat = S.pen.filter(p => p.status === 'aktif' && p.tgl_selesai && p.tgl_selesai < t);
+  return { telat, lewat };
+}
+function renderTindak() {
+  const { telat, lewat } = tindakan();
+  $('#swTindak').innerHTML =
+    (telat.length ? `<div class="notice"><p><b>${telat.length}</b> penempatan udah lewat tanggal mulai tapi statusnya masih Diajukan.</p>
+      <button class="btn btn-sm" onclick="setFilter('telat')">Lihat</button>
+      <button class="btn btn-sm btn-primary" onclick="yakin(this, aktifkanTelat)">Aktifkan semua</button></div>` : '') +
+    (lewat.length ? `<div class="notice"><p><b>${lewat.length}</b> siswa udah lewat tanggal selesai tapi statusnya masih Aktif.</p>
+      <button class="btn btn-sm" onclick="setFilter('lewat')">Lihat</button>
+      <button class="btn btn-sm btn-primary" onclick="yakin(this, selesaikanLewat)">Tandai selesai</button></div>` : '');
+}
+async function aktifkanTelat() {
+  const ids = tindakan().telat.map(p => p.id); if (!ids.length) return;
+  const { error } = await sb.from('penempatan').update({ status: 'aktif' }).in('id', ids);
+  if (error) return toast('Gagal: ' + pesanError(error), true);
+  toast(`${ids.length} penempatan diaktifkan`); await muat();
+}
+async function selesaikanLewat() {
+  const ids = tindakan().lewat.map(p => p.id); if (!ids.length) return;
+  const { error } = await sb.from('penempatan').update({ status: 'selesai' }).in('id', ids);
+  if (error) return toast('Gagal: ' + pesanError(error), true);
+  toast(`${ids.length} penempatan ditandai selesai`); await muat();
+}
+function setFilter(f, kelas) {
+  $('#swStatus').value = f; if (kelas !== undefined) $('#swKelas').value = kelas;
+  $('#swQ').value = ''; renderSiswa();
+  $('#swTb').closest('.panel').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+function renderPapanSiswa() {
+  const per = new Map();
+  S.siswa.forEach(s => { const i = S.info.get(s.id); if (i.st === 'belum' || i.st === 'masalah') per.set(s.kelas, (per.get(s.kelas) || 0) + 1); });
+  const rows = [...per].map(([k, n]) => ({ nama: k, n, attr: `data-kelas="${esc(k)}" style="cursor:pointer" title="Lihat yang belum dapat tempat di ${esc(k)}"` }))
+    .sort((a, b) => b.n - a.n);
+  const ol = $('#swTally'); ol.innerHTML = tallyHtml(rows, 'Semua siswa udah punya tempat.'); animasiBar(ol);
+
+  const t = hariStr();
+  const soon = S.pen.filter(p => p.status === 'aktif' && p.tgl_selesai && p.tgl_selesai >= t && selisihHari(t, p.tgl_selesai) <= SEGERA_HARI)
+    .sort((a, b) => a.tgl_selesai < b.tgl_selesai ? -1 : 1);
+  $('#swSoon').innerHTML = soon.length ? soon.map(p => {
+    const s = S.sById.get(p.siswa_id) || {}, d = selisihHari(t, p.tgl_selesai);
+    return `<li data-sw="${p.siswa_id}"><span class="nm">${esc(s.nama)}</span><span class="sb">${esc(ptNama(p.perusahaan_id))}</span>
+      <span class="dt">${d === 0 ? 'hari ini' : d + ' hr'}<br><span class="muted" style="font-weight:500">${tglP(p.tgl_selesai)}</span></span></li>`;
+  }).join('') : '<li style="cursor:default;color:var(--muted);display:block">Nggak ada yang selesai dalam 30 hari.</li>';
+}
+
+$('#swQ').oninput = renderSiswa; $('#swKelas').onchange = renderSiswa; $('#swStatus').onchange = renderSiswa;
+$('#swTb').onclick = e => { const tr = e.target.closest('tr[data-sw]'); if (tr) bukaSiswa(+tr.dataset.sw); };
+$('#swTb').onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-sw]'); if (tr) bukaSiswa(+tr.dataset.sw); } };
+$('#swTally').onclick = e => { const li = e.target.closest('li[data-kelas]'); if (li) setFilter('belum', li.dataset.kelas); };
+$('#swSoon').onclick = e => { const li = e.target.closest('li[data-sw]'); if (li) bukaSiswa(+li.dataset.sw); };
+$('#btnTambahSiswa').onclick = () => bukaFormSiswa();
+
+/* ----- kartu penempatan & kos (dipakai drawer staf & halaman siswa) ----- */
+function kartuPen(p, untukSiswa, bisaEdit) {
+  const pt = S.ptById.get(p.perusahaan_id) || {};
+  const wa = waLink(pt.kontak_hp), maps = mapsLink(pt.lat, pt.lng, pt.alamat && (pt.alamat + ' ' + (pt.kota || '')));
+  const sub = [p.divisi && 'Divisi ' + p.divisi, !untukSiswa && guruNama(p.guru_id) && 'Pembimbing: ' + guruNama(p.guru_id)].filter(Boolean);
+  return `<div class="now ${p.status === 'diajukan' ? 'aju' : ''}">
+    <div class="ringkas">${badge(PS[p.status])}</div>
+    <div class="now-pt">${esc(ptNama(p.perusahaan_id))}</div>
+    ${sub.length ? `<div class="pt-sub">${sub.map(esc).join(' · ')}</div>` : ''}
+    ${untukSiswa && (pt.alamat || pt.kota) ? `<div class="pt-sub">${esc([pt.alamat, pt.kota].filter(Boolean).join(', '))}</div>` : ''}
+    ${selPeriodeBesar(p)}
+    ${wa || maps || bisaEdit ? `<div class="links">${bisaEdit ? `<button class="btn btn-sm" onclick="bukaFormPen(${p.siswa_id}, ${p.id})">Edit penempatan</button>` : ''}${wa ? `<a class="btn btn-sm" href="${wa}" target="_blank" rel="noopener">WA ${esc(pt.kontak_nama || 'HRD')}</a>` : ''}${maps ? `<a class="btn btn-sm" href="${maps}" target="_blank" rel="noopener">Maps PT</a>` : ''}</div>` : ''}
+  </div>`;
+}
+function selPeriodeBesar(p) {
+  if (p.status === 'diajukan') return `<div class="now-per">${p.tgl_mulai ? 'Rencana mulai ' + tgl(p.tgl_mulai) : 'Tanggal mulai belum ditentukan'}${p.tgl_selesai ? ' → ' + tgl(p.tgl_selesai) : ''}</div>`;
+  if (!p.tgl_mulai) return '';
+  let s = `<div class="now-per">${tgl(p.tgl_mulai)} → ${p.tgl_selesai ? tgl(p.tgl_selesai) : 'belum ditentukan'}</div>`;
+  if (p.status === 'aktif' && p.tgl_selesai) {
+    const t = hariStr(), tot = Math.max(1, selisihHari(p.tgl_mulai, p.tgl_selesai)), jalan = selisihHari(p.tgl_mulai, t);
+    const pct = Math.max(0, Math.min(100, Math.round(jalan / tot * 100))), sisa = selisihHari(t, p.tgl_selesai);
+    s += `<span class="meter ${sisa < 0 ? 'full' : ''}"><i style="width:${pct}%"></i></span>
+      <div class="pt-sub mono" style="margin-top:4px">hari ke-${Math.max(0, jalan + 1)} dari ${tot + 1} · ${sisa < 0 ? `lewat ${-sisa} hari` : sisa === 0 ? 'selesai hari ini' : `sisa ${sisa} hari`}</div>`;
+  }
+  return s;
+}
+const kosDari = penId => S.kos.filter(k => k.penempatan_id === penId).pop();
+function kartuKos(p, bisaUbah) {
+  const k = kosDari(p.id);
+  if (!k) return `<p class="muted" style="margin:0 0 10px">Alamat kos belum diisi.</p>
+    ${bisaUbah ? `<button class="btn btn-sm" onclick="bukaFormKos(${p.id})">Isi alamat kos</button>` : ''}`;
+  const wa = waLink(k.pemilik_hp), maps = mapsLink(k.lat, k.lng, k.alamat);
+  return `<dl class="kv">
+      ${kv('Alamat', esc(k.alamat))}
+      ${kv('Pemilik', esc([k.pemilik_nama, k.pemilik_hp].filter(Boolean).join(' · ')))}
+      ${kv('Biaya', k.biaya_bulan ? `<span class="mono">${rupiah(k.biaya_bulan)}</span> / bulan` : '')}
+      ${kv('Jarak ke PT', k.jarak_ke_pt_km != null ? `<span class="mono">${k.jarak_ke_pt_km}</span> km` : '')}
+      ${kv('Teman sekos', esc(k.teman_sekos))}
+    </dl>
+    <div class="links">
+      ${wa ? `<a class="btn btn-sm" href="${wa}" target="_blank" rel="noopener">WA pemilik kos</a>` : ''}
+      ${maps ? `<a class="btn btn-sm" href="${maps}" target="_blank" rel="noopener">Maps kos</a>` : ''}
+      ${bisaUbah ? `<button class="btn btn-sm" onclick="bukaFormKos(${p.id})">Ubah data kos</button>` : ''}
+    </div>`;
+}
+function daftarRiwayat(ps, klik) {
+  if (!ps.length) return '<p class="muted" style="margin:0">Belum pernah ada penempatan.</p>';
+  return `<ul class="riwayat">${ps.map(p => `<li class="${p.status} ${klik ? 'klik' : ''}" ${klik ? `onclick="bukaFormPen(${p.siswa_id}, ${p.id})" title="Edit penempatan ini"` : ''}>
+    <div class="r1"><b>${esc(ptNama(p.perusahaan_id))}</b>${badge(PS[p.status])}</div>
+    <div class="r2">${p.tgl_mulai ? tgl(p.tgl_mulai) : '—'} → ${p.tgl_selesai ? tgl(p.tgl_selesai) : '—'}${p.divisi ? ' · ' + esc(p.divisi) : ''}</div>
+    ${p.alasan_berakhir ? `<div class="r3">${esc(p.alasan_berakhir)}</div>` : ''}
+  </li>`).join('')}</ul>`;
+}
+
+/* ----- drawer siswa ----- */
+function bukaSiswa(id, diam) {
+  const s = S.sById.get(id); if (!s) return drawer(false);
+  const i = S.info.get(id), cur = i.aktif || i.aju;
+  S.ctx = { t: 'siswa', id };
+  $('#dKode').textContent = 'NIS ' + s.nis;
+  $('#dTitle').textContent = s.nama;
+  const wa1 = waLink(s.hp), wa2 = waLink(s.hp_ortu);
+  $('#dBody').innerHTML = `
+    <div class="ringkas">${badge(SW[i.st])}<span class="pt-sub">${esc([s.kelas, s.jurusan, s.rencana_lulus && 'rencana: ' + s.rencana_lulus].filter(Boolean).join(' · '))}</span></div>
+    <div class="sec">Penempatan sekarang</div>
+    ${cur ? kartuPen(cur, false, true) : `<p class="muted" style="margin:0">Belum ada penempatan yang aktif atau diajukan.</p>`}
+    ${cur ? `<div class="sec">Kos</div>${kartuKos(cur, true)}` : ''}
+    ${i.kasus.length ? `<div class="sec">Catatan terbuka · <span class="mono">${i.kasus.length}</span></div>
+      <ul class="riwayat kasus">${i.kasus.map(k => `<li><div class="r1"><b>${esc(k.kategori)}</b><span class="badge b-red"><i></i>${esc(k.status)}</span></div>
+        <div class="r3">${esc(k.kronologi || '')}</div></li>`).join('')}</ul>
+      <p class="pt-sub" style="margin:6px 0 0">Detail & tindak lanjut nanti di modul Kasus.</p>` : ''}
+    <div class="sec">Riwayat PKL · <span class="mono">${i.ps.length}</span></div>
+    ${daftarRiwayat(i.ps, true)}
+    <div class="sec">Data siswa</div>
+    <dl class="kv">
+      ${kv('NISN', s.nisn ? `<span class="mono">${esc(s.nisn)}</span>` : '')}
+      ${kv('Jenis kelamin', s.jk === 'L' ? 'Laki-laki' : s.jk === 'P' ? 'Perempuan' : '')}
+      ${kv('Tanggal lahir', s.tgl_lahir ? tgl(s.tgl_lahir) : '')}
+      ${kv('Alamat rumah', esc(s.alamat_rumah))}
+      ${kv('HP siswa', s.hp ? `<span class="mono">${esc(s.hp)}</span>${wa1 ? ` · <a href="${wa1}" target="_blank" rel="noopener">WA</a>` : ''}` : '')}
+      ${kv('HP orang tua', s.hp_ortu ? `<span class="mono">${esc(s.hp_ortu)}</span>${wa2 ? ` · <a href="${wa2}" target="_blank" rel="noopener">WA</a>` : ''}` : '')}
+      ${kv('Status siswa', s.status_siswa !== 'aktif' ? esc(s.status_siswa) : '')}
+      ${kv('Akun', s.user_id ? 'Sudah punya akun' : '<span class="muted">Belum punya akun login</span>')}
+    </dl>
+    ${isAdmin() ? `<div class="links"><button class="btn btn-sm" onclick="bukaFormSiswa(${id})">Edit data siswa</button></div>` : ''}`;
+  let aksi;
+  if (!cur) aksi = `<button class="btn btn-primary" onclick="bukaFormPen(${id})">Tambah penempatan</button>`;
+  else if (cur.status === 'diajukan') aksi = `<button class="btn" onclick="bukaAksi(${cur.id}, 'batal')">Batalkan pengajuan</button>
+    <button class="btn btn-primary" onclick="bukaAksi(${cur.id}, 'mulai')">Mulai PKL</button>`;
+  else aksi = `<button class="btn btn-danger" onclick="bukaAksi(${cur.id}, 'tarik')">Tarik</button>
+    <button class="btn" onclick="bukaAksi(${cur.id}, 'pindah')">Pindah PT</button>
+    <button class="btn btn-primary" onclick="bukaAksi(${cur.id}, 'selesai')">Selesaikan</button>`;
+  $('#dFoot').innerHTML = `<span class="spacer"></span>${aksi}`;
+  drawer(true, diam);
+}
+
+/* ----- form penempatan ----- */
+function opsiPT(pilih) {
+  return S.pt.filter(p => p.aktif || p.id === pilih)
+    .map(p => `<option value="${p.id}" ${p.id === pilih ? 'selected' : ''}>${esc(p.nama)}${p.aktif ? '' : ' (nonaktif)'}</option>`).join('');
+}
+function opsiGuru(pilih) {
+  return '<option value="">— belum ditentukan —</option>' + S.guru.map(g => `<option value="${g.id}" ${g.id === pilih ? 'selected' : ''}>${esc(g.nama)}</option>`).join('');
+}
+function opsiPeriode(pilih) {
+  return '<option value="">—</option>' + S.periode.map(p => `<option value="${p.id}" ${p.id === pilih ? 'selected' : ''}>${esc(p.nama)}</option>`).join('');
+}
+
+function bukaFormPen(siswaId, penId) {
+  const s = S.sById.get(siswaId); if (!s) return;
+  const p = penId ? S.pen.find(x => x.id === penId) : { status: 'diajukan', periode_id: (S.periode.find(x => x.aktif) || {}).id };
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = s.nama;
+  $('#dTitle').textContent = penId ? 'Edit penempatan' : 'Tambah penempatan';
+  const statusOpsi = (penId ? Object.keys(PS) : ['diajukan', 'aktif'])
+    .map(k => `<option value="${k}" ${p.status === k ? 'selected' : ''}>${PS[k].t}</option>`).join('');
+  $('#dBody').innerHTML = `
+    <form id="fPen" novalidate>
+      <div class="fld"><label for="p_pt">Tempat PKL <em>*</em></label>
+        <select id="p_pt" required><option value="">Pilih PT…</option>${opsiPT(p.perusahaan_id)}</select>
+        <span class="hint">PT belum ada di daftar? Tambah dulu di menu 01 Data PT.</span></div>
+      <div class="two">
+        <div class="fld"><label for="p_divisi">Divisi / bagian</label><input id="p_divisi" value="${esc(p.divisi || '')}" placeholder="Maintenance"></div>
+        <div class="fld"><label for="p_status">Status</label><select id="p_status">${statusOpsi}</select></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="p_mulai">Tanggal mulai</label><input id="p_mulai" type="date" value="${esc(p.tgl_mulai || '')}"></div>
+        <div class="fld"><label for="p_selesai">Tanggal selesai</label><input id="p_selesai" type="date" value="${esc(p.tgl_selesai || '')}"></div>
+      </div>
+      <div class="fld"><label for="p_guru">Guru pembimbing</label><select id="p_guru">${opsiGuru(p.guru_id)}</select>
+        <span class="hint">Yang muncul cuma guru yang udah punya akun.</span></div>
+      <div class="fld"><label for="p_periode">Periode</label><select id="p_periode">${opsiPeriode(p.periode_id)}</select></div>
+      <div class="fld ${['ditarik', 'pindah', 'batal'].includes(p.status) ? '' : 'hidden'}" id="p_alasanBox"><label for="p_alasan">Alasan berakhir</label><textarea id="p_alasan">${esc(p.alasan_berakhir || '')}</textarea></div>
+      <div class="err hidden" id="fErr"></div>
+    </form>`;
+  $('#p_status').onchange = e => $('#p_alasanBox').classList.toggle('hidden', !['ditarik', 'pindah', 'batal'].includes(e.target.value));
+  $('#dFoot').innerHTML = `${penId && isAdmin() ? `<button class="btn btn-danger" onclick="yakin(this, () => hapusPen(${penId}, ${siswaId}))">Hapus</button>` : ''}<span class="spacer"></span>
+    <button class="btn" onclick="bukaSiswa(${siswaId})">Batal</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanPen(${siswaId}, ${penId || 'null'})">${penId ? 'Simpan perubahan' : 'Simpan penempatan'}</button>`;
+  $('#fPen').onsubmit = e => { e.preventDefault(); simpanPen(siswaId, penId || null); };
+  drawer(true);
+}
+
+async function simpanPen(siswaId, penId) {
+  const err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const data = {
+    siswa_id: siswaId,
+    perusahaan_id: +$('#p_pt').value || null,
+    divisi: $('#p_divisi').value.trim() || null,
+    status: $('#p_status').value,
+    tgl_mulai: $('#p_mulai').value || null,
+    tgl_selesai: $('#p_selesai').value || null,
+    guru_id: $('#p_guru').value || null,
+    periode_id: +$('#p_periode').value || null,
+    alasan_berakhir: ['ditarik', 'pindah', 'batal'].includes($('#p_status').value) ? ($('#p_alasan').value.trim() || null) : null,
+  };
+  if (!data.perusahaan_id) return gagal('Pilih tempat PKL dulu.');
+  if (data.tgl_mulai && data.tgl_selesai && data.tgl_selesai < data.tgl_mulai) return gagal('Tanggal selesai nggak boleh sebelum tanggal mulai.');
+  if (data.status === 'aktif') {
+    if (!data.tgl_mulai) return gagal('Penempatan aktif butuh tanggal mulai.');
+    const lain = S.pen.find(x => x.siswa_id === siswaId && x.status === 'aktif' && x.id !== penId);
+    if (lain) return gagal(`Siswa ini masih aktif di ${ptNama(lain.perusahaan_id)}. Selesaikan atau pindahkan yang itu dulu.`);
+  }
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  const res = penId ? await sb.from('penempatan').update(data).eq('id', penId) : await sb.from('penempatan').insert(data);
+  btn.disabled = false;
+  if (res.error) return gagal('Gagal simpan: ' + pesanError(res.error));
+  toast(penId ? 'Penempatan diperbarui' : 'Penempatan ditambahkan');
+  await muat(); bukaSiswa(siswaId);
+}
+
+async function hapusPen(penId, siswaId) {
+  const { error } = await sb.from('penempatan').delete().eq('id', penId);
+  if (error) return toast('Gagal hapus: ' + pesanError(error), true);
+  toast('Penempatan dihapus'); await muat(); bukaSiswa(siswaId);
+}
+
+/* ----- aksi cepat: mulai / selesai / tarik / pindah / batal ----- */
+const AKSI = {
+  mulai:   { judul: 'Mulai PKL',            tombol: 'Mulai PKL' },
+  selesai: { judul: 'Selesaikan PKL',       tombol: 'Tandai selesai' },
+  tarik:   { judul: 'Tarik siswa dari PT',  tombol: 'Tarik siswa', bahaya: true },
+  pindah:  { judul: 'Pindah ke PT lain',    tombol: 'Pindahkan' },
+  batal:   { judul: 'Batalkan pengajuan',   tombol: 'Batalkan pengajuan', bahaya: true },
+};
+function bukaAksi(penId, jenis) {
+  const p = S.pen.find(x => x.id === penId); if (!p) return;
+  const s = S.sById.get(p.siswa_id), a = AKSI[jenis], t = hariStr();
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = s.nama + ' · ' + ptNama(p.perusahaan_id);
+  $('#dTitle').textContent = a.judul;
+  const f = {
+    mulai: `<div class="two">
+        <div class="fld"><label for="a_mulai">Mulai tanggal <em>*</em></label><input id="a_mulai" type="date" value="${esc(p.tgl_mulai || t)}"></div>
+        <div class="fld"><label for="a_selesai">Rencana selesai</label><input id="a_selesai" type="date" value="${esc(p.tgl_selesai || '')}"></div></div>`,
+    selesai: `<div class="fld"><label for="a_tgl">Tanggal selesai <em>*</em></label><input id="a_tgl" type="date" value="${esc(p.tgl_selesai && p.tgl_selesai <= t ? p.tgl_selesai : t)}"></div>`,
+    tarik: `<div class="fld"><label for="a_tgl">Ditarik tanggal <em>*</em></label><input id="a_tgl" type="date" value="${t}"></div>
+      <div class="fld"><label for="a_alasan">Alasan ditarik <em>*</em></label><textarea id="a_alasan" placeholder="Misal: melanggar tata tertib PT, sakit, permintaan perusahaan…"></textarea>
+      <span class="hint">Kalau ada masalah yang perlu ditindaklanjuti, catat juga di modul Kasus nanti.</span></div>`,
+    pindah: `<div class="fld"><label for="a_pt">PT baru <em>*</em></label><select id="a_pt"><option value="">Pilih PT…</option>${opsiPT(null).replace(`value="${p.perusahaan_id}"`, `value="${p.perusahaan_id}" disabled`)}</select></div>
+      <div class="two">
+        <div class="fld"><label for="a_tgl">Pindah tanggal <em>*</em></label><input id="a_tgl" type="date" value="${t}"></div>
+        <div class="fld"><label for="a_selesai">Rencana selesai di PT baru</label><input id="a_selesai" type="date" value="${esc(p.tgl_selesai || '')}"></div></div>
+      <div class="fld"><label for="a_divisi">Divisi di PT baru</label><input id="a_divisi"></div>
+      <div class="fld"><label for="a_alasan">Alasan pindah</label><textarea id="a_alasan"></textarea></div>`,
+    batal: `<div class="fld"><label for="a_alasan">Alasan dibatalkan</label><textarea id="a_alasan" placeholder="Misal: PT menolak, siswa mundur…"></textarea></div>`,
+  }[jenis];
+  $('#dBody').innerHTML = `<form id="fAksi" novalidate>${kartuPen(p)}<div style="height:16px"></div>${f}<div class="err hidden" id="fErr"></div></form>`;
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="bukaSiswa(${p.siswa_id})">Batal</button>
+    <button class="btn ${a.bahaya ? 'btn-danger' : 'btn-primary'}" id="btnSimpan" onclick="simpanAksi(${penId}, '${jenis}')">${a.tombol}</button>`;
+  $('#fAksi').onsubmit = e => { e.preventDefault(); simpanAksi(penId, jenis); };
+  drawer(true);
+}
+
+async function simpanAksi(penId, jenis) {
+  const p = S.pen.find(x => x.id === penId), err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const val = id => ($(id) ? $(id).value.trim() : '') || null;
+  let upd, baru = null;
+  if (jenis === 'mulai') {
+    upd = { status: 'aktif', tgl_mulai: val('#a_mulai'), tgl_selesai: val('#a_selesai') };
+    if (!upd.tgl_mulai) return gagal('Isi tanggal mulai.');
+    if (upd.tgl_selesai && upd.tgl_selesai < upd.tgl_mulai) return gagal('Rencana selesai nggak boleh sebelum tanggal mulai.');
+    const lain = S.pen.find(x => x.siswa_id === p.siswa_id && x.status === 'aktif' && x.id !== p.id);
+    if (lain) return gagal(`Siswa ini masih aktif di ${ptNama(lain.perusahaan_id)}. Selesaikan yang itu dulu.`);
+  } else if (jenis === 'selesai') {
+    upd = { status: 'selesai', tgl_selesai: val('#a_tgl') };
+    if (!upd.tgl_selesai) return gagal('Isi tanggal selesai.');
+    if (p.tgl_mulai && upd.tgl_selesai < p.tgl_mulai) return gagal('Tanggal selesai nggak boleh sebelum tanggal mulai.');
+  } else if (jenis === 'tarik') {
+    upd = { status: 'ditarik', tgl_selesai: val('#a_tgl'), alasan_berakhir: val('#a_alasan') };
+    if (!upd.tgl_selesai) return gagal('Isi tanggal ditarik.');
+    if (!upd.alasan_berakhir) return gagal('Tulis alasannya, biar riwayatnya jelas.');
+  } else if (jenis === 'batal') {
+    upd = { status: 'batal', alasan_berakhir: val('#a_alasan') };
+  } else if (jenis === 'pindah') {
+    const pt = +val('#a_pt'), tgl0 = val('#a_tgl');
+    if (!pt) return gagal('Pilih PT baru.');
+    if (!tgl0) return gagal('Isi tanggal pindah.');
+    upd = { status: 'pindah', tgl_selesai: tgl0, alasan_berakhir: val('#a_alasan') || 'Pindah ke ' + ptNama(pt) };
+    baru = { siswa_id: p.siswa_id, perusahaan_id: pt, periode_id: p.periode_id, guru_id: p.guru_id, divisi: val('#a_divisi'),
+             tgl_mulai: tgl0, tgl_selesai: val('#a_selesai'), status: 'aktif' };
+    if (baru.tgl_selesai && baru.tgl_selesai < tgl0) return gagal('Rencana selesai nggak boleh sebelum tanggal pindah.');
+  }
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  const r1 = await sb.from('penempatan').update(upd).eq('id', penId);
+  if (r1.error) { btn.disabled = false; return gagal('Gagal: ' + pesanError(r1.error)); }
+  if (baru) {
+    const r2 = await sb.from('penempatan').insert(baru);
+    if (r2.error) {   // balikin yang lama biar data nggak setengah jadi
+      await sb.from('penempatan').update({ status: p.status, tgl_selesai: p.tgl_selesai, alasan_berakhir: p.alasan_berakhir }).eq('id', penId);
+      btn.disabled = false; return gagal('Gagal bikin penempatan baru: ' + pesanError(r2.error));
+    }
+  }
+  btn.disabled = false;
+  toast({ mulai: 'PKL dimulai', selesai: 'PKL ditandai selesai', tarik: 'Siswa ditarik', pindah: 'Siswa dipindah', batal: 'Pengajuan dibatalkan' }[jenis]);
+  await muat(); bukaSiswa(p.siswa_id);
+}
+
+/* ----- form kos (staf & siswa) ----- */
+function bukaFormKos(penId) {
+  const p = S.pen.find(x => x.id === penId); if (!p) return;
+  const k = kosDari(penId) || {}, v = f => esc(k[f] ?? '');
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = (S.sById.get(p.siswa_id) || {}).nama + ' · ' + ptNama(p.perusahaan_id);
+  $('#dTitle').textContent = k.id ? 'Ubah data kos' : 'Isi alamat kos';
+  $('#dBody').innerHTML = `<form id="fKos" novalidate>
+    <div class="fld"><label for="k_alamat">Alamat kos <em>*</em></label><textarea id="k_alamat" placeholder="Jl. …, RT/RW, desa, kecamatan">${v('alamat')}</textarea></div>
+    <div class="fld"><label for="k_maps">Lokasi</label><input id="k_maps" value="${k.lat && k.lng ? `${k.lat}, ${k.lng}` : ''}" placeholder="Tempel link Google Maps atau koordinat">
+      <span class="hint">Biar guru gampang nyari pas monitoring. Link pendek maps.app.goo.gl nggak kebaca.</span></div>
+    <div class="two">
+      <div class="fld"><label for="k_pemilik">Nama pemilik / ibu kos</label><input id="k_pemilik" value="${v('pemilik_nama')}"></div>
+      <div class="fld"><label for="k_hp">HP pemilik</label><input id="k_hp" type="tel" inputmode="tel" value="${v('pemilik_hp')}" placeholder="08xxxxxxxxxx"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="k_biaya">Biaya per bulan (Rp)</label><input id="k_biaya" type="number" min="0" inputmode="numeric" value="${v('biaya_bulan')}"></div>
+      <div class="fld"><label for="k_jarak">Jarak ke PT (km)</label><input id="k_jarak" type="number" min="0" step="0.1" inputmode="decimal" value="${v('jarak_ke_pt_km')}"></div>
+    </div>
+    <div class="fld"><label for="k_teman">Teman sekos</label><input id="k_teman" value="${v('teman_sekos')}" placeholder="Nama teman satu kos, pisah koma"></div>
+    <div class="err hidden" id="fErr"></div></form>`;
+  const kembali = isStaf() ? `bukaSiswa(${p.siswa_id})` : 'drawer(false)';
+  $('#dFoot').innerHTML = `${k.id && isStaf() ? `<button class="btn btn-danger" onclick="yakin(this, () => hapusKos(${k.id}, ${p.siswa_id}))">Hapus</button>` : ''}<span class="spacer"></span>
+    <button class="btn" onclick="${kembali}">Batal</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanKos(${penId})">Simpan kos</button>`;
+  $('#fKos').onsubmit = e => { e.preventDefault(); simpanKos(penId); };
+  drawer(true);
+}
+async function simpanKos(penId) {
+  const p = S.pen.find(x => x.id === penId), k = kosDari(penId), err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const angka = (id, f) => { const x = $(id).value.trim(); return x === '' ? null : f(x); };
+  const data = {
+    penempatan_id: penId, alamat: $('#k_alamat').value.trim(),
+    pemilik_nama: $('#k_pemilik').value.trim() || null, pemilik_hp: $('#k_hp').value.trim() || null,
+    biaya_bulan: angka('#k_biaya', x => parseInt(x, 10)), jarak_ke_pt_km: angka('#k_jarak', x => parseFloat(x)),
+    teman_sekos: $('#k_teman').value.trim() || null,
+  };
+  if (!data.alamat) return gagal('Alamat kos wajib diisi.');
+  const ko = bacaKoordinat($('#k_maps').value);
+  if (ko === null) return gagal('Lokasi nggak kebaca. Tempel link Google Maps yang panjang, atau koordinat "lat, lng".');
+  Object.assign(data, ko);
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  const res = k ? await sb.from('kos').update(data).eq('id', k.id) : await sb.from('kos').insert(data);
+  btn.disabled = false;
+  if (res.error) return gagal('Gagal simpan: ' + pesanError(res.error));
+  toast('Data kos tersimpan');
+  await muat();
+  if (isStaf()) bukaSiswa(p.siswa_id); else drawer(false);
+}
+async function hapusKos(kosId, siswaId) {
+  const { error } = await sb.from('kos').delete().eq('id', kosId);
+  if (error) return toast('Gagal hapus: ' + pesanError(error), true);
+  toast('Data kos dihapus'); await muat(); bukaSiswa(siswaId);
+}
+
+/* ----- form data siswa (admin) ----- */
+const RENCANA = ['Bekerja', 'Magang Jepang', 'Ausbildung', 'Kuliah', 'Wirausaha'];
+function bukaFormSiswa(id) {
+  const s = id ? S.sById.get(id) : { angkatan: new Date().getFullYear(), status_siswa: 'aktif' };
+  S.ctx = { t: 'form' };
+  const v = f => esc(s[f] ?? '');
+  $('#dKode').textContent = id ? 'NIS ' + s.nis : 'Siswa baru';
+  $('#dTitle').textContent = id ? 'Edit data siswa' : 'Tambah siswa';
+  const dl = (nama, arr) => `<datalist id="${nama}">${[...new Set(arr.filter(Boolean))].sort().map(x => `<option value="${esc(x)}">`).join('')}</datalist>`;
+  $('#dBody').innerHTML = `<form id="fSw" novalidate>
+    <div class="fld"><label for="s_nama">Nama lengkap <em>*</em></label><input id="s_nama" value="${v('nama')}"></div>
+    <div class="two">
+      <div class="fld"><label for="s_nis">NIS <em>*</em></label><input id="s_nis" value="${v('nis')}" inputmode="numeric" class="mono"><span class="hint">Dipakai siswa buat login.</span></div>
+      <div class="fld"><label for="s_nisn">NISN</label><input id="s_nisn" value="${v('nisn')}" inputmode="numeric" class="mono"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="s_kelas">Kelas <em>*</em></label><input id="s_kelas" value="${v('kelas')}" list="dlKelas" placeholder="XI MEKA 1"></div>
+      <div class="fld"><label for="s_jurusan">Jurusan <em>*</em></label><input id="s_jurusan" value="${v('jurusan')}" list="dlJur" placeholder="Mekatronika"></div>
+    </div>
+    ${dl('dlKelas', S.siswa.map(x => x.kelas))}${dl('dlJur', S.siswa.map(x => x.jurusan))}
+    <div class="two">
+      <div class="fld"><label for="s_jk">Jenis kelamin</label><select id="s_jk"><option value="">—</option><option value="L" ${s.jk === 'L' ? 'selected' : ''}>Laki-laki</option><option value="P" ${s.jk === 'P' ? 'selected' : ''}>Perempuan</option></select></div>
+      <div class="fld"><label for="s_angkatan">Angkatan (tahun masuk) <em>*</em></label><input id="s_angkatan" type="number" value="${v('angkatan')}" class="mono"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="s_lahir">Tanggal lahir</label><input id="s_lahir" type="date" value="${v('tgl_lahir')}"></div>
+      <div class="fld"><label for="s_rencana">Rencana setelah lulus</label><select id="s_rencana"><option value="">—</option>${RENCANA.map(r => `<option ${s.rencana_lulus === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="s_hp">HP siswa</label><input id="s_hp" type="tel" inputmode="tel" value="${v('hp')}"></div>
+      <div class="fld"><label for="s_hportu">HP orang tua</label><input id="s_hportu" type="tel" inputmode="tel" value="${v('hp_ortu')}"></div>
+    </div>
+    <div class="fld"><label for="s_alamat">Alamat rumah</label><textarea id="s_alamat">${v('alamat_rumah')}</textarea></div>
+    <div class="fld"><label for="s_status">Status siswa</label><select id="s_status">${['aktif', 'lulus', 'keluar'].map(x => `<option ${s.status_siswa === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+    <div class="err hidden" id="fErr"></div></form>`;
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="${id ? `bukaSiswa(${id})` : 'drawer(false)'}">Batal</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanSiswa(${id || 'null'})">${id ? 'Simpan perubahan' : 'Simpan siswa'}</button>`;
+  $('#fSw').onsubmit = e => { e.preventDefault(); simpanSiswa(id || null); };
+  drawer(true);
+}
+async function simpanSiswa(id) {
+  const err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const g = x => $(x).value.trim() || null;
+  const data = {
+    nama: (g('#s_nama') || '').toUpperCase(), nis: g('#s_nis'), nisn: g('#s_nisn'), kelas: g('#s_kelas'), jurusan: g('#s_jurusan'),
+    jk: g('#s_jk'), angkatan: parseInt($('#s_angkatan').value, 10) || null, tgl_lahir: g('#s_lahir'), rencana_lulus: g('#s_rencana'),
+    hp: g('#s_hp'), hp_ortu: g('#s_hportu'), alamat_rumah: g('#s_alamat'), status_siswa: $('#s_status').value,
+  };
+  if (!data.nama) return gagal('Nama wajib diisi.');
+  if (!data.nis || !/^\d{5,}$/.test(data.nis)) return gagal('NIS wajib diisi, angka saja.');
+  if (!data.kelas || !data.jurusan) return gagal('Kelas dan jurusan wajib diisi.');
+  if (!data.angkatan) return gagal('Isi angkatan (tahun masuk), misal 2025.');
+  const dup = S.siswa.find(x => x.nis === data.nis && x.id !== id);
+  if (dup) return gagal(`NIS ${data.nis} udah dipakai ${dup.nama}.`);
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  const res = id ? await sb.from('siswa').update(data).eq('id', id).select().single() : await sb.from('siswa').insert(data).select().single();
+  btn.disabled = false;
+  if (res.error) return gagal('Gagal simpan: ' + pesanError(res.error));
+  toast(id ? 'Data siswa diperbarui' : 'Siswa ditambahkan');
+  await muat(); bukaSiswa(res.data.id);
+}
+
+/* ================= 02 PKL SAYA (siswa) ================= */
+function renderSaya() {
+  if (isStaf()) return;
+  const box = $('#sayaBody'), s = S.siswa[0];
+  if (!s) { box.innerHTML = '<div class="empty"><b>Akun lu belum nyambung ke data siswa</b>Lapor ke admin PKL, sebutin NIS lu.</div>'; return; }
+  const i = S.info.get(s.id), cur = i.aktif || i.aju;
+  box.innerHTML = `
+    <div class="ringkas">${badge(SW[i.st] || SW.belum)}<span class="pt-sub">${esc(s.nama)} · ${esc(s.kelas)}</span></div>
+    <div class="sec">Tempat PKL</div>
+    ${cur ? kartuPen(cur, true) : '<p class="muted" style="margin:0">Belum ada tempat PKL. Tunggu info dari guru pembimbing.</p>'}
+    ${cur ? `<div class="sec">Kos</div>${kartuKos(cur, true)}` : ''}
+    <div class="sec">Riwayat PKL</div>${daftarRiwayat(i.ps, false)}`;
+}
+
 /* ================= UTIL ================= */
+function yakin(btn, fn) {
+  if (btn.dataset.yakin) {
+    delete btn.dataset.yakin; btn.disabled = true;
+    Promise.resolve(fn()).finally(() => { if (btn.isConnected) { btn.disabled = false; btn.textContent = btn.dataset.asli; } });
+    return;
+  }
+  btn.dataset.asli = btn.textContent; btn.dataset.yakin = '1'; btn.textContent = 'Yakin? Klik lagi';
+  setTimeout(() => { if (btn.isConnected && btn.dataset.yakin) { delete btn.dataset.yakin; btn.textContent = btn.dataset.asli; } }, 4000);
+}
 function pesanError(e) {
   if (e.code === '42501' || /row-level security/i.test(e.message)) return 'akun lu nggak punya izin buat aksi ini.';
+  if (e.code === '23505' && /penempatan_satu_aktif/.test(e.message)) return 'siswa ini udah punya penempatan aktif.';
+  if (e.code === '23505') return 'data ini udah ada (dobel).';
   return e.message;
 }
-function tgl(s) { return new Date(s + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); }
+function tgl(s) { return s ? new Date(s + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'; }
+function tglP(s) { return s ? new Date(s + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: '2-digit' }) : '…'; }
 let tt;
 function toast(m, bad) {
   const t = $('#toast'); t.textContent = m; t.classList.toggle('bad', !!bad); t.classList.add('on');
