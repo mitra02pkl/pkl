@@ -292,6 +292,31 @@ tbody tr.nonaktif{opacity:.55}
 :root[data-theme="dark"] .seg button.on{color:#06142c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{color:#06142c}}
 .skor span{margin-left:8px;font-size:12px}
+.tbl-nilai td{vertical-align:middle;padding:8px 10px}
+.tbl-nilai th.c-n,.tbl-nilai td.c-n{width:84px;text-align:center}
+.inp-n{width:68px;padding:7px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+.inp-n:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy) 18%,transparent)}
+.inp-n.salah{border-color:var(--red)}
+.inp-n::-webkit-inner-spin-button{display:none}
+.lbl-m{display:none}
+.tbl-nilai td.c-berkas{white-space:nowrap}
+.cek{display:inline-flex;align-items:center;gap:3px;margin-right:6px;font-size:11.5px;font-family:var(--mono);color:var(--muted);cursor:pointer;white-space:nowrap}
+.cek input{width:16px;height:16px;accent-color:var(--navy);margin:0}
+.akhir{font-family:var(--mono);font-size:16px}
+.akhir.rendah{color:var(--warn)}
+.st{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle;background:transparent}
+.st.proses{background:var(--muted)} .st.ok{background:var(--ok)} .st.gagal{background:var(--red)}
+.klik-nama{cursor:pointer} .klik-nama:hover{color:var(--navy)}
+.tbl-nilai tbody tr{cursor:default}
+.bobot{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8}
+.bobot b{color:var(--ink)}
+@media (max-width:720px){
+  .tbl-nilai td.c-berkas{margin:8px 0 4px}
+  .tbl-nilai td.c-n{display:inline-flex;flex-direction:column-reverse;align-items:center;width:auto;margin:6px 6px 0 0;gap:2px}
+  .lbl-m{display:block;font-size:10.5px;color:var(--muted);font-family:var(--mono)}
+  .tbl-nilai td.c-akhir{display:block;text-align:left;margin-top:8px}
+  .tbl-nilai td.c-akhir::before{content:"Akhir ";font-size:12px;color:var(--muted)}
+}
 #gantiPw{min-height:100vh;display:grid;place-items:center;padding:24px}
 #cetak{display:none}
 @media print{
@@ -359,7 +384,8 @@ tbody tr.nonaktif{opacity:.55}
       <a data-view="saya" href="#saya" class="siswa-only"><span class="no">02</span>PKL Saya</a>
       <a data-view="mon" href="#mon" class="staf"><span class="no">03</span>Monitoring</a>
       <a class="off siswa-only" aria-disabled="true"><span class="no">03</span>Monitoring</a>
-      <a class="off" aria-disabled="true"><span class="no">04</span>Nilai PKL</a>
+      <a data-view="nilai" href="#nilai" class="staf"><span class="no">04</span>Nilai PKL</a>
+      <a class="off siswa-only" aria-disabled="true"><span class="no">04</span>Nilai PKL</a>
       <a class="off" aria-disabled="true"><span class="no">05</span>Keterserapan</a>
       <div class="nav-label">BKK</div>
       <a class="off" aria-disabled="true"><span class="no">06</span>Profil &amp; CV</a>
@@ -558,6 +584,66 @@ tbody tr.nonaktif{opacity:.55}
       </div>
     </section>
 
+    <!-- ========== 04 NILAI PKL (staf) ========== -->
+    <section class="view hidden" id="v-nilai">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>Nilai PKL</h2>
+        </div>
+        <button class="btn" id="btnUnduhNilai">Download rekap (CSV)</button>
+      </div>
+      <section class="kpis" aria-label="Ringkasan nilai">
+        <div class="kpi"><span>PKL selesai</span><b id="knSel">0</b></div>
+        <div class="kpi"><span>Sudah ada nilai</span><b id="knDinilai">0</b><small id="knDinilaiSub"></small></div>
+        <div class="kpi"><span>Rata-rata nilai akhir</span><b id="knRata">–</b></div>
+        <div class="kpi alert"><span>Berkas belum lengkap</span><b id="knBerkas">0</b></div>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="toolbar">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="nlQ" type="search" placeholder="Cari nama, NIS, PT…" aria-label="Cari siswa">
+            </label>
+            <select class="f" id="nlKelas" aria-label="Filter kelas"><option value="">Semua kelas</option></select>
+            <select class="f" id="nlStatus" aria-label="Filter status PKL">
+              <option value="selesai">PKL selesai</option>
+              <option value="aktif">Masih PKL</option>
+              <option value="dua">Selesai + masih PKL</option>
+              <option value="">Semua (termasuk ditarik/pindah)</option>
+            </select>
+            <select class="f" id="nlLengkap" aria-label="Filter kelengkapan">
+              <option value="">Semua kelengkapan</option>
+              <option value="belum">Belum ada nilai</option>
+              <option value="kurang">Berkas kurang</option>
+              <option value="lengkap">Lengkap</option>
+            </select>
+            <span class="count" id="nlCount"></span>
+          </div>
+          <table class="tbl-nilai">
+            <thead><tr><th>Siswa</th><th>Berkas</th><th class="c-n" title="Bobot 50%">Industri</th><th class="c-n" title="Bobot 20%">Sekolah</th><th class="c-n" title="Bobot 20%">Laporan</th><th class="c-n" title="Bobot 10%">Presentasi</th><th class="num">Akhir</th></tr></thead>
+            <tbody id="nlTb"></tbody>
+          </table>
+          <div class="empty hidden" id="nlEmpty"></div>
+        </section>
+        <aside class="panel">
+          <div class="board">
+            <h3>Rata-rata per kelas</h3>
+            <p>Dari nilai akhir yang udah masuk. Batang mulai dari 50.</p>
+            <ol class="tally" id="nlTally"></ol>
+          </div>
+          <div class="board">
+            <h3>Cara isi</h3>
+            <p class="bobot">Ketik nilai 0–100, otomatis tersimpan. <b>Enter</b> = turun ke siswa berikutnya.<br>
+              Bobot: <b>Industri 50</b> · <b>Sekolah 20</b> · <b>Laporan 20</b> · <b>Presentasi 10</b>.<br>
+              Komponen yang masih kosong nggak dihitung nol. Nilai akhir dibagi bobot yang udah terisi aja.<br>
+              Titik hijau = tersimpan, merah = gagal.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ========== 09 AKUN & LOGIN (admin) ========== -->
     <section class="view hidden" id="v-akun">
       <div class="head">
@@ -682,7 +768,7 @@ async function mulai() {
 
 /* ================= NAVIGASI ================= */
 function keView(v) {
-  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon'] : ['pt', 'saya'];
+  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai'] : ['pt', 'saya'];
   if (!boleh.includes(v)) v = isStaf() ? 'siswa' : 'saya';
   S.view = v;
   $$('.view').forEach(el => el.classList.toggle('hidden', el.id !== 'v-' + v));
@@ -712,24 +798,26 @@ async function muat() {
     staf ? sb.from('hasil_monitoring').select('*') : kosong,
     staf ? sb.from('catatan_monitoring_pt').select('*').order('id') : kosong,
     staf ? kosong : sb.rpc('kunjungan_berikut_saya'),
+    sb.from('nilai_pkl').select('*'),
   ]);
   const bad = r.find(x => x.error);
   if (bad) toast('Sebagian data gagal diambil: ' + pesanError(bad.error), true);
-  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan] = r.map(x => x.data || []);
+  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan, S.nilai] = r.map(x => x.data || []);
   S.sById = new Map(S.siswa.map(s => [s.id, s]));
   S.ptById = new Map(S.pt.map(p => [p.id, p]));
   S.aktif = S.pen.filter(p => p.status === 'aktif').map(p => ({ ...p, siswa: S.sById.get(p.siswa_id) }));
   hitungSiswa();
   isiFilterKota(); isiFilterKelas();
   if (isStaf()) isiFilterGuru();
-  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon();
+  if (isStaf()) isiSelect('#nlKelas', [...new Set(S.siswa.map(s => s.kelas))].sort(), 'Semua kelas');
+  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai();
   segarkanDrawer();
 }
 
 let tunda;
 function dengarRealtime() {
   const ch = sb.channel('pkl-mitra02');
-  ['perusahaan', 'penempatan', 'siswa', 'kos', 'kasus_pkl', 'jadwal_monitoring', 'hasil_monitoring'].forEach(t =>
+  ['perusahaan', 'penempatan', 'siswa', 'kos', 'kasus_pkl', 'jadwal_monitoring', 'hasil_monitoring', 'nilai_pkl'].forEach(t =>
     ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, jadwalMuat));
   S.channel = ch.subscribe(st => {
     const on = st === 'SUBSCRIBED';
@@ -1207,7 +1295,7 @@ function daftarRiwayat(ps, klik) {
   if (!ps.length) return '<p class="muted" style="margin:0">Belum pernah ada penempatan.</p>';
   return `<ul class="riwayat">${ps.map(p => `<li class="${p.status} ${klik ? 'klik' : ''}" ${klik ? `onclick="bukaFormPen(${p.siswa_id}, ${p.id})" title="Edit penempatan ini"` : ''}>
     <div class="r1"><b>${esc(ptNama(p.perusahaan_id))}</b>${badge(PS[p.status])}</div>
-    <div class="r2">${p.tgl_mulai ? tgl(p.tgl_mulai) : '—'} → ${p.tgl_selesai ? tgl(p.tgl_selesai) : '—'}${p.divisi ? ' · ' + esc(p.divisi) : ''}</div>
+    <div class="r2">${p.tgl_mulai ? tgl(p.tgl_mulai) : '—'} → ${p.tgl_selesai ? tgl(p.tgl_selesai) : '—'}${p.divisi ? ' · ' + esc(p.divisi) : ''}${hitungAkhir(nilaiDari(p.id)) != null ? ` · nilai <b>${fmtN(hitungAkhir(nilaiDari(p.id)))}</b>` : ''}</div>
     ${p.alasan_berakhir ? `<div class="r3">${esc(p.alasan_berakhir)}</div>` : ''}
   </li>`).join('')}</ul>`;
 }
@@ -1559,6 +1647,7 @@ function renderSaya() {
     ${cur && S.kunjungan && S.kunjungan[0] ? `<div class="pw-box" style="border-left-color:var(--navy);margin-top:12px"><b>Guru pembimbing bakal berkunjung</b><br>
       <span class="mono">${tgl(S.kunjungan[0].tgl_rencana)}</span><div class="pt-sub">Rapihin seragam, rambut, dan jurnal PKL ya.</div></div>` : ''}
     ${cur ? `<div class="sec">Kos</div>${kartuKos(cur, true)}` : ''}
+    ${i.ps.filter(p => nilaiDari(p.id)).map(kartuNilaiSiswa).join('')}
     <div class="sec">Riwayat PKL</div>${daftarRiwayat(i.ps, false)}`;
 }
 
@@ -1896,6 +1985,164 @@ async function simpanHasil(id) {
   } catch (e) { btn.disabled = false; btn.textContent = 'Simpan hasil'; return gagal(e.message); }
   FOTO_BARU.forEach(f => URL.revokeObjectURL(f.url)); FOTO_BARU = []; FOTO_HAPUS = [];
   toast('Hasil kunjungan tersimpan'); await muat(); bukaJadwal(id);
+}
+
+function isiSelect(sel, opsi, semua) {
+  const el = $(sel), cur = el.value;
+  el.innerHTML = `<option value="">${semua}</option>` + opsi.map(o => `<option>${esc(o)}</option>`).join('');
+  el.value = opsi.includes(cur) ? cur : '';
+}
+/* ================= 04 NILAI PKL ================= */
+const BOBOT = { nilai_industri: 50, nilai_sekolah: 20, nilai_laporan: 20, nilai_presentasi: 10 };
+const KOMP = [['nilai_industri', 'Industri'], ['nilai_sekolah', 'Sekolah'], ['nilai_laporan', 'Laporan'], ['nilai_presentasi', 'Presentasi']];
+const BERKAS = [['sertifikat_ok', 'Sertifikat'], ['jurnal_ok', 'Jurnal'], ['ppt_ok', 'PPT']];
+const nilaiDari = penId => S.nilai.find(n => n.penempatan_id === penId);
+// sama persis dengan kolom generated di database: rata-rata berbobot dari komponen yang terisi saja
+function hitungAkhir(n) {
+  let t = 0, b = 0;
+  KOMP.forEach(([k]) => { if (n && n[k] != null && n[k] !== '') { t += +n[k] * BOBOT[k]; b += BOBOT[k]; } });
+  return b ? Math.round(t / b * 100) / 100 : null;
+}
+const fmtN = v => v == null ? '–' : (+v).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+
+function barisNilai() {
+  const f = $('#nlStatus').value, kls = $('#nlKelas').value, k = $('#nlLengkap').value, q = $('#nlQ').value.trim().toLowerCase();
+  return S.pen.filter(p => {
+    if (f === 'selesai' && p.status !== 'selesai') return false;
+    if (f === 'aktif' && p.status !== 'aktif') return false;
+    if (f === 'dua' && !['selesai', 'aktif'].includes(p.status)) return false;
+    if (!f && !PERNAH.includes(p.status)) return false;
+    const s = S.sById.get(p.siswa_id); if (!s) return false;
+    if (kls && s.kelas !== kls) return false;
+    const n = nilaiDari(p.id) || {};
+    if (k === 'belum' && hitungAkhir(n) != null) return false;
+    if (k === 'kurang' && BERKAS.every(([b]) => n[b])) return false;
+    if (k === 'lengkap' && !(KOMP.every(([c]) => n[c] != null) && BERKAS.every(([b]) => n[b]))) return false;
+    if (q && ![s.nama, s.nis, ptNama(p.perusahaan_id)].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => {
+    const sa = S.sById.get(a.siswa_id), sb2 = S.sById.get(b.siswa_id);
+    return (sa.kelas + sa.nama) < (sb2.kelas + sb2.nama) ? -1 : (sa.kelas + sa.nama) > (sb2.kelas + sb2.nama) ? 1 : urutPen(a, b);
+  });
+}
+
+let nlTunda = false;
+function renderNilai() {
+  if (!isStaf() || !S.nilai) return;
+  const tb = $('#nlTb');
+  // jangan gambar ulang tabel pas guru lagi ngetik (realtime bisa nyamber)
+  if (tb.contains(document.activeElement) && document.activeElement.matches('input')) { nlTunda = true; return; }
+  nlTunda = false;
+  const rows = barisNilai();
+  tb.innerHTML = rows.map(p => {
+    const s = S.sById.get(p.siswa_id), n = nilaiDari(p.id) || {}, akhir = hitungAkhir(n);
+    return `<tr data-pen="${p.id}">
+      <td><div class="pt-nama klik-nama" data-sw="${s.id}" tabindex="0">${esc(s.nama)}</div><div class="pt-sub">${esc(s.kelas)} · ${esc(ptNama(p.perusahaan_id))}${p.status !== 'selesai' ? ` · <span class="muted">${PS[p.status].t.toLowerCase()}</span>` : ''}</div></td>
+      <td class="c-berkas">${BERKAS.map(([b, l]) => `<label class="cek" title="${l}"><input type="checkbox" data-f="${b}" ${n[b] ? 'checked' : ''} aria-label="${l} ${esc(s.nama)}"><span>${l.slice(0, 4)}</span></label>`).join('')}</td>
+      ${KOMP.map(([c, l]) => `<td class="c-n"><input class="inp-n" data-f="${c}" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="${n[c] ?? ''}" aria-label="Nilai ${l} ${esc(s.nama)}" placeholder="–"><span class="lbl-m">${l}</span></td>`).join('')}
+      <td class="num c-akhir"><b class="akhir ${akhir == null ? 'muted' : akhir < 75 ? 'rendah' : ''}">${fmtN(akhir)}</b><i class="st" aria-hidden="true"></i></td>
+    </tr>`;
+  }).join('');
+  $('#nlCount').textContent = `${rows.length} penempatan`;
+  const empty = $('#nlEmpty');
+  if (!rows.length) { empty.classList.remove('hidden'); empty.innerHTML = '<b>Nggak ada yang cocok</b>Ganti filter status, kelas, atau kelengkapan.'; }
+  else empty.classList.add('hidden');
+
+  // KPI dihitung dari semua yang selesai, bukan cuma yang lagi kefilter
+  const sel = S.pen.filter(p => p.status === 'selesai'), ns = sel.map(p => nilaiDari(p.id) || {});
+  const ada = ns.map(hitungAkhir).filter(v => v != null);
+  $('#knSel').textContent = sel.length;
+  $('#knDinilai').textContent = ada.length;
+  $('#knDinilaiSub').textContent = sel.length ? `/ ${sel.length}` : '';
+  $('#knRata').textContent = ada.length ? fmtN(Math.round(ada.reduce((a, b) => a + b, 0) / ada.length * 100) / 100) : '–';
+  $('#knBerkas').textContent = ns.filter(n => !BERKAS.every(([b]) => n[b])).length;
+
+  // papan: rata-rata per kelas
+  const per = new Map();
+  S.pen.filter(p => ['selesai', 'aktif'].includes(p.status)).forEach(p => {
+    const v = hitungAkhir(nilaiDari(p.id)); if (v == null) return;
+    const k = (S.sById.get(p.siswa_id) || {}).kelas; const r = per.get(k) || { t: 0, n: 0 }; r.t += v; r.n++; per.set(k, r);
+  });
+  const rk = [...per].map(([k, r]) => ({ nama: `${k} · ${r.n} anak`, n: Math.round(r.t / r.n * 10) / 10 })).sort((a, b) => b.n - a.n);
+  const ol = $('#nlTally');
+  ol.innerHTML = rk.length ? rk.map((r, i) => `<li><span class="rk">${pad(i + 1)}</span>
+      <div><div class="nm">${esc(r.nama)}</div><div class="bar"><i data-w="${Math.max(0, (r.n - 50) / 50 * 100)}"></i></div></div>
+      <span class="val">${fmtN(r.n)}</span></li>`).join('')
+    : '<li style="grid-template-columns:1fr;color:var(--muted)">Belum ada nilai yang masuk.</li>';
+  animasiBar(ol);
+}
+
+['#nlQ', '#nlKelas', '#nlStatus', '#nlLengkap'].forEach(id => $(id)[id === '#nlQ' ? 'oninput' : 'onchange'] = renderNilai);
+$('#nlTb').addEventListener('focusout', () => setTimeout(() => { if (nlTunda && !$('#nlTb').contains(document.activeElement)) renderNilai(); }, 50));
+$('#nlTb').addEventListener('click', e => { const n = e.target.closest('.klik-nama'); if (n) bukaSiswa(+n.dataset.sw); });
+$('#nlTb').addEventListener('keydown', e => {
+  const n = e.target.closest('.klik-nama'); if (n && e.key === 'Enter') return bukaSiswa(+n.dataset.sw);
+  // Enter di kolom nilai = turun ke baris bawah, kolom yang sama (kayak Excel)
+  if (e.key === 'Enter' && e.target.matches('.inp-n')) {
+    e.preventDefault();
+    const f = e.target.dataset.f, tr = e.target.closest('tr').nextElementSibling;
+    const next = tr && tr.querySelector(`[data-f="${f}"]`); if (next) { next.focus(); next.select(); } else e.target.blur();
+  }
+});
+$('#nlTb').addEventListener('change', e => {
+  const el = e.target; if (!el.dataset.f) return;
+  const tr = el.closest('tr[data-pen]');
+  if (el.type === 'number') {
+    const v = el.value.trim();
+    if (v !== '' && (isNaN(+v) || +v < 0 || +v > 100)) { el.classList.add('salah'); tandaSimpan(tr, 'gagal', 'Nilai harus 0–100'); return; }
+    el.classList.remove('salah');
+  }
+  simpanNilai(tr);
+});
+
+const antreNilai = new Map();
+function simpanNilai(tr) {
+  const pid = +tr.dataset.pen;
+  clearTimeout(antreNilai.get(pid));
+  antreNilai.set(pid, setTimeout(async () => {
+    const data = { penempatan_id: pid, dinilai_oleh: S.uid, updated_at: new Date().toISOString() };
+    BERKAS.forEach(([b]) => { data[b] = tr.querySelector(`[data-f="${b}"]`).checked; });
+    KOMP.forEach(([c]) => { const v = tr.querySelector(`[data-f="${c}"]`).value.trim(); data[c] = v === '' ? null : Math.round(+v * 100) / 100; });
+    // nilai akhir langsung kelihatan, nggak nunggu server
+    const ak = hitungAkhir(data), b = tr.querySelector('.akhir');
+    b.textContent = fmtN(ak); b.className = 'akhir ' + (ak == null ? 'muted' : ak < 75 ? 'rendah' : '');
+    tandaSimpan(tr, 'proses');
+    const { data: r, error } = await sb.from('nilai_pkl').upsert(data, { onConflict: 'penempatan_id' }).select().single();
+    if (error) return tandaSimpan(tr, 'gagal', pesanError(error));
+    const i = S.nilai.findIndex(n => n.penempatan_id === pid);
+    if (i >= 0) S.nilai[i] = r; else S.nilai.push(r);
+    tandaSimpan(tr, 'ok');
+  }, 350));
+}
+function tandaSimpan(tr, st, pesan) {
+  const i = tr.querySelector('.st'); if (!i) return;
+  i.className = 'st ' + st; i.title = st === 'ok' ? 'Tersimpan' : st === 'proses' ? 'Menyimpan…' : (pesan || 'Gagal');
+  if (st === 'gagal') toast('Nilai nggak kesimpan: ' + (pesan || ''), true);
+}
+
+function unduhRekapNilai() {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const head = ['kelas', 'nis', 'nama', 'tempat_pkl', 'mulai', 'selesai', 'status', 'sertifikat', 'jurnal', 'ppt', 'nilai_industri', 'nilai_sekolah', 'nilai_laporan', 'nilai_presentasi', 'nilai_akhir'];
+  const body = barisNilai().map(p => {
+    const s = S.sById.get(p.siswa_id), n = nilaiDari(p.id) || {};
+    return [s.kelas, s.nis, s.nama, ptNama(p.perusahaan_id), p.tgl_mulai, p.tgl_selesai, p.status,
+      n.sertifikat_ok ? 'ya' : '', n.jurnal_ok ? 'ya' : '', n.ppt_ok ? 'ya' : '',
+      ...KOMP.map(([c]) => n[c] ?? ''), hitungAkhir(n) ?? ''].map(q).join(',');
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + head.join(',') + '\n' + body.join('\n')], { type: 'text/csv' }));
+  a.download = `rekap-nilai-pkl-${$('#nlKelas').value || 'semua'}-${hariStr()}.csv`.replace(/\s+/g, '-'); a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$('#btnUnduhNilai').onclick = unduhRekapNilai;
+
+function kartuNilaiSiswa(p) {
+  const n = nilaiDari(p.id); if (!n) return '';
+  const ak = hitungAkhir(n);
+  return `<div class="pw-box" style="border-left-color:var(--navy);margin-top:10px"><b>Nilai PKL · ${esc(ptNama(p.perusahaan_id))}</b>
+    <div class="now-pt mono" style="font-size:24px;margin:4px 0">${fmtN(ak)}</div>
+    <div class="pt-sub mono">${KOMP.filter(([c]) => n[c] != null).map(([c, l]) => `${l} ${fmtN(n[c])}`).join(' · ') || 'komponen belum diisi'}</div>
+    <div class="pt-sub">${BERKAS.map(([b, l]) => `${n[b] ? '✓' : '○'} ${l}`).join('  ')}</div></div>`;
 }
 
 /* ================= GANTI PASSWORD ================= */
