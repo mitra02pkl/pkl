@@ -345,6 +345,11 @@ tbody tr.nonaktif{opacity:.55}
 .cv-list{margin:0;padding-left:18px;font-size:13.5px} .cv-list li{margin-bottom:6px}
 .dyn-row{display:flex;gap:6px;margin-bottom:6px} .dyn-row input{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg)}
 @media (max-width:720px){ .cek-list{grid-template-columns:1fr} .dyn-row{flex-wrap:wrap} .dyn-row input{flex:1 1 40%!important} .cv-tbl{display:table!important} .cv-tbl tbody{display:table-row-group!important} .cv-tbl tr{display:table-row!important;padding:0!important;border:0!important} .cv-tbl tr::before{display:none!important} .cv-tbl td{display:table-cell!important;padding:2px 10px 2px 0!important} }
+.poster{max-width:100%;border-radius:var(--r-md);border:1px solid var(--line);display:block;margin-top:12px}
+.ceks{display:flex;flex-wrap:wrap;gap:6px 16px}
+.seg-wide button{width:auto;padding:0 14px;font-family:var(--sans);font-weight:600;font-size:13px}
+.panel-sub{padding:14px 16px 0}
+.panel-sub h3{margin:0;font-size:16px}
 #gantiPw{min-height:100vh;display:grid;place-items:center;padding:24px}
 #cetak{display:none}
 @page{margin:14mm}
@@ -428,7 +433,8 @@ tbody tr.nonaktif{opacity:.55}
       <div class="nav-label">BKK</div>
       <a data-view="cv" href="#cv" class="staf"><span class="no">06</span>Profil &amp; CV</a>
       <a data-view="cvsaya" href="#cvsaya" class="siswa-only"><span class="no">06</span>CV Saya</a>
-      <a class="off" aria-disabled="true"><span class="no">07</span>Lowongan</a>
+      <a data-view="loker" href="#loker" class="staf"><span class="no">07</span>Lowongan</a>
+      <a data-view="lokersaya" href="#lokersaya" class="siswa-only"><span class="no">07</span>Lowongan</a>
       <a class="off" aria-disabled="true"><span class="no">08</span>Pelatihan</a>
       <div class="nav-label admin-only">Admin</div>
       <a data-view="akun" href="#akun" class="admin-only"><span class="no">09</span>Akun &amp; Login</a>
@@ -783,6 +789,74 @@ tbody tr.nonaktif{opacity:.55}
       <section class="panel saya" id="cvSayaBody"></section>
     </section>
 
+    <!-- ========== 07 LOWONGAN (staf) ========== -->
+    <section class="view hidden" id="v-loker">
+      <div class="head">
+        <div>
+          <span class="live"><i></i><span>Menyambung…</span></span>
+          <h2>Lowongan &amp; Lamaran</h2>
+        </div>
+        <button class="btn btn-primary" id="btnLoker">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Posting lowongan
+        </button>
+      </div>
+      <section class="kpis" aria-label="Ringkasan BKK">
+        <div class="kpi"><span>Lowongan dibuka</span><b id="klBuka">0</b></div>
+        <div class="kpi"><span>Lamaran masih proses</span><b id="klProses">0</b></div>
+        <div class="kpi"><span>Siswa diterima kerja</span><b id="klTerima">0</b></div>
+        <div class="kpi alert"><span>Lamaran gagal</span><b id="klGagal">0</b></div>
+      </section>
+      <div class="grid">
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+          <section class="panel">
+            <div class="toolbar">
+              <label class="search">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="lkQ" type="search" placeholder="Cari perusahaan, posisi, lokasi…" aria-label="Cari lowongan">
+              </label>
+              <select class="f" id="lkStatus" aria-label="Filter status lowongan"><option value="buka">Masih dibuka</option><option value="tutup">Ditutup / lewat</option><option value="">Semua</option></select>
+              <span class="count" id="lkCount"></span>
+            </div>
+            <table><thead><tr><th>Lowongan</th><th>Jenis</th><th>Batas daftar</th><th>Status</th></tr></thead><tbody id="lkTb"></tbody></table>
+            <div class="empty hidden" id="lkEmpty"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-sub"><h3>Riwayat lamaran siswa</h3></div>
+            <div class="toolbar">
+              <label class="search">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="lmQ" type="search" placeholder="Cari siswa atau perusahaan…" aria-label="Cari lamaran">
+              </label>
+              <select class="f" id="lmHasil" aria-label="Filter hasil"><option value="">Semua hasil</option><option value="proses">Proses</option><option value="diterima">Diterima</option><option value="gagal">Gagal</option><option value="mundur">Mundur</option></select>
+              <select class="f" id="lmJalur" aria-label="Filter jalur"><option value="">Semua jalur</option></select>
+              <span class="count" id="lmCount"></span>
+            </div>
+            <table><thead><tr><th>Siswa</th><th>Perusahaan</th><th>Tahap terakhir</th><th>Hasil</th></tr></thead><tbody id="lmTb"></tbody></table>
+            <div class="empty hidden" id="lmEmpty"></div>
+          </section>
+        </div>
+        <aside class="panel">
+          <div class="board">
+            <h3>Gagal paling banyak di tahap</h3>
+            <p>Bahan latihan: tahap mana yang perlu dibekali.</p>
+            <ol class="tally" id="lmTahap"></ol>
+          </div>
+          <div class="board">
+            <h3>Per jalur lamaran</h3>
+            <p>Jumlah lamaran dan persen yang diterima.</p>
+            <ul class="soon" id="lmJalurRekap"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== 07 LOWONGAN (siswa) ========== -->
+    <section class="view hidden" id="v-lokersaya">
+      <div class="head"><div><span class="live"><i></i><span>Menyambung…</span></span><h2>Lowongan</h2></div></div>
+      <section class="panel saya" id="lokerSayaBody"></section>
+    </section>
+
     <!-- ========== 09 AKUN & LOGIN (admin) ========== -->
     <section class="view hidden" id="v-akun">
       <div class="head">
@@ -907,7 +981,7 @@ async function mulai() {
 
 /* ================= NAVIGASI ================= */
 function keView(v) {
-  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv'] : ['pt', 'saya', 'cvsaya'];
+  const boleh = isAdmin() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'loker', 'akun'] : isStaf() ? ['pt', 'siswa', 'mon', 'nilai', 'ket', 'cv', 'loker'] : ['pt', 'saya', 'cvsaya', 'lokersaya'];
   if (!boleh.includes(v)) v = isStaf() ? 'siswa' : 'saya';
   S.view = v;
   $$('.view').forEach(el => el.classList.toggle('hidden', el.id !== 'v-' + v));
@@ -939,10 +1013,12 @@ async function muat() {
     staf ? kosong : sb.rpc('kunjungan_berikut_saya'),
     sb.from('nilai_pkl').select('*'),
     sb.from('cv_siswa').select('*'),
+    sb.from('lowongan').select('*').order('created_at', { ascending: false }),
+    sb.from('riwayat_lamaran').select('*'),
   ]);
   const bad = r.find(x => x.error);
   if (bad) toast('Sebagian data gagal diambil: ' + pesanError(bad.error), true);
-  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan, S.nilai, S.cv] = r.map(x => x.data || []);
+  [S.pt, S.pen, S.siswa, S.kos, S.kasus, S.guru, S.periode, S.jadwal, S.hasil, S.catPt, S.kunjungan, S.nilai, S.cv, S.loker, S.lamaran] = r.map(x => x.data || []);
   S.sById = new Map(S.siswa.map(s => [s.id, s]));
   S.ptById = new Map(S.pt.map(p => [p.id, p]));
   S.aktif = S.pen.filter(p => p.status === 'aktif').map(p => ({ ...p, siswa: S.sById.get(p.siswa_id) }));
@@ -952,16 +1028,17 @@ async function muat() {
   if (isStaf()) {
     const kelas = [...new Set(S.siswa.map(s => s.kelas))].sort();
     isiSelect('#nlKelas', kelas, 'Semua kelas'); isiSelect('#cvKelas', kelas, 'Semua kelas');
+    if ($('#lmJalur').options.length < 2) $('#lmJalur').innerHTML += Object.entries(JALUR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('');
     isiSelect('#cvRencana', [...new Set(S.siswa.map(s => s.rencana_lulus).filter(Boolean))].sort(), 'Semua rencana');
   }
-  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai(); renderKet(); renderCvStaf(); renderCvSaya();
+  render(); renderSiswa(); renderSaya(); renderAkunSiswa(); renderMon(); renderNilai(); renderKet(); renderCvStaf(); renderCvSaya(); renderLoker(); renderLokerSaya();
   segarkanDrawer();
 }
 
 let tunda;
 function dengarRealtime() {
   const ch = sb.channel('pkl-mitra02');
-  ['perusahaan', 'penempatan', 'siswa', 'kos', 'kasus_pkl', 'jadwal_monitoring', 'hasil_monitoring', 'nilai_pkl'].forEach(t =>
+  ['perusahaan', 'penempatan', 'siswa', 'kos', 'kasus_pkl', 'jadwal_monitoring', 'hasil_monitoring', 'nilai_pkl', 'lowongan', 'riwayat_lamaran'].forEach(t =>
     ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, jadwalMuat));
   S.channel = ch.subscribe(st => {
     const on = st === 'SUBSCRIBED';
@@ -1082,6 +1159,7 @@ function segarkanDrawer() {
   else if (S.ctx.t === 'siswa') bukaSiswa(S.ctx.id, true);
   else if (S.ctx.t === 'jadwal') bukaJadwal(S.ctx.id, true);
   else if (S.ctx.t === 'cv') bukaCv(S.ctx.id, true);
+  else if (S.ctx.t === 'loker') bukaLoker(S.ctx.id, true);
 }
 
 const waLink = hp => { const d = String(hp || '').replace(/\D/g, '').replace(/^0/, '62'); return d ? 'https://wa.me/' + d : null; };
@@ -1482,7 +1560,8 @@ function bukaSiswa(id, diam) {
       ${kv('Akun login', s.user_id ? `NIS <span class="mono">${esc(s.nis)}</span>` : '<span class="muted">Belum punya akun</span>')}
     </dl>
     <div id="pwSiswa"></div>
-    <div class="links"><button class="btn btn-sm" onclick="bukaCv(${id})">Lihat CV · ${skorCv(s)}%</button></div>
+    <div class="sec">Lamaran kerja</div>${daftarLamaran(id)}
+    <div class="links"><button class="btn btn-sm" onclick="bukaFormLamaran(${id})">Catat lamaran</button><button class="btn btn-sm" onclick="bukaCv(${id})">Lihat CV · ${skorCv(s)}%</button></div>
     ${isAdmin() ? `<div class="links"><button class="btn btn-sm" onclick="bukaFormSiswa(${id})">Edit data siswa</button>
       ${s.user_id ? `<button class="btn btn-sm" onclick="yakin(this, () => resetSiswa(${id}))">Reset password</button>`
         : `<button class="btn btn-sm" onclick="yakin(this, () => akunSatu(${id}))">Buat akun login</button>`}</div>` : ''}`;
@@ -2637,6 +2716,325 @@ async function renderCvSaya() {
     <button class="btn" onclick="cetakCv(${s.id})">Cetak / simpan PDF</button></div><div class="cv-wrap" id="cvSayaPrev">${htmlCv(s, null)}</div>`;
   const c = cvDari(s.id) || {};
   if (c.foto_url) { const u = await urlFotoCv(c.foto_url); if (u && $('#cvSayaPrev')) $('#cvSayaPrev').innerHTML = htmlCv(s, u); }
+}
+
+/* ================= 07 LOWONGAN & RIWAYAT LAMARAN ================= */
+const JENIS_LOKER = { kerja: 'Kerja', magang: 'Magang', magang_jepang: 'Magang Jepang', ausbildung: 'Ausbildung' };
+const JALUR = { bkk_sekolah: 'BKK sekolah', lanjutan_pkl: 'Lanjutan PKL', mandiri_online: 'Mandiri online', mandiri_walkin: 'Walk-in',
+  job_fair: 'Job fair', rekomendasi: 'Rekomendasi', lainnya: 'Lainnya' };
+const TAHAP = { administrasi: 'Administrasi', psikotes: 'Psikotes', tes_tulis: 'Tes tulis', tes_praktik: 'Tes praktik',
+  tes_kesehatan: 'Tes kesehatan', wawancara_hrd: 'Wawancara HRD', wawancara_user: 'Wawancara user', kontrak: 'Kontrak' };
+const HASIL = { proses: { t: 'Proses', c: 'b-nav' }, diterima: { t: 'Diterima', c: 'b-ok' }, gagal: { t: 'Gagal', c: 'b-red' }, mundur: { t: 'Mundur', c: '' } };
+const RENCANA_JENIS = { kerja: ['Bekerja'], magang: ['Bekerja', 'Kuliah'], magang_jepang: ['Magang Jepang'], ausbildung: ['Ausbildung'] };
+const posterUrl = new Map();
+const statusLoker = l => !l.aktif ? { k: 'tutup', t: 'Ditutup', c: '' }
+  : l.batas_daftar && l.batas_daftar < hariStr() ? { k: 'lewat', t: 'Lewat batas', c: 'b-warn' }
+  : l.batas_daftar && selisihHari(hariStr(), l.batas_daftar) <= 3 ? { k: 'segera', t: `${selisihHari(hariStr(), l.batas_daftar)} hari lagi`, c: 'b-warn' }
+  : { k: 'buka', t: 'Buka', c: 'b-ok' };
+const pelamar = lid => S.lamaran.filter(r => r.lowongan_id === lid);
+
+// siswa cocok: jurusan, L/P, TB, rencana lulus, belum daftar. CV lengkap di atas.
+function siswaCocok(l) {
+  const sudah = new Set(pelamar(l.id).map(r => r.siswa_id));
+  const rencana = RENCANA_JENIS[l.jenis] || [];
+  return S.siswa.filter(s => s.status_siswa === 'aktif' && !sudah.has(s.id)
+    && (!(l.jurusan_sasaran || []).length || l.jurusan_sasaran.includes(s.jurusan))
+    && (!l.jk || s.jk === l.jk)
+    && (!l.tb_min || ((cvDari(s.id) || {}).tinggi_cm || 0) >= l.tb_min)
+    && (!rencana.length || !s.rencana_lulus || rencana.includes(s.rencana_lulus)))
+    .sort((a, b) => skorCv(b) - skorCv(a));
+}
+
+function renderLoker() {
+  if (!isStaf() || !S.loker) return;
+  const f = $('#lkStatus').value, q = $('#lkQ').value.trim().toLowerCase();
+  const list = S.loker.filter(l => {
+    const st = statusLoker(l).k;
+    if (f === 'buka' && !['buka', 'segera'].includes(st)) return false;
+    if (f === 'tutup' && ['buka', 'segera'].includes(st)) return false;
+    if (q && ![l.nama_perusahaan, l.posisi, l.lokasi, l.kualifikasi].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => (b.created_at || '') < (a.created_at || '') ? -1 : 1);
+  $('#lkTb').innerHTML = list.map(l => {
+    const st = statusLoker(l), ps = pelamar(l.id), ok = ps.filter(r => r.hasil === 'diterima').length;
+    return `<tr data-lk="${l.id}" tabindex="0">
+      <td><div class="pt-nama">${esc(l.posisi)}</div><div class="pt-sub">${esc(l.nama_perusahaan)}${l.lokasi ? ' · ' + esc(l.lokasi) : ''}</div></td>
+      <td class="c-kelas">${esc(JENIS_LOKER[l.jenis] || l.jenis)}${(l.jurusan_sasaran || []).length ? `<div class="pt-sub">${esc(l.jurusan_sasaran.join(', '))}</div>` : ''}</td>
+      <td class="c-per"><div class="per">${l.batas_daftar ? tgl(l.batas_daftar) : '<span class="muted">—</span>'}</div></td>
+      <td class="c-status">${badge(st)}<div class="pt-sub mono" style="margin-top:4px">${ps.length} daftar${ok ? ` · ${ok} diterima` : ''}</div></td>
+    </tr>`;
+  }).join('');
+  $('#lkCount').textContent = `${list.length} lowongan`;
+  const empty = $('#lkEmpty');
+  if (!list.length) { empty.classList.remove('hidden'); empty.innerHTML = S.loker.length ? '<b>Nggak ada lowongan yang cocok</b>Ganti filter.' : '<b>Belum ada info lowongan</b>Posting loker pertama, nanti siswa yang cocok langsung kelihatan.<br><button class="btn btn-primary" onclick="bukaFormLoker()">Posting lowongan</button>'; }
+  else empty.classList.add('hidden');
+
+  // riwayat lamaran
+  const fh = $('#lmHasil').value, fj = $('#lmJalur').value, q2 = $('#lmQ').value.trim().toLowerCase();
+  const lm = S.lamaran.filter(r => (!fh || r.hasil === fh) && (!fj || r.jalur === fj)
+    && (!q2 || [(S.sById.get(r.siswa_id) || {}).nama, r.nama_perusahaan, r.posisi].join(' ').toLowerCase().includes(q2)))
+    .sort((a, b) => (b.tgl_daftar || '') < (a.tgl_daftar || '') ? -1 : 1);
+  $('#lmTb').innerHTML = lm.map(r => { const s = S.sById.get(r.siswa_id) || {};
+    return `<tr data-lm="${r.id}" tabindex="0">
+      <td><div class="pt-nama">${esc(s.nama || '—')}</div><div class="pt-sub">${esc(s.kelas || '')}</div></td>
+      <td class="c-pt"><div>${esc(r.nama_perusahaan)}</div><div class="pt-sub">${esc([r.posisi, JALUR[r.jalur]].filter(Boolean).join(' · '))}</div></td>
+      <td class="c-kelas">${esc(TAHAP[r.tahap_terakhir])}</td>
+      <td class="c-status">${badge(HASIL[r.hasil])}<div class="pt-sub mono">${tglP(r.tgl_daftar)}</div></td></tr>`; }).join('');
+  $('#lmCount').textContent = `${lm.length} lamaran`;
+  $('#lmEmpty').classList.toggle('hidden', lm.length > 0);
+  $('#lmEmpty').innerHTML = '<b>Belum ada lamaran tercatat</b>Lamaran masuk dari tombol Daftarkan di lowongan, dari detail siswa, atau dicatat siswa sendiri.';
+
+  // KPI
+  const t = hariStr(), ok = new Set(S.lamaran.filter(r => r.hasil === 'diterima').map(r => r.siswa_id));
+  $('#klBuka').textContent = S.loker.filter(l => ['buka', 'segera'].includes(statusLoker(l).k)).length;
+  $('#klProses').textContent = S.lamaran.filter(r => r.hasil === 'proses').length;
+  $('#klTerima').textContent = ok.size;
+  $('#klGagal').textContent = S.lamaran.filter(r => r.hasil === 'gagal').length;
+
+  // papan: gagal paling banyak di tahap mana
+  const per = new Map(); S.lamaran.filter(r => r.hasil === 'gagal').forEach(r => per.set(r.tahap_terakhir, (per.get(r.tahap_terakhir) || 0) + 1));
+  const rows = [...per].map(([k, n]) => ({ nama: TAHAP[k], n })).sort((a, b) => b.n - a.n);
+  const ol = $('#lmTahap'); ol.innerHTML = tallyHtml(rows, 'Belum ada lamaran yang gagal. Semoga terus begitu.'); animasiBar(ol);
+  const pj = new Map(); S.lamaran.forEach(r => { const x = pj.get(r.jalur) || { n: 0, ok: 0 }; x.n++; if (r.hasil === 'diterima') x.ok++; pj.set(r.jalur, x); });
+  $('#lmJalurRekap').innerHTML = [...pj].sort((a, b) => b[1].n - a[1].n).map(([k, x]) =>
+    `<li><span class="nm">${esc(JALUR[k])}</span><span class="sb">${x.n} lamaran</span><span class="dt">${x.n ? Math.round(x.ok / x.n * 100) : 0}%<br><span class="muted" style="font-weight:500">diterima</span></span></li>`).join('')
+    || '<li style="cursor:default;color:var(--muted);display:block">Belum ada data.</li>';
+}
+['#lkQ', '#lmQ'].forEach(id => $(id).oninput = renderLoker);
+['#lkStatus', '#lmHasil', '#lmJalur'].forEach(id => $(id).onchange = renderLoker);
+$('#lkTb').onclick = e => { const tr = e.target.closest('tr[data-lk]'); if (tr) bukaLoker(+tr.dataset.lk); };
+$('#lkTb').onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-lk]'); if (tr) bukaLoker(+tr.dataset.lk); } };
+$('#lmTb').onclick = e => { const tr = e.target.closest('tr[data-lm]'); if (tr) bukaFormLamaran(null, +tr.dataset.lm); };
+$('#lmTb').onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-lm]'); if (tr) bukaFormLamaran(null, +tr.dataset.lm); } };
+$('#btnLoker').onclick = () => bukaFormLoker();
+
+async function isiPoster(el, path) {
+  if (!el || !path) return;
+  if (!posterUrl.has(path)) { const { data } = await sb.storage.from('lowongan').createSignedUrl(path, 3600); if (data) posterUrl.set(path, data.signedUrl); }
+  if (posterUrl.get(path)) el.innerHTML = `<a href="${posterUrl.get(path)}" target="_blank" rel="noopener"><img src="${posterUrl.get(path)}" alt="Poster lowongan" class="poster"></a>`;
+}
+
+function infoLoker(l) {
+  return `<div class="ringkas">${badge(statusLoker(l))}<span class="pt-sub">${esc(JENIS_LOKER[l.jenis] || l.jenis)}${l.batas_daftar ? ' · daftar s.d. ' + tgl(l.batas_daftar) : ''}</span></div>
+    <dl class="kv" style="margin-top:10px">
+      ${kv('Lokasi', esc(l.lokasi))}
+      ${kv('Jurusan', esc((l.jurusan_sasaran || []).join(', ') || 'Semua jurusan'))}
+      ${kv('Syarat fisik', esc([l.jk === 'L' ? 'Laki-laki' : l.jk === 'P' ? 'Perempuan' : '', l.tb_min ? 'TB min ' + l.tb_min + ' cm' : ''].filter(Boolean).join(', ')))}
+      ${kv('Gaji / fasilitas', esc(l.gaji))}
+      ${kv('Kuota', l.kuota ? `<span class="mono">${l.kuota}</span> orang` : '')}
+      ${kv('Kualifikasi', l.kualifikasi ? `<span style="white-space:pre-line">${esc(l.kualifikasi)}</span>` : '')}
+      ${kv('Cara daftar', l.cara_daftar ? `<span style="white-space:pre-line">${linkify(l.cara_daftar)}</span>` : '')}
+    </dl>
+    ${l.poster_url ? '<div class="poster-box" id="posterBox"></div>' : ''}`;
+}
+const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+
+function bukaLoker(id, diam) {
+  const l = S.loker.find(x => x.id === id); if (!l) return drawer(false);
+  S.ctx = { t: 'loker', id };
+  $('#dKode').textContent = l.nama_perusahaan;
+  $('#dTitle').textContent = l.posisi;
+  const ps = pelamar(id), cocok = siswaCocok(l);
+  $('#dBody').innerHTML = infoLoker(l) + `
+    <div class="sec">Pendaftar · <span class="mono">${ps.length}</span></div>
+    ${ps.length ? `<ul class="riwayat">${ps.map(r => { const s = S.sById.get(r.siswa_id) || {};
+      return `<li class="klik" onclick="bukaFormLamaran(null, ${r.id})"><div class="r1"><b>${esc(s.nama)}</b>${badge(HASIL[r.hasil])}</div>
+        <div class="r2">${esc(s.kelas || '')} · tahap ${esc(TAHAP[r.tahap_terakhir])}</div>${r.alasan_gagal ? `<div class="r3">${esc(r.alasan_gagal)}</div>` : ''}</li>`; }).join('')}</ul>`
+      : '<p class="muted" style="margin:0">Belum ada yang daftar.</p>'}
+    <div class="sec">Siswa yang cocok · <span class="mono">${cocok.length}</span></div>
+    <p class="pt-sub" style="margin:-4px 0 8px">Sesuai jurusan, L/P, tinggi badan, dan rencana lulus. CV paling lengkap di atas.</p>
+    ${cocok.length ? `<ul class="riwayat">${cocok.slice(0, 25).map(s => `<li><div class="r1"><span><b>${esc(s.nama)}</b> <small class="mono muted">${esc(s.kelas)} · CV ${skorCv(s)}%</small></span>
+        <span><button class="btn btn-sm btn-ghost" onclick="bukaCv(${s.id})">CV</button><button class="btn btn-sm" onclick="daftarkan(${id}, ${s.id}, this)">Daftarkan</button></span></div></li>`).join('')}</ul>
+      ${cocok.length > 25 ? `<p class="pt-sub">+${cocok.length - 25} lainnya. Persempit pakai syarat di lowongan.</p>` : ''}`
+      : '<p class="muted" style="margin:0">Nggak ada siswa yang cocok sama syaratnya.</p>'}`;
+  if (l.poster_url) isiPoster($('#posterBox'), l.poster_url);
+  $('#dFoot').innerHTML = `${isAdmin() ? `<button class="btn btn-danger" onclick="yakin(this, () => hapusLoker(${id}))">Hapus</button>` : ''}<span class="spacer"></span>
+    <button class="btn" onclick="tutupLoker(${id})">${l.aktif ? 'Tutup lowongan' : 'Buka lagi'}</button>
+    <button class="btn btn-primary" onclick="bukaFormLoker(${id})">Edit</button>`;
+  drawer(true, diam);
+}
+async function daftarkan(lid, sid, btn) {
+  const l = S.loker.find(x => x.id === lid); btn.disabled = true;
+  const { error } = await sb.from('riwayat_lamaran').insert({ siswa_id: sid, lowongan_id: lid, nama_perusahaan: l.nama_perusahaan, posisi: l.posisi, jalur: 'bkk_sekolah', tgl_daftar: hariStr(), tahap_terakhir: 'administrasi', hasil: 'proses' });
+  if (error) { btn.disabled = false; return toast('Gagal: ' + pesanError(error), true); }
+  toast('Siswa didaftarkan'); await muat(); bukaLoker(lid, true);
+}
+async function tutupLoker(id) {
+  const l = S.loker.find(x => x.id === id);
+  const { error } = await sb.from('lowongan').update({ aktif: !l.aktif }).eq('id', id);
+  if (error) return toast('Gagal: ' + pesanError(error), true);
+  toast(l.aktif ? 'Lowongan ditutup' : 'Lowongan dibuka lagi'); await muat(); bukaLoker(id);
+}
+async function hapusLoker(id) {
+  const l = S.loker.find(x => x.id === id);
+  const { error } = await sb.from('lowongan').delete().eq('id', id);
+  if (error) return toast('Gagal hapus: ' + pesanError(error), true);
+  if (l.poster_url) sb.storage.from('lowongan').remove([l.poster_url]);
+  toast('Lowongan dihapus'); drawer(false); await muat();
+}
+
+let POSTER = null;
+function bukaFormLoker(id) {
+  const l = id ? S.loker.find(x => x.id === id) : { jenis: 'kerja', aktif: true, jurusan_sasaran: [] };
+  S.ctx = { t: 'form' }; POSTER = null;
+  const jur = [...new Set(S.siswa.map(s => s.jurusan))].sort();
+  $('#dKode').textContent = id ? l.nama_perusahaan : 'Lowongan baru';
+  $('#dTitle').textContent = id ? 'Edit lowongan' : 'Posting lowongan';
+  const v = k => esc(l[k] ?? '');
+  $('#dBody').innerHTML = `<form id="fLk" novalidate>
+    <div class="fld"><label for="lk_pt">Perusahaan <em>*</em></label><input id="lk_pt" value="${v('nama_perusahaan')}" list="dlPtLk" placeholder="PT Contoh Indonesia">
+      <span class="hint">Pilih dari daftar PT kalau ada, biar nyambung ke data PKL.</span></div>
+    <datalist id="dlPtLk">${S.pt.map(p => `<option value="${esc(p.nama)}">`).join('')}</datalist>
+    <div class="two">
+      <div class="fld"><label for="lk_pos">Posisi <em>*</em></label><input id="lk_pos" value="${v('posisi')}" placeholder="Operator produksi"></div>
+      <div class="fld"><label for="lk_jenis">Jenis</label><select id="lk_jenis">${Object.entries(JENIS_LOKER).map(([k, t]) => `<option value="${k}" ${l.jenis === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="lk_lok">Lokasi</label><input id="lk_lok" value="${v('lokasi')}" placeholder="Kudus"></div>
+      <div class="fld"><label for="lk_batas">Batas daftar</label><input id="lk_batas" type="date" value="${v('batas_daftar')}"></div>
+    </div>
+    <div class="fld"><label>Jurusan sasaran</label><div class="ceks">${jur.map(j => `<label class="check"><input type="checkbox" name="lk_jur" value="${esc(j)}" ${(l.jurusan_sasaran || []).includes(j) ? 'checked' : ''}> ${esc(j)}</label>`).join('')}</div>
+      <span class="hint">Kosongin semua = terbuka buat semua jurusan.</span></div>
+    <div class="two">
+      <div class="fld"><label for="lk_jk">Jenis kelamin</label><select id="lk_jk"><option value="">L &amp; P</option><option value="L" ${l.jk === 'L' ? 'selected' : ''}>Laki-laki</option><option value="P" ${l.jk === 'P' ? 'selected' : ''}>Perempuan</option></select></div>
+      <div class="fld"><label for="lk_tb">TB minimal (cm)</label><input id="lk_tb" type="number" inputmode="numeric" value="${v('tb_min')}" class="mono"></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="lk_gaji">Gaji / fasilitas</label><input id="lk_gaji" value="${v('gaji')}" placeholder="UMR + mess"></div>
+      <div class="fld"><label for="lk_kuota">Kuota</label><input id="lk_kuota" type="number" inputmode="numeric" value="${v('kuota')}" class="mono"></div>
+    </div>
+    <div class="fld"><label for="lk_kual">Kualifikasi</label><textarea id="lk_kual" placeholder="Usia maks 21, tidak buta warna, bersedia shift…">${v('kualifikasi')}</textarea></div>
+    <div class="fld"><label for="lk_cara">Cara daftar</label><textarea id="lk_cara" placeholder="Kumpulkan berkas ke BKK paling lambat… / link pendaftaran">${v('cara_daftar')}</textarea></div>
+    <div class="fld"><label>Poster</label><div id="lkPosterPrev"></div>
+      <label class="btn btn-sm" style="align-self:flex-start">Pilih gambar poster<input type="file" id="lk_file" accept="image/*" hidden></label></div>
+    <div class="err hidden" id="fErr"></div></form>`;
+  if (l.poster_url) isiPoster($('#lkPosterPrev'), l.poster_url);
+  $('#lk_file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { POSTER = await kompres(f, 1400, 0.78); $('#lkPosterPrev').innerHTML = `<img src="${URL.createObjectURL(POSTER)}" class="poster" alt="Poster baru">`; } catch (er) { toast('Gambar nggak kebaca', true); } };
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="${id ? `bukaLoker(${id})` : 'drawer(false)'}">Batal</button>
+    <button class="btn btn-primary" id="btnSimpan" onclick="simpanLoker(${id || 'null'})">${id ? 'Simpan perubahan' : 'Posting'}</button>`;
+  $('#fLk').onsubmit = e => { e.preventDefault(); simpanLoker(id || null); };
+  drawer(true);
+}
+async function simpanLoker(id) {
+  const err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const g = x => $(x).value.trim() || null, n = x => { const v = parseInt($(x).value, 10); return isNaN(v) ? null : v; };
+  const nama = g('#lk_pt'), pt = S.pt.find(p => p.nama.toLowerCase() === (nama || '').toLowerCase());
+  const data = { nama_perusahaan: nama, perusahaan_id: pt ? pt.id : null, posisi: g('#lk_pos'), jenis: $('#lk_jenis').value, lokasi: g('#lk_lok'),
+    batas_daftar: g('#lk_batas'), jurusan_sasaran: [...document.querySelectorAll('[name=lk_jur]:checked')].map(c => c.value),
+    jk: g('#lk_jk'), tb_min: n('#lk_tb'), gaji: g('#lk_gaji'), kuota: n('#lk_kuota'), kualifikasi: g('#lk_kual'), cara_daftar: g('#lk_cara') };
+  if (!data.nama_perusahaan || !data.posisi) return gagal('Perusahaan dan posisi wajib diisi.');
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  if (POSTER) {
+    const path = `poster/${Date.now()}.jpg`;
+    const up = await sb.storage.from('lowongan').upload(path, POSTER, { contentType: 'image/jpeg' });
+    if (up.error) { btn.disabled = false; return gagal('Upload poster gagal: ' + up.error.message); }
+    data.poster_url = path;
+  }
+  if (!id) { data.created_by = S.uid; data.aktif = true; }
+  const res = id ? await sb.from('lowongan').update(data).eq('id', id).select().single() : await sb.from('lowongan').insert(data).select().single();
+  btn.disabled = false;
+  if (res.error) return gagal('Gagal simpan: ' + pesanError(res.error));
+  toast(id ? 'Lowongan diperbarui' : 'Lowongan diposting'); POSTER = null;
+  await muat(); bukaLoker(res.data.id);
+}
+
+/* ----- form lamaran (staf & siswa) ----- */
+function bukaFormLamaran(sid, rid, lid) {
+  const r = rid ? S.lamaran.find(x => x.id === rid) : { siswa_id: sid, jalur: lid ? 'bkk_sekolah' : 'mandiri_online', tgl_daftar: hariStr(), tahap_terakhir: 'administrasi', hasil: 'proses', lowongan_id: lid || null };
+  if (!r) return;
+  if (lid) { const l = S.loker.find(x => x.id === lid); r.nama_perusahaan = l.nama_perusahaan; r.posisi = l.posisi; }
+  const s = S.sById.get(r.siswa_id) || {};
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = s.nama || '';
+  $('#dTitle').textContent = rid ? 'Update lamaran' : 'Catat lamaran';
+  $('#dBody').innerHTML = `<form id="fLm" novalidate>
+    <div class="fld"><label for="lm_pt">Perusahaan <em>*</em></label><input id="lm_pt" value="${esc(r.nama_perusahaan || '')}" list="dlPtLm" ${r.lowongan_id ? 'readonly' : ''}></div>
+    <datalist id="dlPtLm">${[...new Set([...S.pt.map(p => p.nama), ...S.loker.map(l => l.nama_perusahaan)])].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    <div class="two">
+      <div class="fld"><label for="lm_pos">Posisi</label><input id="lm_pos" value="${esc(r.posisi || '')}" ${r.lowongan_id ? 'readonly' : ''}></div>
+      <div class="fld"><label for="lm_jalur">Jalur</label><select id="lm_jalur">${Object.entries(JALUR).map(([k, t]) => `<option value="${k}" ${r.jalur === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="lm_tgl">Tanggal daftar</label><input id="lm_tgl" type="date" value="${esc(r.tgl_daftar || '')}"></div>
+      <div class="fld"><label for="lm_tahap">Tahap terakhir</label><select id="lm_tahap">${Object.entries(TAHAP).map(([k, t]) => `<option value="${k}" ${r.tahap_terakhir === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    </div>
+    <div class="fld"><label>Hasil</label><div class="seg seg-wide" id="lm_hasil">${Object.entries(HASIL).map(([k, x]) => `<button type="button" data-v="${k}" class="${r.hasil === k ? 'on' : ''}">${x.t}</button>`).join('')}</div></div>
+    <div class="fld ${r.hasil === 'gagal' ? '' : 'hidden'}" id="lm_gagalBox"><label for="lm_alasan">Kenapa gagal?</label><textarea id="lm_alasan" placeholder="Misal: nilai psikotes kurang, buta warna, TB kurang…">${esc(r.alasan_gagal || '')}</textarea>
+      <span class="hint">Ini bahan evaluasi BKK, makin jujur makin berguna.</span></div>
+    <div class="fld"><label for="lm_cat">Catatan</label><textarea id="lm_cat">${esc(r.catatan || '')}</textarea></div>
+    <div class="err hidden" id="fErr"></div></form>`;
+  $('#lm_hasil').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    $('#lm_hasil').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('#lm_gagalBox').classList.toggle('hidden', b.dataset.v !== 'gagal'); };
+  const balik = isStaf() ? (r.lowongan_id ? `bukaLoker(${r.lowongan_id})` : `bukaSiswa(${r.siswa_id})`) : 'drawer(false)';
+  $('#dFoot').innerHTML = `${rid ? `<button class="btn btn-danger" onclick="yakin(this, () => hapusLamaran(${rid}))">Hapus</button>` : ''}<span class="spacer"></span>
+    <button class="btn" onclick="${balik}">Batal</button><button class="btn btn-primary" id="btnSimpan" onclick="simpanLamaran(${rid || 'null'}, ${r.siswa_id}, ${r.lowongan_id || 'null'})">Simpan</button>`;
+  $('#fLm').onsubmit = e => { e.preventDefault(); simpanLamaran(rid || null, r.siswa_id, r.lowongan_id || null); };
+  drawer(true);
+}
+async function simpanLamaran(rid, sid, lid) {
+  const err = $('#fErr'); err.classList.add('hidden');
+  const gagal = m => { err.textContent = m; err.classList.remove('hidden'); };
+  const hasil = ($('#lm_hasil .on') || {}).dataset?.v || 'proses';
+  const data = { siswa_id: sid, lowongan_id: lid, nama_perusahaan: $('#lm_pt').value.trim(), posisi: $('#lm_pos').value.trim() || null,
+    jalur: $('#lm_jalur').value, tgl_daftar: $('#lm_tgl').value || hariStr(), tahap_terakhir: $('#lm_tahap').value, hasil,
+    alasan_gagal: hasil === 'gagal' ? ($('#lm_alasan').value.trim() || null) : null, catatan: $('#lm_cat').value.trim() || null };
+  if (!data.nama_perusahaan) return gagal('Isi nama perusahaan.');
+  const btn = $('#btnSimpan'); btn.disabled = true;
+  const res = rid ? await sb.from('riwayat_lamaran').update(data).eq('id', rid) : await sb.from('riwayat_lamaran').insert(data);
+  btn.disabled = false;
+  if (res.error) return gagal(res.error.code === '23505' ? 'Siswa ini udah tercatat daftar di lowongan ini.' : 'Gagal simpan: ' + pesanError(res.error));
+  toast(hasil === 'diterima' ? 'Selamat! Lamaran tercatat diterima' : 'Lamaran tersimpan'); await muat();
+  if (!isStaf()) return drawer(false);
+  if (lid) bukaLoker(lid); else bukaSiswa(sid);
+}
+async function hapusLamaran(rid) {
+  const r = S.lamaran.find(x => x.id === rid);
+  const { error } = await sb.from('riwayat_lamaran').delete().eq('id', rid);
+  if (error) return toast('Gagal hapus: ' + pesanError(error), true);
+  toast('Lamaran dihapus'); await muat();
+  if (!isStaf()) return drawer(false);
+  if (r.lowongan_id) bukaLoker(r.lowongan_id); else bukaSiswa(r.siswa_id);
+}
+function daftarLamaran(sid) {
+  const lm = S.lamaran.filter(r => r.siswa_id === sid).sort((a, b) => (b.tgl_daftar || '') < (a.tgl_daftar || '') ? -1 : 1);
+  return lm.length ? `<ul class="riwayat">${lm.map(r => `<li class="klik" onclick="bukaFormLamaran(null, ${r.id})"><div class="r1"><b>${esc(r.nama_perusahaan)}</b>${badge(HASIL[r.hasil])}</div>
+    <div class="r2">${tgl(r.tgl_daftar)} · ${esc(JALUR[r.jalur])} · tahap ${esc(TAHAP[r.tahap_terakhir])}</div>${r.alasan_gagal ? `<div class="r3">${esc(r.alasan_gagal)}</div>` : ''}</li>`).join('')}</ul>`
+    : '<p class="muted" style="margin:0">Belum ada lamaran kerja yang tercatat.</p>';
+}
+
+/* ----- Lowongan buat siswa ----- */
+function renderLokerSaya() {
+  if (isStaf()) return;
+  const s = S.siswa[0], box = $('#lokerSayaBody');
+  if (!s) { box.innerHTML = '<div class="empty"><b>Akun lu belum nyambung ke data siswa</b>Lapor ke admin.</div>'; return; }
+  const buka = S.loker.filter(l => ['buka', 'segera'].includes(statusLoker(l).k))
+    .map(l => ({ l, cocok: siswaCocok(l).some(x => x.id === s.id) || pelamar(l.id).some(r => r.siswa_id === s.id) }))
+    .sort((a, b) => (b.cocok - a.cocok) || ((a.l.batas_daftar || '9') < (b.l.batas_daftar || '9') ? -1 : 1));
+  box.innerHTML = `<div class="sec">Lowongan dibuka · <span class="mono">${buka.length}</span></div>
+    ${buka.length ? buka.map(({ l, cocok }) => { const sudah = pelamar(l.id).find(r => r.siswa_id === s.id);
+      return `<div class="now ${cocok ? '' : 'aju'}" style="margin-bottom:10px"><div class="ringkas">${badge(statusLoker(l))}${cocok ? '<span class="badge b-nav"><i></i>cocok buat lu</span>' : ''}</div>
+        <div class="now-pt">${esc(l.posisi)}</div><div class="pt-sub">${esc(l.nama_perusahaan)}${l.lokasi ? ' · ' + esc(l.lokasi) : ''}</div>
+        <div class="links"><button class="btn btn-sm" onclick="lihatLokerSiswa(${l.id})">Detail</button>
+          ${sudah ? `<span class="badge ${HASIL[sudah.hasil].c}"><i></i>Udah daftar · ${HASIL[sudah.hasil].t}</span>` : `<button class="btn btn-sm btn-primary" onclick="bukaFormLamaran(${s.id}, null, ${l.id})">Saya daftar</button>`}</div></div>`; }).join('')
+      : '<p class="muted">Belum ada lowongan yang dibuka. Cek lagi nanti, atau tanya BKK.</p>'}
+    <div class="sec">Riwayat lamaran saya</div>
+    <p class="pt-sub" style="margin:-4px 0 8px">Ngelamar sendiri di luar sekolah? Catat juga di sini, biar BKK bisa bantu.</p>
+    ${daftarLamaran(s.id)}
+    <div class="links"><button class="btn btn-sm" onclick="bukaFormLamaran(${s.id})">Catat lamaran</button></div>`;
+}
+function lihatLokerSiswa(id) {
+  const l = S.loker.find(x => x.id === id); if (!l) return;
+  S.ctx = { t: 'form' };
+  $('#dKode').textContent = l.nama_perusahaan; $('#dTitle').textContent = l.posisi;
+  $('#dBody').innerHTML = infoLoker(l);
+  if (l.poster_url) isiPoster($('#posterBox'), l.poster_url);
+  const s = S.siswa[0], sudah = s && pelamar(id).some(r => r.siswa_id === s.id);
+  $('#dFoot').innerHTML = `<span class="spacer"></span><button class="btn" onclick="drawer(false)">Tutup</button>
+    ${s && !sudah ? `<button class="btn btn-primary" onclick="bukaFormLamaran(${s.id}, null, ${id})">Saya daftar</button>` : ''}`;
+  drawer(true);
 }
 
 /* ================= GANTI PASSWORD ================= */
